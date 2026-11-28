@@ -32,7 +32,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "path", type=Path, help="An .xlsx workbook or a folder of workbooks"
     )
-       args = parser.parse_args(argv)
+    args = parser.parse_args(argv)
     try:
         workbooks = select_workbooks(args.path)
     except (OSError, ValueError) as error:
