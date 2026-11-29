@@ -1,3 +1,10 @@
+# SQC-FILE
+# module:   tests
+# owner:    burak           second: eylem
+# story:    S5
+# contract: 02#5.2, 02#7
+# depends:  graph.audit, graph.models, graph.ratios.compute_ratios, tests.test_dcma_1_5
+# status:   stable
 """12 kontrolün tek giriş noktası (graph/audit.py) için testler.
 
 Çalıştırma (proje klasöründe, .venv aktifken):
@@ -154,3 +161,111 @@ def test_esikler_iki_kural_dosyasindan_da_okunur(tmp_path):
     assert (default[6].offending_count, changed[6].offending_count) == (0, 1)
     assert (6, "T2") not in {(f.check_number, f.target_id) for f in default_findings}
     assert (6, "T2") in {(f.check_number, f.target_id) for f in changed_findings}
+
+
+# --- Hatalı kural dosyası: açık hata, eksik sonuç yok (BRK-3, S5) ------------
+# CLI'nin --shapes seçeneği (Esra) bu davranışa dayanır.
+
+def broken_copy(tmp_path, change) -> list:
+    """İki kural dosyasının kopyasını alır; change(1-5 grafiği, 6-11 grafiği) bozar."""
+    shapes_1_5, shapes_6_11 = load_shapes()
+    change(shapes_1_5, shapes_6_11)
+    return save(tmp_path, shapes_1_5, shapes_6_11)
+
+
+def test_s5_bozulmamis_kopya_varsayilan_dosyalarla_ayni_sonucu_verir(tmp_path):
+    """Aşağıdaki testlerdeki hata kopyalamadan değil, yapılan değişiklikten gelmeli."""
+    paths = broken_copy(tmp_path, lambda a, b: None)
+    assert run_all_checks(load_programme(), paths) == run_all_checks(load_programme())
+
+
+def test_s5_olmayan_kural_dosyasi_adiyla_bildirilir(tmp_path):
+    missing = tmp_path / "firma_kurallari.ttl"
+    with pytest.raises(FileNotFoundError, match="Rules file not found: .*firma_kurallari.ttl"):
+        audit_programme(small_project(), [SHAPES_FILES[0], missing])
+
+
+def test_s5_bozuk_turtle_dosyasi_adiyla_bildirilir(tmp_path):
+    broken = tmp_path / "bozuk.ttl"
+    broken.write_text("this is not turtle", encoding="utf-8")
+    with pytest.raises(ValueError, match="not valid Turtle: .*bozuk.ttl"):
+        audit_programme(small_project(), [broken, SHAPES_FILES[1]])
+
+
+@pytest.mark.parametrize("check", ALL_CHECKS)
+def test_s5_bir_kontrolun_dugumu_eksikse_hata_verir(tmp_path, check):
+    """On iki düğümden hangisi silinirse silinsin: o kontrolün numarası hatada yazar."""
+    def remove_node(shapes_1_5, shapes_6_11):
+        node = SCHED[f"Check{check}"]
+        graph = shapes_1_5 if check <= 5 else shapes_6_11
+        assert (node, None, None) in graph
+        graph.remove((node, None, None))
+
+    with pytest.raises(ValueError, match=rf"Check {check}: no sched:Check node"):
+        audit_programme(small_project(), broken_copy(tmp_path, remove_node))
+
+
+@pytest.mark.parametrize("check, field", [
+    (1, "checkName"), (2, "thresholdPercent"), (3, "comparison"), (4, "ratioQuery"),
+    (7, "thresholdPercent"), (14, "thresholdIndex"),
+])
+def test_s5_dugumde_zorunlu_alan_eksikse_hata_verir(tmp_path, check, field):
+    """Alan eksikken sonuç koddaki yedek eşikle ya da eksik satırla dönmemeli."""
+    def remove_field(shapes_1_5, shapes_6_11):
+        graph = shapes_1_5 if check <= 5 else shapes_6_11
+        graph.remove((SCHED[f"Check{check}"], SCHED[field], None))
+
+    with pytest.raises(ValueError, match=rf"Check {check}: sched:{field} is missing"):
+        audit_programme(small_project(), broken_copy(tmp_path, remove_field))
+
+
+@pytest.mark.parametrize("check, shape", [
+    (6, "Check6_HighFloatShape"), (8, "Check8_HighDurationShape"),
+])
+def test_s5_gun_siniri_eksikse_44_varsayilmaz(tmp_path, check, shape):
+    def remove_limit(_, shapes_6_11):
+        rule = shapes_6_11.value(SCHED[shape], SH.property)
+        shapes_6_11.remove((rule, SH.maxInclusive, None))
+
+    with pytest.raises(ValueError, match=rf"Check {check}: sh:maxInclusive of sched:{shape} is missing"):
+        audit_programme(small_project(), broken_copy(tmp_path, remove_limit))
+
+
+def test_s5_virgullu_esik_belirsiz_deger_olarak_bildirilir(tmp_path):
+    """Elle düzenlemede olası hata: '7,5' Turtle'da iki ayrı değerdir (7 ve 5)."""
+    text = SHAPES_FILES[0].read_text(encoding="utf-8")
+    old = 'sched:checkName "Lags" ;\n    sched:thresholdPercent 5.0 ;'
+    assert text.count(old) == 1
+    copy = tmp_path / "virgul.ttl"
+    copy.write_text(text.replace(old, old.replace("5.0", "7,5")), encoding="utf-8")
+
+    with pytest.raises(ValueError, match=r"Check 3: sched:thresholdPercent has more than one value \(5, 7\)"):
+        audit_programme(small_project(), [copy, SHAPES_FILES[1]])
+
+
+def test_s5_sayi_olmayan_esik_bildirilir(tmp_path):
+    def write_word(shapes_1_5, _):
+        shapes_1_5.set((SCHED.Check3, SCHED.thresholdPercent, Literal("five")))
+
+    with pytest.raises(ValueError, match="Check 3: sched:thresholdPercent is not a number"):
+        audit_programme(small_project(), broken_copy(tmp_path, write_word))
+
+
+def test_s5_ayni_kontrol_iki_farkli_esikle_verilirse_hata_verir(tmp_path):
+    """Varsayılan dosya ile değiştirilmiş kopyası birlikte verilirse biri sessizce seçilmez."""
+    def relax(shapes_1_5, _):
+        shapes_1_5.set((SCHED.Check3, SCHED.thresholdPercent, Literal(25.0)))
+
+    changed = broken_copy(tmp_path, relax)
+    with pytest.raises(ValueError, match="Check 3: sched:thresholdPercent has more than one value"):
+        audit_programme(small_project(), [SHAPES_FILES[0], *changed])
+
+
+@pytest.mark.parametrize("files, missing", [
+    ([SHAPES_FILES[0]], [6, 14]), ([SHAPES_FILES[1]], [1, 5]), ([], [1, 14]),
+])
+def test_s5_eksik_dosya_listesi_butun_eksik_kontrolleri_birlikte_bildirir(files, missing):
+    with pytest.raises(ValueError) as error:
+        audit_programme(small_project(), files)
+    for check in missing:
+        assert f"Check {check}: no sched:Check node" in str(error.value)
