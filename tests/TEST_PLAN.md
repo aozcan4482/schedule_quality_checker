@@ -1,0 +1,115 @@
+# Test planı — Schedule Quality Checker
+
+Sahip: Mehmet Mert Seyhan (`mehmet`) · İkinci: Arda Çiftçi (`ardac`) · Görev: MMS-R1
+Kaynak: `docs/rules/01_PROJE.md` bölüm 7 ve 8, `02_MIMARI_SOZLESMELER.md` bölüm 2 ve 9
+
+Bu belge her story'nin (S1–S7), proposal'ın dört test senaryosunun ve D5 performans hedefinin hangi testle
+doğrulanacağını gösterir: test vakası, test verisi, dosya ve fonksiyon adı, sahibi ve bugünkü durumu.
+Test dosyalarının sahipliği `02` bölüm 2'deki tablodadır; bu plan sahipliği değiştirmez, yalnızca eşleştirir.
+
+Durum değerleri: **var** (`main`'de ve geçiyor) · **PR'da** (açık PR'da, `main`'de değil) · **kısmen** (testin bir
+parçası var, kabul kriterinin bir kısmı eksik) · **yok** (henüz yazılmadı).
+
+Başlangıç ölçümü: `main` (`2a4ff1e`, 29 Kasım 2026) üzerinde `python -m pytest -q` → **88 passed**.
+
+## 1. Story'ler
+
+Testin adında story geçer (`01` bölüm 8, Definition of Done madde 2).
+
+| Story | Test vakası (Given → Then) | Test verisi | Dosya :: fonksiyon | Sahibi | Durum |
+| --- | --- | --- | --- | --- | --- |
+| S1 | Bütün gerekli sütunları olan şablon → her aktivite ve ilişki okunur, sayılar beklenenle aynı, ilişki sırası korunur | Üreteçle yazılmış 200 aktiviteli şablon (`generate_programme` + `write_template`); o gelene kadar openpyxl ile `tmp_path` altında kurulan şablon | `tests/test_s1_read_template.py` (AYS-2) | aysu | yok |
+| S1 (grafik) | Aynı program grafiğe çevrilince `sched:Activity` ve `sched:Relationship` sayıları programdakiyle aynı | `generate_programme(200)` | `tests/test_mapping.py` (EYL-3) | eylem | yok |
+| S1 (rapor) | Summary sayfasında aktivite ve ilişki sayıları görünür | Elle kurulan `Project` ya da üreteç | `tests/test_report_*.py` / `tests/test_s6_*.py` (ARD) | arda | yok |
+| S2 | Relationships sayfasında Predecessor sütunu yok → `TemplateError`, `missing_columns` içinde `("Relationships", "Predecessor")`; okunamayan hücre → sayfa ve satırıyla `CellError`; olmayan Activity ID'yi gösteren ilişki → `CellError` | `write_template(..., drop_columns=[("Relationships", "Predecessor")])` | `tests/test_s2_missing_column.py` (AYS-2) | aysu | yok |
+| S2 (CLI) | Aynı şablonla `python -m cli` → çıkış kodu 1, eksik sütun adıyla yazılır, rapor dosyası oluşmaz | Aynı | `tests/test_cli.py` (ESR-2) | esra | yok (PR #1 yalnızca `select_workbooks`) |
+| S3 | Bir aktivitenin ardılı yok, bir bağlantının lag'i negatif → kontrol 1 ve 2 Fail ve tam olarak bu iki öğeyi listeler | Elle kurulan 6 aktiviteli program | `tests/test_s3.py` :: `test_s3_missing_successor_and_negative_lag_fail_checks_1_and_2`, `test_s3_no_other_check_reports_anything`, `test_s3_fixed_programme_passes_checks_1_to_4`, `test_s3_each_defect_alone_fails_only_its_own_check` | burak | PR'da (#3) |
+| S4 | 61 gün total float'lı aktivite ve Must Finish On kısıtlı aktivite → kontrol 6 ve 5 bu aktiviteleri değerleriyle listeler | Elle kurulan program | `tests/test_s4.py` :: `test_s4_float_duration_date_resource_and_bei_checks` | ardac | **kısmen**: kontrol 6 (61 gün) var; kontrol 5 (Must Finish On) bu testte yok (bölüm 6, madde 3) |
+| S5 | High float eşiği kural dosyasında 44'ten 30'a düşürülür, 35 gün float'lı aktivite → kontrol 6 onu listeler | Elle kurulan program, `tmp_path` altında değiştirilmiş `.ttl` kopyası | `tests/test_s5.py` :: `test_s5_change_threshold_in_rules_file`, `test_s5_change_ratio_threshold_in_rules_file` | ardac | var |
+| S5 (kontrol 1–5) | Kontrol 1–5'in oran eşiği kural dosyasında değişince sonuç değişir | Elle kurulan program | `tests/test_ratios.py` :: `test_esik_kural_dosyasinda_degisince_sonuc_degisir` (adında story yok); S5 adlı test BRK-2 | burak | kısmen |
+| S5 (CLI) | `python -m cli ... --shapes <kopya>` değiştirilmiş eşikle çalışır | Üreteçle yazılmış şablon | `tests/test_cli.py` (ESR) | esra | yok |
+| S6 | Kontrol edilmiş program → Summary her kontrolü değeri, eşiği ve Pass / Fail / Not Applicable ile gösterir | Sonuçları önceden bilinen program (elle ya da üreteçle) | `tests/test_s6_*.py` (ARD) | arda | yok |
+| S7 | Üç şablonlu klasör → her dosyanın kendi raporu, `folder_summary.xlsx` üçünü listeler; biri eksik sütunluysa iki rapor, özette hata satırı, çıkış 1 | `write_template` ile `tmp_path` altında üç şablon | `tests/test_s7_folder.py` (ESR-3) | esra | yok |
+
+## 2. Proposal'ın dört senaryosu (zorunlu)
+
+Dört senaryonun tamamı `tests/test_scenarios.py`'de toplanır (MMS-3). Rejection ve Nominal Excel'den başlar
+(şablon → `read_programme` → `audit_programme`); CLI hazır olunca CLI üzerinden de çalışır (`02` bölüm 9).
+
+| Senaryo | Beklenen | Planlanan test (`tests/test_scenarios.py`) | Bugün karşılayan test | Bağımlılık | Durum |
+| --- | --- | --- | --- | --- | --- |
+| Nominal | Hatasız 200 aktiviteli sentetik program → on iki kontrolün hepsi Pass, Findings boş | `test_nominal_200_activities_all_checks_pass` | `test_uctan_uca.py` :: `test_hatalar_duzeltilince_on_iki_kontrolun_hepsi_gecer` (14 aktivite, Excel'siz) | MMS-1, MMS-2, AYS-2 | kısmen |
+| Rejection | Relationships'te Predecessor sütunu yok → araç durur, eksik sütunu adıyla söyler, rapor yazmaz | `test_rejection_missing_predecessor_column_writes_no_report` | — | MMS-2, AYS-2, ESR-2 (CLI'siz hâli: `TemplateError` ve rapor klasöründe dosya yok) | yok |
+| Boundary | Total float tam 44 iş günü → kontrol 6 bulgu vermez; 45 günde verir | `test_boundary_float_44_no_finding_45_finding` (`audit_programme` üzerinden) | `test_s4.py` :: `test_boundary_float_44_passes_and_45_fails` (`run_float_date_resource_audit` üzerinden) | — | var (senaryo dosyasına `audit_programme` ile tekrar eklenecek) |
+| Absent | Baseline finish sütunu boş → kontrol 11 ve 14 Not Applicable, Pass değil | `test_absent_baseline_checks_11_and_14_not_applicable` (`audit_programme` üzerinden) | `test_s4.py` :: `test_absent_baseline_marks_check_11_and_14_not_applicable` (metrik fonksiyonları üzerinden, tek aktivite) | MMS-1 | kısmen |
+
+## 3. D5 — performans
+
+| Hedef | Test | Veri | Ölçülen | Durum |
+| --- | --- | --- | --- | --- |
+| 1.000 aktiviteli program 30 saniyenin altında kontrol edilir | `tests/test_performance.py` :: `test_d5_audit_1000_activities_under_30_seconds`, `@pytest.mark.slow` (MMS-4) | `generate_programme(1000, seed=0)` | Yalnızca `audit_programme` süresi (`time.perf_counter`); üretim süresi dahil değil. Aktivite ve ilişki sayısı test çıktısına yazılır | yok. 28 Kas ölçümü yaklaşık 80 sn; ACI-3 bitene kadar `xfail(strict=True)` |
+
+Yavaş testler yerelde `python -m pytest -q -m "not slow"` ile atlanabilir; CI'da çalışır.
+
+## 4. Üreteç ve O1 testleri (MMS-1, MMS-2, MMS-5)
+
+| Test vakası | Dosya :: fonksiyon (planlanan) | Görev |
+| --- | --- | --- |
+| Aynı seed → aynı program; farklı seed → farklı program | `tests/test_generator.py` :: `test_same_seed_same_programme` | MMS-1 |
+| Activity ID'ler benzersiz, her ilişki var olan aktiviteleri gösterir, ağ döngüsüz | `test_generated_programme_is_consistent` | MMS-1 |
+| `defects=None`, 200 aktivite → `audit_programme` on iki kontrolün hepsi Pass, bulgu yok | `test_clean_programme_passes_all_twelve_checks` | MMS-1 |
+| Her kontrol için tek tohumlanmış hata → bulgular tam olarak `SeededDefect` listesi (başka kontrolde bulgu yok) | `test_single_defect_is_found_by_its_own_check_only` (kontrol numarasıyla parametreli) | MMS-1 |
+| `write_template` → `read_programme` aynı `Project`'i verir | `test_write_template_round_trip` | MMS-2 |
+| `drop_columns=[("Relationships", "Predecessor")]` → `TemplateError` | `test_write_template_drop_columns_raises_template_error` | MMS-2 |
+| `header_style="aliases"` ile yazılan şablon da okunur | `test_write_template_alias_headers_are_read` | MMS-2 |
+| O1: en az 20 seed × her kontrol, tohumlanan hataların Findings'te görünme oranı ≥ %95; kontrol başına sonuç ayrı | `python -m tests.synthetic.measure` | MMS-5 |
+
+Beklenen bulgular üretecin `SeededDefect` listesinden gelir; kontrol modüllerinin çıktısından türetilmez.
+
+## 5. Kontrol başına mevcut kapsam
+
+Story testlerinin dışındaki mevcut testler (hepsi `main`'de, geçiyor).
+
+| Kontrol | Pozitif örnek (bulgu var) | Negatif örnek / sınır | Dosya |
+| --- | --- | --- | --- |
+| 1 Logic | Ardılı yok, öncülü yok | Milestone ve tamamlanmış işler sayılmaz; iki eksiği olan task bir kez sayılır | `test_dcma_1_5.py`, `test_ratios.py` |
+| 2 Leads | Negatif lag | Ardılı milestone olan bağlantı sayılmaz | `test_dcma_1_5.py` |
+| 3 Lags | Pozitif lag | Sıfır lag sorun değil | `test_dcma_1_5.py` |
+| 4 Relationship types | SS, FF, SF | Pay FS sayısı | `test_dcma_1_5.py`, `test_ratios.py` |
+| 5 Hard constraints | Sert kısıt | Yumuşak kısıt sorun değil | `test_dcma_1_5.py` |
+| 6 High float | 61 gün | 44 geçer, 45 kalır; eşik 30'a inince 35 kalır | `test_s4.py`, `test_s5.py` |
+| 7 Negative float | -4 gün | — | `test_s4.py` |
+| 8 High duration | 50 gün | — | `test_s4.py` |
+| 9 Invalid dates | Gelecekte gerçek başlangıç, geçmişte tahmini başlangıç | Data date'e eşit tarih geçerli; devam eden işin geçmiş başlangıcı geçerli | `test_review_6_11.py`, `test_s4.py` |
+| 10 Resources | Kaynaksız task | — | `test_s4.py` |
+| 11 Missed activities | Baseline bitişi geçmiş, bitmemiş iş | Baseline yok → N/A; vadesi gelen iş yok → N/A; LOE/Summary sayılmaz | `test_s4.py`, `test_review_6_11.py` |
+| 14 BEI | Değer 0.5 | Baseline yok → N/A; pay ve payda aynı küme; LOE sayılmaz | `test_s4.py`, `test_review_6_11.py` |
+| 1–11 birlikte | Her kontrolde tam bir hata; tek hata yalnızca kendi kontrolünü bozar | Düzeltilince on iki kontrol geçer | `test_uctan_uca.py`, `test_audit.py` |
+
+SHACL ile SPARQL'ın aynı öğeleri saydığı: `test_ratios.py` :: `test_shacl_ve_sparql_ayni_sayida_oge_bulur`,
+`test_review_6_11.py` :: `test_kontrol6_11_shacl_ve_sparql_ayni_sayida_oge_bulur`. `advanced=True` olmadan hiçbir
+şeyin bulunmadığı: `test_dcma_1_5.py` :: `test_advanced_mod_olmadan_hicbir_sey_bulunmaz`.
+
+## 6. Açık noktalar
+
+1. **Tek bulgu ≠ Fail (S3 ve üreteç).** Oran eşiği %0 olmayan kontrollerde tek bir hata, büyük bir programda kontrolü
+   Fail yapmaz. Örneğin kontrol 1'de 200 task içinde 1 hata %0,5'tir, eşik %5'tir. Eşikler: 1, 3, 5, 6, 8, 11 → %5;
+   2, 7, 9, 10 → %0; 4 → FS ≥ %90; 14 → ≥ 0,95. `test_s3.py` küçük bir programla (4 task, %25) bu sorunu yaşamaz.
+   Üreteç testlerinde "tek hata" testi **bulguları** doğrular; Fail beklentisi yalnızca eşiği %0 olan kontroller
+   için ya da eşiği aşacak sayıda hata tohumlanınca yazılır. O1 bulgu sayısıyla ölçülür, kontrol sonucuyla değil.
+2. **Kontrol 14 (BEI) bulgu üretmez.** `graph/metrics.py` BEI için yalnızca `CheckResult` döndürür, `Finding`
+   yazmaz. `SeededDefect` sözleşmesi (`02` bölüm 5.7) ise kontrol 14'ü kabul ediyor ve `target_id`'nin `Finding`
+   biçiminde olmasını istiyor. Kontrol 14 için tohumlanan hatanın nasıl doğrulanacağı (ör. `check_results[14]`
+   değeri ve sonucu) MMS-R2'de (`tests/synthetic/DESIGN.md`) önerilecek. Sözleşme değişikliği gerekirse
+   `02` bölüm 10'daki yoldan gidilecek.
+3. **S4'te kontrol 5 eksik.** `test_s4.py`'deki S4 testi 61 günlük float'ı (kontrol 6) içeriyor, Must Finish On'u
+   (kontrol 5) içermiyor. Kontrol 5 başka testlerde doğrulanıyor (`test_dcma_1_5.py` :: `test_kontrol5_sert_kisiti_bulur`,
+   `test_uctan_uca.py`), ama story'nin kabul kriteri ikisini birlikte istiyor. Dosyanın sahibi ardac; not iletilecek.
+4. **Kanonik olmayan durum değeri.** `test_s4.py` ve `test_s5.py` `status="Incomplete"` kullanıyor; reader bu değeri
+   hiçbir zaman üretmez (`02` bölüm 3: `Not Started`, `In Progress`, `Complete`). Kontroller büyük/küçük harfe
+   duyarsız "Complete değil" diye baktığı için testler doğru çalışıyor; bilgi olarak ardac'a iletilecek.
+5. **Kontrol 11 ile BEI etkileşimi.** Kontrol 11 için tohumlanan "baseline bitişi geçti, bitmedi" hatası BEI'nin
+   paydasını da etkiler. Üreteç, tek bir kontrol 11 hatası BEI'yi 0,95'in altına düşürmeyecek kadar vadesi gelmiş ve
+   tamamlanmış iş içermelidir. Ayrıntısı MMS-R2'de.
+6. **19 sütunun kesin başlıkları** K-005 ile açık. Testler başlık metnini kendisi yazmaz; `reader.template.COLUMNS`'tan
+   alır. Böylece başlıklar değişince testler değişmez.
