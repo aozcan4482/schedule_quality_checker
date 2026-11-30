@@ -20,7 +20,7 @@ def test_s5_change_threshold_in_rules_file(tmp_path: Path):
             Activity(
                 id="A201",
                 name="Medium Float Activity",
-                status="Incomplete",
+                status="Not Started",
                 duration=12,
                 start=date(2026, 11, 5),
                 finish=date(2026, 11, 20),
@@ -30,7 +30,7 @@ def test_s5_change_threshold_in_rules_file(tmp_path: Path):
             Activity(
                 id="A202",
                 name="Low Float Activity",
-                status="Incomplete",
+                status="Not Started",
                 duration=10,
                 start=date(2026, 11, 5),
                 finish=date(2026, 11, 15),
@@ -66,7 +66,7 @@ def test_s5_change_ratio_threshold_in_rules_file(tmp_path: Path):
             Activity(
                 id="A1",
                 name="High Float Task",
-                status="Incomplete",
+                status="Not Started",
                 duration=10,
                 start=date(2026, 11, 5),
                 finish=date(2026, 11, 15),
@@ -76,7 +76,7 @@ def test_s5_change_ratio_threshold_in_rules_file(tmp_path: Path):
             Activity(
                 id="A2",
                 name="Normal Task",
-                status="Incomplete",
+                status="Not Started",
                 duration=10,
                 start=date(2026, 11, 5),
                 finish=date(2026, 11, 15),
