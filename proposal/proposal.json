@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-11-28T11:19:09.667Z",
+ "saved": "2026-11-29T17:04:37.135Z",
  "proposal": {
   "course": "SEN0414",
   "stage": "proposal",
@@ -386,6 +386,62 @@
     "ref": "",
     "prev": "307c2028a75a51e4a95beea7eab6b437ea5c6ca59e97306c96870739a0af9f75",
     "hash": "68aefe84fdcd3bf7641239ddcdac9d4a7d2d3ac7f044a963baba3c1f0b40da72"
+   },
+   {
+    "seq": 16,
+    "ts": "2026-11-29T17:02:57.323Z",
+    "member": "Aysu Akdüzen",
+    "process": "P07",
+    "story": "S1",
+    "hours": 1,
+    "description": "Work done on 28 Nov, entered late with the work-log steward's approval: set up the development environment and wrote the template column definitions and value cleaning rules with their tests",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/6",
+    "kind": "work",
+    "ref": "",
+    "prev": "68aefe84fdcd3bf7641239ddcdac9d4a7d2d3ac7f044a963baba3c1f0b40da72",
+    "hash": "0e6f70b0f50e3dbdcbd020d2c3e0f105930e82c9d3dee54eb5d9daab1dbc258f"
+   },
+   {
+    "seq": 17,
+    "ts": "2026-11-29T17:03:31.119Z",
+    "member": "Aysu Akdüzen",
+    "process": "P03",
+    "story": "S1",
+    "hours": 1,
+    "description": "Wrote the reader template specification: 19 required columns, accepted header spellings and value formats, open questions for the client",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/5",
+    "kind": "work",
+    "ref": "",
+    "prev": "0e6f70b0f50e3dbdcbd020d2c3e0f105930e82c9d3dee54eb5d9daab1dbc258f",
+    "hash": "03fb3f268409dfb5a8a5e2f10a9176ea9e9ac08972cfd07c713db63b8eb124a9"
+   },
+   {
+    "seq": 18,
+    "ts": "2026-11-29T17:04:01.877Z",
+    "member": "Aysu Akdüzen",
+    "process": "P03",
+    "story": "S1",
+    "hours": 0.25,
+    "description": "Output of entry 4 was never committed; the template column list was redone and delivered in PR #5",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/5",
+    "kind": "correction",
+    "ref": "4",
+    "prev": "03fb3f268409dfb5a8a5e2f10a9176ea9e9ac08972cfd07c713db63b8eb124a9",
+    "hash": "b3d233d576f469777c30a873061041ca7cfe6854943e237c60e0b2be94fc4daf"
+   },
+   {
+    "seq": 19,
+    "ts": "2026-11-29T17:04:29.023Z",
+    "member": "Aysu Akdüzen",
+    "process": "P07",
+    "story": "S1",
+    "hours": 0.5,
+    "description": "Brought the template column and value cleaning branch up to date with main and completed the AYS-1 acceptance criteria",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/6",
+    "kind": "work",
+    "ref": "",
+    "prev": "b3d233d576f469777c30a873061041ca7cfe6854943e237c60e0b2be94fc4daf",
+    "hash": "4e4f440b905a0e88dc7daf956927ee5a3062a91a963916f5db505f1a6e7f237f"
    }
   ],
   "customers": [
