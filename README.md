@@ -1,6 +1,6 @@
 # Schedule Quality Checker
 
-**Schedule Quality Checker (SQC)** is a Python command-line tool developed for SEN0414 Advanced Programming (2026–2027 Fall) to help construction project management planning engineers audit contractor schedules exported to Excel. It reads a three-sheet Excel template (`Project`, `Activities`, `Relationships`), maps activities and relationships into an RDF graph using RDFLib, validates twelve of the DCMA 14-point schedule quality checks via SHACL shapes (`pySHACL`) and SPARQL queries, and generates a three-sheet Excel audit report (`Summary`, `Findings`, `Method`) locally without sending any data outside the computer.
+**Schedule Quality Checker (SQC)** is a Python command-line tool developed for SEN0414 Advanced Programming (2026–2027 Fall) to help planning engineers at construction project management firms audit contractor schedules exported to Excel. It reads a three-sheet Excel template (`Project`, `Activities`, `Relationships`), maps activities and relationships into an RDF graph using RDFLib, validates twelve of the DCMA 14-point schedule quality checks via SHACL shapes (`pySHACL`) and SPARQL queries, and generates a three-sheet Excel audit report (`Summary`, `Findings`, `Method`) entirely on the local computer; no data leaves it.
 
 ## Modules and Owners
 
@@ -52,6 +52,10 @@ Once the Excel reader, report writer, and CLI modules are integrated on `main`, 
 ```bash
 python -m cli <path-to-file-or-folder>
 ```
+
+## Input Template
+
+The tool reads one Excel workbook with three sheets: `Project`, `Activities` and `Relationships`, with the 19 required columns listed in [`reader/TEMPLATE.md`](reader/TEMPLATE.md). Headers are matched regardless of case and spacing, and common P6 and MS Project header names are accepted. If a sheet or a required column is missing, or a cell cannot be read, the tool stops, lists every problem with its sheet, row and column, and writes no report.
 
 ## Out of Scope
 
