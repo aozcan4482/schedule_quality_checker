@@ -1,4 +1,5 @@
 from datetime import date
+from graph.audit import audit_programme
 from graph.models import Activity, Project, programme_to_graph
 from graph.metrics import (
     NOT_APPLICABLE,
@@ -34,7 +35,7 @@ def test_s4_float_duration_date_resource_and_bei_checks():
             Activity(
                 id="A101",
                 name="Excavation",
-                status="Incomplete",
+                status="Not Started",
                 duration=20,
                 start=date(2026, 11, 2),
                 finish=date(2026, 11, 25),
@@ -128,7 +129,7 @@ def test_boundary_float_44_passes_and_45_fails():
             Activity(
                 id="A1",
                 name="Boundary 44 Days",
-                status="Incomplete",
+                status="Not Started",
                 duration=10,
                 start=date(2026, 11, 2),
                 finish=date(2026, 11, 12),
@@ -138,7 +139,7 @@ def test_boundary_float_44_passes_and_45_fails():
             Activity(
                 id="A2",
                 name="Boundary 45 Days",
-                status="Incomplete",
+                status="Not Started",
                 duration=10,
                 start=date(2026, 11, 2),
                 finish=date(2026, 11, 12),
@@ -162,7 +163,7 @@ def test_absent_baseline_marks_check_11_and_14_not_applicable():
             Activity(
                 id="A1",
                 name="Normal Task",
-                status="Incomplete",
+                status="Not Started",
                 duration=10,
                 start=date(2026, 11, 2),
                 finish=date(2026, 11, 12),
@@ -311,3 +312,45 @@ def test_check11_no_due_activities_returns_not_applicable():
     graph = programme_to_graph(project)
     res11 = calculate_check_11_missed_activities(graph)
     assert (res11.measured_value, res11.status) == (None, NOT_APPLICABLE)
+
+
+def test_s4_high_float_and_must_finish_on_constraint():
+    project = Project(
+        name="S4 Acceptance Programme",
+        data_date=date(2026, 11, 1),
+        activities=[
+            Activity(
+                id="A1",
+                name="High Float Task",
+                status="Not Started",
+                duration=10,
+                start=date(2026, 11, 2),
+                finish=date(2026, 11, 12),
+                total_float=61,
+                resource="Crew 1",
+            ),
+            Activity(
+                id="A2",
+                name="Hard Constraint Task",
+                status="Not Started",
+                duration=10,
+                start=date(2026, 11, 13),
+                finish=date(2026, 11, 23),
+                total_float=5,
+                constraint_type="Must Finish On",
+                resource="Crew 2",
+            ),
+        ],
+    )
+    report = audit_programme(project)
+
+    check6_findings = [f for f in report.findings if f.check_number == 6]
+    assert [f.target_id for f in check6_findings] == ["A1"]
+    assert float(check6_findings[0].measured_value) == 61.0
+
+    check5_findings = [f for f in report.findings if f.check_number == 5]
+    assert [f.target_id for f in check5_findings] == ["A2"]
+    assert check5_findings[0].measured_value == "Must Finish On"
+
+    assert report.check_results[6].status == "Fail"
+    assert report.check_results[5].status == "Fail"
