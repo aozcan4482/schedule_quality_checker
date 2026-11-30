@@ -1,3 +1,10 @@
+# SQC-FILE
+# module:   graph
+# owner:    burak           second: eylem
+# story:    S5
+# contract: 02#5.2 audit_programme, run_all_checks, 02#7
+# depends:  graph.models, graph.validator, graph.metrics, graph.ratios.compute_ratios
+# status:   stable
 """12 DCMA kontrolünü tek çağrıyla çalıştıran giriş noktası (kontrol 1–11 ve BEI).
 
 Kim kullanacak?
@@ -25,6 +32,14 @@ Eşikler nereden gelir? (Story 5)
     Hepsi kural dosyalarından: oran eşikleri sched:CheckN düğümlerinden,
     6 ve 8'in gün sınırı (44) shape'lerdeki sh:maxInclusive'den. Kodda eşik yok.
 
+Kural dosyası hatalıysa?
+    Hesaptan önce dosyalar denetlenir; eksik sonuç ya da koddaki bir yedek
+    eşikle sonuç dönmez:
+        dosya yoksa                              -> FileNotFoundError
+        Turtle yazımı bozuksa                    -> ValueError
+        on iki kontrolden biri eksik/hatalıysa   -> ValueError (hepsi birden yazılır)
+    CLI (Esra) --shapes için bu iki hata türünü yakalayıp mesajı gösterebilir.
+
 Kendin dene (proje klasöründe, .venv aktifken):
     python -m graph.audit tests/data/ornek_program.ttl
 """
@@ -35,7 +50,7 @@ import sys
 from pathlib import Path
 from typing import Iterable
 
-from rdflib import Graph
+from rdflib import RDF, Graph
 
 from graph.metrics import evaluate_checks_6_to_11_and_bei
 from graph.models import AuditReport, CheckResult, Finding, Project, programme_to_graph
@@ -44,7 +59,6 @@ from graph.validator import (
     SH,
     get_shape_threshold,
     load_ratio_thresholds,
-    load_shapes_graph,
     validate_programme_graph,
 )
 from graph.vocabulary import SCHED
@@ -62,6 +76,118 @@ SHAPES_FILES = (
 # fark eder; CheckResult içinde ikisi de düz sayı.
 INDEX_CHECKS = {14}
 
+# Bir kural dosyası takımında bulunması gereken kontroller (02#7).
+_CHECK_NUMBERS = (*range(1, 12), 14)
+
+# 6 ve 8'in gün sınırı sched:CheckN düğümünde değil, shape'in içindedir.
+_DAY_LIMIT_SHAPES = {6: SCHED.Check6_HighFloatShape, 8: SCHED.Check8_HighDurationShape}
+
+
+# --- Kural dosyalarını yükle ve denetle -------------------------------------
+
+def _load_rules(paths: list[Path]) -> Graph:
+    """Kural dosyalarını tek grafikte toplar; okunamayan dosyayı adıyla söyler."""
+    missing = [str(p) for p in paths if not p.is_file()]
+    if missing:
+        raise FileNotFoundError(f"Rules file not found: {', '.join(missing)}")
+
+    rules = Graph()
+    for path in paths:
+        try:
+            rules.parse(str(path), format="turtle")
+        except (SyntaxError, UnicodeDecodeError) as error:
+            raise ValueError(f"Rules file is not valid Turtle: {path}\n{error}") from error
+    return rules
+
+
+def _field_problem(values: set, field: str) -> str | None:
+    """Bir alanın tam olarak bir değeri olmalı."""
+    if not values:
+        return f"{field} is missing"
+    if len(values) > 1:
+        # "5,0" Turtle'da iki ayrı değerdir; hangisinin seçileceği belirsiz kalır.
+        found = ", ".join(sorted(str(v) for v in values))
+        return f"{field} has more than one value ({found})"
+    return None
+
+
+def _is_number(value: object) -> bool:
+    try:
+        float(str(value))
+    except ValueError:
+        return False
+    return True
+
+
+def _rule_problems(rules: Graph) -> list[str]:
+    """On iki kontrolün tanımındaki bütün sorunlar; sorun yoksa boş liste.
+
+    İlk sorunda durmaz: kural dosyasını elle düzenleyen planlama mühendisi
+    hepsini bir kerede görsün. sched:countingRule zorunlu değildir (02#7:
+    eksikse rapordaki hücre boş kalır, hesabı etkilemez).
+    """
+    nodes: dict[int, set] = {}
+    for node in rules.subjects(RDF.type, SCHED.Check):
+        for number in rules.objects(node, SCHED.checkNumber):
+            if _is_number(number):
+                nodes.setdefault(int(float(str(number))), set()).add(node)
+
+    problems = []
+    for number in _CHECK_NUMBERS:
+        found = nodes.get(number, set())
+        if len(found) != 1:
+            reason = "no sched:Check node" if not found else "defined by more than one sched:Check node"
+            problems.append(f"Check {number}: {reason}")
+            continue
+        node = next(iter(found))
+
+        threshold = SCHED.thresholdIndex if number in INDEX_CHECKS else SCHED.thresholdPercent
+        fields = {
+            "sched:checkName": (SCHED.checkName, False),
+            f"sched:{threshold.split('#')[-1]}": (threshold, True),
+            "sched:comparison": (SCHED.comparison, False),
+        }
+        if number <= 5:
+            # graph/ratios.py oran sorgusunu bu alandan bulur.
+            fields["sched:ratioQuery"] = (SCHED.ratioQuery, False)
+
+        for label, (predicate, numeric) in fields.items():
+            values = set(rules.objects(node, predicate))
+            problem = _field_problem(values, label)
+            if problem is None and numeric and not all(_is_number(v) for v in values):
+                problem = f"{label} is not a number"
+            if problem:
+                problems.append(f"Check {number}: {problem}")
+
+    for number, shape in _DAY_LIMIT_SHAPES.items():
+        values = {
+            limit
+            for prop in rules.objects(shape, SH.property)
+            for limit in rules.objects(prop, SH.maxInclusive)
+        }
+        label = f"sh:maxInclusive of sched:{shape.split('#')[-1]}"
+        problem = _field_problem(values, label)
+        if problem is None and not all(_is_number(v) for v in values):
+            problem = f"{label} is not a number"
+        if problem:
+            problems.append(f"Check {number}: {problem}")
+
+    return problems
+
+
+def _load_complete_rules(paths: list[Path]) -> Graph:
+    rules = _load_rules(paths)
+    problems = _rule_problems(rules)
+    if problems:
+        files = ", ".join(str(p) for p in paths) or "(no files given)"
+        lines = "\n".join(f"  - {problem}" for problem in problems)
+        raise ValueError(f"Incomplete or invalid rules in: {files}\n{lines}")
+    return rules
+
+
+# --- Denetim ---------------------------------------------------------------
+
+# SQC-CONTRACT(02#5.2): imza sabit; CLI ve rapor buna dayanır.
 
 def run_all_checks(
     data: Graph,
@@ -72,9 +198,12 @@ def run_all_checks(
     Döndürür:
         sonuçlar  {kontrol numarası: CheckResult}, numara sırasıyla (1–11, 14)
         bulgular  [Finding, ...] — her ihlal bir satır, kontrol numarasıyla
+
+    Kural dosyası yoksa FileNotFoundError; okunamıyorsa ya da on iki
+    kontrolün tanımı tam değilse ValueError.
     """
     shapes_files = [Path(p) for p in shapes_files]
-    shapes = load_shapes_graph(shapes_files)
+    shapes = _load_complete_rules(shapes_files)
 
     # 1) SHACL: tek tek bulgular (iki dosya birlikte, advanced=True ile).
     findings = validate_programme_graph(data, shapes_files)
@@ -100,6 +229,7 @@ def run_all_checks(
     return dict(sorted(results.items())), findings
 
 
+# SQC-CONTRACT(02#5.2): imza sabit; CLI ve rapor buna dayanır.
 def audit_programme(
     project: Project,
     shapes_files: Iterable[str | Path] = SHAPES_FILES,
