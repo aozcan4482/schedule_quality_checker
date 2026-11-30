@@ -1,0 +1,23 @@
+# SQC-FILE
+# module:   infra
+# owner:    ardac           second: arda
+# story:    -
+# contract: 02#2
+# depends:  -
+# status:   stable
+
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+*.xlsx
+*.xlsm
+*.xls
+*.xer
+*.mpp
+audit_reports/
+.env

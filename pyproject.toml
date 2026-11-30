@@ -1,0 +1,36 @@
+# SQC-FILE
+# module:   infra
+# owner:    ardac           second: arda
+# story:    -
+# contract: 02#1
+# depends:  -
+# status:   stable
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "schedule-quality-checker"
+version = "0.1.0"
+description = "Schedule quality checker for construction programmes using DCMA checks and SHACL rules."
+requires-python = ">=3.11"
+dependencies = [
+    "rdflib",
+    "pyshacl",
+    "openpyxl",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+]
+
+[tool.setuptools]
+packages = ["reader", "graph", "report", "cli"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: slow performance tests (e.g. 1,000-activity benchmark)",
+]
