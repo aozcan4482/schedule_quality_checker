@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-11-29T17:04:37.135Z",
+ "saved": "2026-11-30T16:22:08.294Z",
  "proposal": {
   "course": "SEN0414",
   "stage": "proposal",
@@ -442,6 +442,34 @@
     "ref": "",
     "prev": "b3d233d576f469777c30a873061041ca7cfe6854943e237c60e0b2be94fc4daf",
     "hash": "4e4f440b905a0e88dc7daf956927ee5a3062a91a963916f5db505f1a6e7f237f"
+   },
+   {
+    "seq": 20,
+    "ts": "2026-11-30T16:16:24.407Z",
+    "member": "Aysu Akdüzen",
+    "process": "P07",
+    "story": "S2",
+    "hours": 1,
+    "description": "Wrote read_programme with missing column and unreadable cell errors, and the S1 and S2 acceptance tests",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/16",
+    "kind": "work",
+    "ref": "",
+    "prev": "4e4f440b905a0e88dc7daf956927ee5a3062a91a963916f5db505f1a6e7f237f",
+    "hash": "4fa1a63360e372b7bd887eca05d9555d9f9b65e67a3b7a3bf4481243dde29766"
+   },
+   {
+    "seq": 21,
+    "ts": "2026-11-30T16:21:57.454Z",
+    "member": "Aysu Akdüzen",
+    "process": "P10",
+    "story": "",
+    "hours": 0.5,
+    "description": "Reviewed the README as documentation lead: merge order, setup command and a proposed input template section",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/11",
+    "kind": "work",
+    "ref": "",
+    "prev": "4fa1a63360e372b7bd887eca05d9555d9f9b65e67a3b7a3bf4481243dde29766",
+    "hash": "c441ca062b38d8d04e1d5be8c617e32fbad57ba3642cb4b1a7e2d452cbf946a5"
    }
   ],
   "customers": [
