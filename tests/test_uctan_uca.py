@@ -1,3 +1,10 @@
+# SQC-FILE
+# module:   tests
+# owner:    burak           second: eylem
+# story:    S3, S4
+# contract: 02#5.2
+# depends:  graph.audit, graph.metrics, graph.models
+# status:   stable
 """Uçtan uca test: hata koyulmuş bir program -> mapper -> SHACL -> 12 oran.
 
 Çalıştırma (proje klasöründe, .venv aktifken):
@@ -58,11 +65,11 @@ def programme(defects: bool = True) -> Project:
     bad = defects  # kısa ad: aşağıda "X if bad else Y" = hatalıysa X, değilse Y
 
     activities = [
-        Activity("M0", "Başlangıç", activity_type="Milestone", status="Completed", duration=0,
+        Activity("M0", "Başlangıç", activity_type="Milestone", status="Complete", duration=0,
                  start=date(2026, 10, 1), finish=date(2026, 10, 1),
                  actual_start=date(2026, 10, 1), actual_finish=date(2026, 10, 1),
                  baseline_finish=date(2026, 10, 1)),
-        task("T1", status="Completed",
+        task("T1", status="Complete",
              start=date(2026, 10, 1), finish=date(2026, 10, 10),
              actual_start=date(2026, 10, 1), actual_finish=date(2026, 10, 10),
              baseline_finish=date(2026, 10, 10)),
@@ -78,7 +85,7 @@ def programme(defects: bool = True) -> Project:
         task("T8", resource=None if bad else "Crew"),                          # 10
         task("T9", baseline_finish=date(2026, 10, 25) if bad else date(2026, 11, 25)),  # 11
         task("T10"),                                                           # 1 (aşağıda)
-        Activity("L1", "Proje yönetimi", activity_type="LOE", status="In Progress",
+        Activity("L1", "Proje yönetimi", activity_type="Level of Effort", status="In Progress",
                  duration=90, start=date(2026, 10, 1), actual_start=date(2026, 10, 1),
                  finish=date(2026, 12, 31), baseline_finish=date(2026, 10, 15)),
         Activity("M99", "Bitiş", activity_type="Milestone", duration=0,

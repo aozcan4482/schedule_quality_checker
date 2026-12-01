@@ -269,3 +269,24 @@ def test_s5_eksik_dosya_listesi_butun_eksik_kontrolleri_birlikte_bildirir(files,
         audit_programme(small_project(), files)
     for check in missing:
         assert f"Check {check}: no sched:Check node" in str(error.value)
+
+
+# --- Kanonik olmayan eski yazımlar (02#3) ------------------------------------
+
+@pytest.mark.parametrize("canonical, other", [
+    (dict(status="Complete"), dict(status="Completed")),
+    (dict(activity_type="Level of Effort"), dict(activity_type="LOE")),
+])
+def test_eski_yazimlar_kanonik_degerle_ayni_sonucu_verir(canonical, other):
+    """Testler kanonik değerleri kullanır; kontroller eski yazımları da aynı saymayı sürdürmeli.
+
+    T2'ye her kontrolde bulgu verebilecek alanlar konur: T2 bir yazımda sayılıp
+    diğerinde sayılmasaydı sonuçlar farklı çıkardı.
+    """
+    defects = dict(total_float=61, duration=50, resource=None, constraint_type="Must Finish On")
+    expected = audit_programme(small_project(**defects, **canonical))
+    actual = audit_programme(small_project(**defects, **other))
+
+    assert actual.check_results == expected.check_results
+    assert actual.findings == expected.findings
+
