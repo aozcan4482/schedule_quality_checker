@@ -1,9 +1,16 @@
+# SQC-FILE
+# module:   cli
+# owner:    esra            second: arda
+# story:    S2, S7
+# contract: 02#5.6 select_workbooks, main
+# depends:  -
+# status:   wip
 """Select Excel workbooks for a schedule quality audit."""
 
 import argparse
 from pathlib import Path
 
-
+# SQC-CONTRACT(02#5.6)
 def select_workbooks(path: Path) -> list[Path]:
     if path.is_file():
         if path.suffix.lower() != ".xlsx" or path.name.startswith("~$"):
@@ -24,7 +31,7 @@ def select_workbooks(path: Path) -> list[Path]:
         raise ValueError(f"No .xlsx workbooks found in: {path}")
     return workbooks
 
-
+# SQC-CONTRACT(02#5.6)
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="List the Excel workbooks selected for a schedule quality audit."
