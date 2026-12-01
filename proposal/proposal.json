@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-01T08:56:53.974Z",
+ "saved": "2026-12-01T15:10:17.702Z",
  "proposal": {
   "course": "SEN0414",
   "stage": "proposal",
@@ -568,6 +568,34 @@
     "ref": "",
     "prev": "6d961c2543bef7130b6912a58c492cd7e1a363f5a1c04689bac0288c5c68e4cc",
     "hash": "6143e3be177ba95e9d31df7086432e3fca0f8218aea4cfe430bce38d55cc1c3d"
+   },
+   {
+    "seq": 29,
+    "ts": "2026-12-01T15:08:34.669Z",
+    "member": "Esra Kaya",
+    "process": "P03",
+    "story": "S2",
+    "hours": 1,
+    "description": "Reviewed the S1–S7 acceptance criteria and documented open questions, test cases, and test owners.",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/7",
+    "kind": "work",
+    "ref": "",
+    "prev": "6143e3be177ba95e9d31df7086432e3fca0f8218aea4cfe430bce38d55cc1c3d",
+    "hash": "f9d2d954fb89ade895b61a2db79c2e4f0a8cc91acc74ce436ebfeca8c51267b0"
+   },
+   {
+    "seq": 30,
+    "ts": "2026-12-01T15:09:45.758Z",
+    "member": "Esra Kaya",
+    "process": "P03",
+    "story": "S2",
+    "hours": 0.25,
+    "description": "Entry 5 had no deliverable in the repository. The S1–S7 review was documented in entry 29 and delivered in PR #7.",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/7",
+    "kind": "correction",
+    "ref": "5",
+    "prev": "f9d2d954fb89ade895b61a2db79c2e4f0a8cc91acc74ce436ebfeca8c51267b0",
+    "hash": "2ccc9190b7ac17d3572f8de64ea3b6f778d03fab0a3f942e32aafe1890ea2685"
    }
   ],
   "customers": [
