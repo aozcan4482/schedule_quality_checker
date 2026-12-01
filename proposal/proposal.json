@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-01T15:10:17.702Z",
+ "saved": "2026-12-01T16:21:19.269Z",
  "proposal": {
   "course": "SEN0414",
   "stage": "proposal",
@@ -596,6 +596,62 @@
     "ref": "5",
     "prev": "f9d2d954fb89ade895b61a2db79c2e4f0a8cc91acc74ce436ebfeca8c51267b0",
     "hash": "2ccc9190b7ac17d3572f8de64ea3b6f778d03fab0a3f942e32aafe1890ea2685"
+   },
+   {
+    "seq": 31,
+    "ts": "2026-12-01T16:10:26.416Z",
+    "member": "Eylem Sarıbal",
+    "process": "P04",
+    "story": "",
+    "hours": 1,
+    "description": "Reviewed the architecture against the code on main and wrote graph/ARCHITECTURE.md: components and owners, data flow, boundary contracts, class model differences and open risks",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/19",
+    "kind": "work",
+    "ref": "",
+    "prev": "2ccc9190b7ac17d3572f8de64ea3b6f778d03fab0a3f942e32aafe1890ea2685",
+    "hash": "f44b5a62ba26e24a8396d1dd58ad26a80bdc182e448efd54f01ccf933e05a0e8"
+   },
+   {
+    "seq": 32,
+    "ts": "2026-12-01T16:11:38.311Z",
+    "member": "Eylem Sarıbal",
+    "process": "P04",
+    "story": "",
+    "hours": 0.25,
+    "description": "The architecture review of entry 7 was not done; it was done and delivered in entry 31",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/19",
+    "kind": "correction",
+    "ref": "7",
+    "prev": "f44b5a62ba26e24a8396d1dd58ad26a80bdc182e448efd54f01ccf933e05a0e8",
+    "hash": "79a843cafcd2371f3f99b9c750ac7b560687f51c4083be60ab4cdb53ae3a7dc9"
+   },
+   {
+    "seq": 33,
+    "ts": "2026-12-01T16:18:35.723Z",
+    "member": "Eylem Sarıbal",
+    "process": "P05",
+    "story": "",
+    "hours": 1,
+    "description": "Described the programme vocabulary in RDFS in graph/schedule.ttl and added tests that it matches graph/vocabulary.py and stays safe under RDFS inference",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/20",
+    "kind": "work",
+    "ref": "",
+    "prev": "79a843cafcd2371f3f99b9c750ac7b560687f51c4083be60ab4cdb53ae3a7dc9",
+    "hash": "e573f59678d3917255e9c88adf6cc200d87e7d9afc83254eb4492608498ba33c"
+   },
+   {
+    "seq": 34,
+    "ts": "2026-12-01T16:19:38.822Z",
+    "member": "Eylem Sarıbal",
+    "process": "P05",
+    "story": "",
+    "hours": 0.25,
+    "description": "The vocabulary draft of entry 8 was not done; it was done and delivered in entry 33",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/20",
+    "kind": "correction",
+    "ref": "8",
+    "prev": "e573f59678d3917255e9c88adf6cc200d87e7d9afc83254eb4492608498ba33c",
+    "hash": "d8dbd2b9fa32aa82c87b9dc6752b4aebcf6bbe30967c9510f697c882f49587f8"
    }
   ],
   "customers": [
