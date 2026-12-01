@@ -1,3 +1,10 @@
+# SQC-FILE
+# module:   tests
+# owner:    burak           second: eylem
+# story:    S3
+# contract: 02#5.2, 02#7
+# depends:  graph.ratios, tests.test_dcma_1_5
+# status:   stable
 """DCMA kontrol 1–5 oranlarının ve geçti/kaldı kararının testleri.
 
 Çalıştırma (proje klasöründe, .venv aktifken):
@@ -157,7 +164,7 @@ def test_sayilacak_task_yoksa_not_applicable():
     """Bütün task'lar tamamlanmışsa oran tanımsız -> Not Applicable (0'a bölme hatası değil)."""
     g = load_programme()
     for act in ("A2", "A3", "A4", "A5", "A6"):
-        set_value(g, f"activity_{act}", "status", "Completed")
+        set_value(g, f"activity_{act}", "status", "Complete")
     results = results_by_number(g)
     assert {n: r.status for n, r in results.items()} == {n: NOT_APPLICABLE for n in range(1, 6)}
     assert all(r.measured_value is None and r.total_applicable == 0 for r in results.values())

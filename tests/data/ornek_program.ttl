@@ -1,3 +1,10 @@
+# SQC-FILE
+# module:   tests
+# owner:    burak           second: eylem
+# story:    S3
+# contract: 02#4
+# depends:  -
+# status:   stable
 # Küçük, elle yazılmış örnek program (DCMA 1–5 shape'lerini denemek için).
 #
 # İsimler Arda Çiftçi'nin sözlüğüne göre (ardac branch'i, graph/vocabulary.py):
@@ -38,7 +45,7 @@ sched:activity_A1 a sched:Activity ;
     sched:activityId "A1" ;
     sched:activityName "Kazı" ;
     sched:activityType "Task" ;
-    sched:status "Completed" .
+    sched:status "Complete" .
 
 sched:activity_A2 a sched:Activity ;
     sched:activityId "A2" ;
@@ -74,7 +81,7 @@ sched:activity_A6 a sched:Activity ;
 sched:activity_A7 a sched:Activity ;
     sched:activityId "A7" ;
     sched:activityName "Proje yönetimi" ;
-    sched:activityType "LOE" ;
+    sched:activityType "Level of Effort" ;
     sched:status "In Progress" .
 
 sched:activity_A8 a sched:Activity ;
