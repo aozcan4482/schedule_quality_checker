@@ -1,9 +1,9 @@
 # SQC-FILE
 # module:   tests
 # owner:    burak           second: eylem
-# story:    S3, S4
+# story:    S1, S3, S4
 # contract: 02#5.2
-# depends:  graph.audit, graph.metrics, graph.models
+# depends:  reader.read.read_programme, tests.synthetic, graph.audit, graph.metrics, graph.models
 # status:   stable
 """Uçtan uca test: hata koyulmuş bir program -> mapper -> SHACL -> 12 oran.
 
@@ -32,6 +32,9 @@ T2 -> T10 yan dalı ve bir LOE. Her kontrol için TAM BİR hata var:
     11       baseline bitişi geçti, bitmedi    T9
     14 BEI   vadesi gelen 3 işten 2'si bitti   (M0, T1 bitti; T9 bitmedi)
 
+Excel girişli ikinci yarı (en altta, BRK-5): Mehmet'in üreteciyle yazılmış bir şablondan başlar,
+Aysu'nun okuyucusundan geçer ve aynı giriş noktasında biter: Excel -> reader -> audit_programme.
+
 Sayılmaması gerekenler: M0, M99 (Milestone), T1 (tamamlanmış), L1 (LOE).
 L1'in kaynağı ve ardılı yok; yine de hiçbir kontrolde çıkmamalı.
 """
@@ -43,6 +46,8 @@ import pytest
 from graph.audit import audit_programme
 from graph.metrics import FAIL, PASS
 from graph.models import Activity, Project, Relationship
+from reader.read import read_programme
+from tests.synthetic import generate_programme, write_template
 
 DATA_DATE = date(2026, 11, 1)
 
@@ -209,3 +214,71 @@ def _only_one_defect(clean: Project, faulty: Project, check: int) -> Project:
     else:  # kontrol 1: T10'un ardılını kaldır
         clean.relationships = [r for r in clean.relationships if r.predecessor != "T10"]
     return clean
+
+
+# --- Excel girişli uçtan uca (BRK-5) -------------------------------------------
+# Yukarıdakiler Project'i elle kurar. Burada program Excel dosyası olarak yazılır, reader okur ve
+# audit_programme denetler: kullanıcının gerçekte yaptığı yol (S1). Programı üreteç yazar,
+# hangi hatanın nereye konduğunu da o söyler (SeededDefect).
+
+EXCEL_ACTIVITIES = 40
+ALL_CHECKS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14]
+DEFECTS_PER_CHECK = {check: 2 for check in ALL_CHECKS} | {14: 1}    # kontrol 14: tek hata yeter
+
+
+def audit_from_excel(tmp_path, *, defects=None, header_style="default"):
+    """Üreteç -> Excel dosyası -> reader -> audit_programme. (rapor, tohumlanan hatalar) döner."""
+    project, seeded = generate_programme(EXCEL_ACTIVITIES, seed=0, defects=defects)
+    path = write_template(project, tmp_path / "programme.xlsx", header_style=header_style)
+    return audit_programme(read_programme(path)), seeded
+
+
+def found(report) -> set[tuple[int, str]]:
+    return {(f.check_number, f.target_id) for f in report.findings}
+
+
+def expected(seeded) -> set[tuple[int, str]]:
+    return {(d.check_number, d.target_id) for d in seeded}
+
+
+def test_excel_hatasiz_program_on_iki_kontrolun_hepsini_gecer(tmp_path):
+    report, seeded = audit_from_excel(tmp_path)
+    assert seeded == []
+    assert report.findings == []
+    assert {n: r.status for n, r in report.check_results.items()} == {n: PASS for n in ALL_CHECKS}
+
+
+@pytest.mark.parametrize("check", ALL_CHECKS)
+def test_excel_her_kontrol_kendi_tohumlanmis_hatalarini_bulur(tmp_path, check):
+    """Üreteç tek bir kontrole hata koyar; Excel'den geçen program tam o bulguları verir.
+
+    Bulgular tohumlanan listeyle birebir aynı olmalı: eksik de fazla da olmamalı. Kontrol 14'ün
+    hatası (vadesi geçmiş, bitmemiş bir iş) bulgu olarak kontrol 11'de görünür; kontrol 14 BEI'dir.
+    """
+    report, seeded = audit_from_excel(tmp_path, defects={check: DEFECTS_PER_CHECK[check]})
+
+    assert seeded, "üreteç hata tohumlamadı; test bir şey denemiyor"
+    assert found(report) == expected(seeded)
+    # Sonuç satırı bulguları sayar. Durum (Pass/Fail) eşiğe bağlıdır: kontrol 4'te 39 bağlantıdan 2'si
+    # SS olsa da FS payı %95 kalır ve %90 sınırının üstünde olduğu için Pass çıkar; bu bir hata değildir.
+    assert report.check_results[check].offending_count == len(seeded)
+    if check == 14:
+        assert report.check_results[14].status == FAIL      # BEI < 0.95
+    # Kontroller birbirine karışmıyor: kontrol 14 ve 11 aynı hatayı paylaşır, geri kalanı temiz kalır.
+    shared = {11, 14} if check in (11, 14) else {check}
+    assert {n: r.status for n, r in report.check_results.items() if n not in shared} == \
+           {n: PASS for n in ALL_CHECKS if n not in shared}
+
+
+def test_excel_diger_baslik_yazimlari_ayni_sonucu_verir(tmp_path):
+    """Şablonun K-005'teki diğer başlık yazımları (aliases) okunur ve sonuç değişmez."""
+    (tmp_path / "default").mkdir()
+    (tmp_path / "aliases").mkdir()
+    everything = {check: 1 for check in ALL_CHECKS}
+    default, _ = audit_from_excel(tmp_path / "default", defects=everything)
+    aliases, _ = audit_from_excel(tmp_path / "aliases", defects=everything, header_style="aliases")
+
+    assert aliases.check_results == default.check_results
+    assert aliases.findings == default.findings
+    assert found(default), "karşılaştırılan raporlar boş; test bir şey denemiyor"
+
