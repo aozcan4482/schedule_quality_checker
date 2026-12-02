@@ -1,8 +1,21 @@
+# SQC-FILE
+# module:   tests
+# owner:    esra            second: arda
+# story:    S2, S7
+# contract: 02#5.6
+# depends:  cli.__main__.main
+# status:   wip
+"""Komut satırında Excel seçimi ve S2 denetim akışı için testler."""
+
+from __future__ import annotations
+
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+from openpyxl import load_workbook
 
 from tests.test_s1_read_template import chain, write_workbook
 
@@ -13,24 +26,36 @@ class CliTests(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.folder = Path(directory.name)
 
-    def run_cli(self, path):
+    def run_cli(self, path, *args):
         return subprocess.run(
-            [sys.executable, "-m", "cli", str(path)],
+            [sys.executable, "-m", "cli", str(path), *args],
             cwd=Path(__file__).resolve().parents[1],
             capture_output=True,
             text=True,
         )
 
-    def test_accepts_one_workbook(self):
+    def test_s2_writes_report_for_valid_workbook(self):
         activities, links = chain(3)
         workbook = write_workbook(
             self.folder / "plan.xlsx", activities=activities, relationships=links
         )
 
-        result = self.run_cli(workbook)
+        for options, out_dir in (
+            ((), self.folder / "audit_reports"),
+            (("--out", str(self.folder / "custom reports")), self.folder / "custom reports"),
+        ):
+            with self.subTest(options=options):
+                result = self.run_cli(workbook, *options)
+                report = out_dir / "plan_audit.xlsx"
 
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(result.stdout.splitlines(), [str(workbook)])
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stdout.splitlines(), [str(report)])
+                with report.open("rb") as stream:
+                    output = load_workbook(stream, read_only=True)
+                    try:
+                        self.assertTrue(output.sheetnames)
+                    finally:
+                        output.close()
 
     def test_selects_only_workbooks_in_folder(self):
         for name in ("b.XLSX", "a.xlsx", "~$a.xlsx", "notes.txt"):
@@ -50,7 +75,7 @@ class CliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertIn("Input path does not exist", result.stderr)
 
-    def test_names_missing_predecessor_column(self):
+    def test_s2_names_missing_predecessor_column(self):
         activities, links = chain(3)
         workbook = write_workbook(
             self.folder / "plan.xlsx",
@@ -64,4 +89,4 @@ class CliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("Missing column: Predecessor", result.stderr)
         self.assertEqual(result.stdout, "")
-        self.assertEqual(list(self.folder.glob("*.xlsx")), [workbook])
+        self.assertEqual(list(self.folder.rglob("*.xlsx")), [workbook])
