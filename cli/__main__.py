@@ -3,12 +3,16 @@
 # owner:    esra            second: arda
 # story:    S2, S7
 # contract: 02#5.6 select_workbooks, main
-# depends:  -
+# depends:  reader.read.read_programme, reader.errors.TemplateError
 # status:   wip
 """Select Excel workbooks for a schedule quality audit."""
 
 import argparse
+import sys
 from pathlib import Path
+
+from reader.errors import TemplateError
+from reader.read import read_programme
 
 # SQC-CONTRACT(02#5.6)
 def select_workbooks(path: Path) -> list[Path]:
@@ -44,6 +48,13 @@ def main(argv: list[str] | None = None) -> int:
         workbooks = select_workbooks(args.path)
     except (OSError, ValueError) as error:
         parser.error(str(error))
+
+    if args.path.is_file():
+        try:
+            read_programme(workbooks[0])
+        except TemplateError as error:
+            print(error, file=sys.stderr)
+            return 1
 
     for workbook in workbooks:
         print(workbook)

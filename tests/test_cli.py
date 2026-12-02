@@ -4,6 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from tests.test_s1_read_template import chain, write_workbook
+
 
 class CliTests(unittest.TestCase):
     def setUp(self):
@@ -20,8 +22,10 @@ class CliTests(unittest.TestCase):
         )
 
     def test_accepts_one_workbook(self):
-        workbook = self.folder / "plan.xlsx"
-        workbook.touch()
+        activities, links = chain(3)
+        workbook = write_workbook(
+            self.folder / "plan.xlsx", activities=activities, relationships=links
+        )
 
         result = self.run_cli(workbook)
 
@@ -45,3 +49,19 @@ class CliTests(unittest.TestCase):
 
         self.assertEqual(result.returncode, 2)
         self.assertIn("Input path does not exist", result.stderr)
+
+    def test_names_missing_predecessor_column(self):
+        activities, links = chain(3)
+        workbook = write_workbook(
+            self.folder / "plan.xlsx",
+            activities=activities,
+            relationships=links,
+            drop=(("Relationships", "predecessor"),),
+        )
+
+        result = self.run_cli(workbook)
+
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("Missing column: Predecessor", result.stderr)
+        self.assertEqual(result.stdout, "")
+        self.assertEqual(list(self.folder.glob("*.xlsx")), [workbook])
