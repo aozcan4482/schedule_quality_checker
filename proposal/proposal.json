@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-01T16:21:19.269Z",
+ "saved": "2026-12-02T11:10:40.341Z",
  "proposal": {
   "course": "SEN0414",
   "stage": "proposal",
@@ -652,6 +652,20 @@
     "ref": "8",
     "prev": "e573f59678d3917255e9c88adf6cc200d87e7d9afc83254eb4492608498ba33c",
     "hash": "d8dbd2b9fa32aa82c87b9dc6752b4aebcf6bbe30967c9510f697c882f49587f8"
+   },
+   {
+    "seq": 35,
+    "ts": "2026-12-02T11:09:54.590Z",
+    "member": "Eylem Sarıbal",
+    "process": "P09",
+    "story": "S1",
+    "hours": 1,
+    "description": "Wrote the mapping tests: every activity field goes to its property and datatype, empty fields write no triple, K-002 types, relationship order, and mapper values match the vocabulary ranges",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/29",
+    "kind": "work",
+    "ref": "",
+    "prev": "d8dbd2b9fa32aa82c87b9dc6752b4aebcf6bbe30967c9510f697c882f49587f8",
+    "hash": "ddc964b7c407c4b49aa20a5a8c543d8f5ef420d909224a07cddc4e6441ffca5e"
    }
   ],
   "customers": [
