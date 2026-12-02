@@ -98,7 +98,7 @@ sched:projectName a rdf:Property ;
 # 02 bölüm 4'e yeni bir terim eklemek olurdu.
 sched:dataDate a rdf:Property ;
     rdfs:label "data date"@en ;
-    rdfs:comment "The date the programme was updated to. Used on the project and copied to every activity for checks 9 and 11. Has no rdfs:domain on purpose, because it is used on two classes."@en ;
+    rdfs:comment "The date the programme was updated to. Used on the project and copied to every activity for checks 9, 11 and 14. Has no rdfs:domain on purpose, because it is used on two classes."@en ;
     rdfs:range xsd:date .
 
 
