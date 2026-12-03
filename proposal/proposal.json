@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-02T16:00:04.167Z",
+ "saved": "2026-12-03T17:29:22.991Z",
  "proposal": {
   "course": "SEN0414",
   "stage": "proposal",
@@ -680,6 +680,34 @@
     "ref": "",
     "prev": "ddc964b7c407c4b49aa20a5a8c543d8f5ef420d909224a07cddc4e6441ffca5e",
     "hash": "0fc2c99ce7cbc9a443296cb904a9652dd5bc5f98b4e0e1060c4967df6896424a"
+   },
+   {
+    "seq": 37,
+    "ts": "2026-12-03T17:28:43.090Z",
+    "member": "Arda Çiftçi",
+    "process": "P07",
+    "story": "S4",
+    "hours": 2,
+    "description": "Optimized Check 9 and Check 11 SHACL targets and disabled unused RDFS inference to meet the D5 performance target under 30 seconds (ACI-3)",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/33",
+    "kind": "work",
+    "ref": "",
+    "prev": "0fc2c99ce7cbc9a443296cb904a9652dd5bc5f98b4e0e1060c4967df6896424a",
+    "hash": "739c3c5395b6435f7514f440e77d7cc3486e13c78ce83c30574b773ed8779999"
+   },
+   {
+    "seq": 38,
+    "ts": "2026-12-03T17:28:52.663Z",
+    "member": "Arda Çiftçi",
+    "process": "P08",
+    "story": "S1",
+    "hours": 1.5,
+    "description": "Reviewed and merged approved team PRs into main and updated the Checks 6-11 module guide to align with repository ownership (ACI-5)",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/41",
+    "kind": "work",
+    "ref": "",
+    "prev": "739c3c5395b6435f7514f440e77d7cc3486e13c78ce83c30574b773ed8779999",
+    "hash": "880e3a85330d140eaa94b265df95f15f99d25d38c19015d2f428cba5c2d89b19"
    }
   ],
   "customers": [
