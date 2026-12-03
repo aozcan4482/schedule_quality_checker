@@ -3,7 +3,7 @@
 # owner:    eylem           second: burak
 # story:    S1
 # contract: 02#3, 02#4, 02#5.1
-# depends:  graph.models.programme_to_graph, graph.vocabulary, graph/schedule.ttl
+# depends:  graph.models.programme_to_graph, graph.vocabulary, graph/schedule.ttl, reader.read, tests.synthetic
 # status:   stable
 """Mapper'ın (graph.models.programme_to_graph) grafiğe ne yazdığının testleri.
 
@@ -14,6 +14,8 @@ Görev EYL-2. Denetlenenler:
     4. relationship_<n> sırası Project.relationships sırası; predecessor ve successor aktivite IRI'si.
     5. Mapper'ın yazdığı her değerin türü graph/schedule.ttl'deki rdfs:range ile aynı
        (PR #20 review'u, Burak'ın 2. notu).
+    6. S1'in grafik tarafı (EYL-3): 200 aktiviteli sentetik program Excel'e yazılıp reader'dan okununca
+       grafikteki sched:Activity ve sched:Relationship sayıları programdakiyle aynı.
 
 Bütün veriler sentetiktir.
 
@@ -58,6 +60,8 @@ from graph.vocabulary import (
     SUCCESSOR,
     TOTAL_FLOAT,
 )
+from reader.read import read_programme
+from tests.synthetic import generate_programme, write_template
 
 # XSD modül düzeyinde tutulmaz: pytest toplama sırasında her modül nesnesine getattr yapar ve
 # rdflib'in XSD ad alanı bilinmeyen adlarda uyarı verir. Bu yüzden yalnızca üç IRI alınır.
@@ -330,3 +334,50 @@ def test_mapper_values_match_vocabulary_ranges():
 
     # Bu programda mapper'ın yazabildiği 19 özelliğin hepsi denetlenmiş olmalı (Check özellikleri hariç).
     assert len(checked) == 19, sorted(checked)
+
+
+# --- 6. S1'in grafik tarafı: Excel'den gelen 200 aktiviteli program (EYL-3) ---
+
+S1_ACTIVITIES = 200
+
+
+@pytest.fixture(scope="module")
+def s1_programme(tmp_path_factory):
+    """Üreteç → write_template → read_programme → programme_to_graph zinciri (S1, sentetik, seed 0)."""
+    generated, defects = generate_programme(S1_ACTIVITIES, seed=0)
+    assert defects == []
+    path = write_template(generated, tmp_path_factory.mktemp("s1") / "s1_200_activities.xlsx")
+    project = read_programme(path)
+    return generated, project, programme_to_graph(project)
+
+
+def test_s1_graph_has_one_activity_node_per_programme_activity(s1_programme):
+    generated, project, graph = s1_programme
+    activity_nodes = set(graph.subjects(RDF.type, ACTIVITY))
+
+    assert len(generated.activities) == len(project.activities) == S1_ACTIVITIES
+    assert len(activity_nodes) == S1_ACTIVITIES
+    assert activity_nodes == {activity_iri(a.id) for a in generated.activities}
+
+
+def test_s1_graph_has_one_relationship_node_per_programme_relationship(s1_programme):
+    generated, project, graph = s1_programme
+    relationship_nodes = set(graph.subjects(RDF.type, RELATIONSHIP))
+
+    assert len(project.relationships) == len(generated.relationships)
+    assert len(relationship_nodes) == len(generated.relationships)
+    assert relationship_nodes == {relationship_iri(n) for n in range(1, len(generated.relationships) + 1)}
+
+
+def test_s1_graph_relationships_keep_the_programme_order(s1_programme):
+    """relationship_<n>, üretecin n. ilişkisi: Excel'e yazma ve okuma sırayı değiştirmez."""
+    generated, _, graph = s1_programme
+    for n, rel in enumerate(generated.relationships, start=1):
+        assert graph.value(relationship_iri(n), PREDECESSOR) == activity_iri(rel.predecessor)
+        assert graph.value(relationship_iri(n), SUCCESSOR) == activity_iri(rel.successor)
+
+
+def test_s1_graph_has_a_single_project(s1_programme):
+    generated, _, graph = s1_programme
+    assert set(graph.subjects(RDF.type, PROJECT)) == {PROJECT_IRI}
+    assert only_literal(graph, PROJECT_IRI, DATA_DATE).toPython() == generated.data_date
