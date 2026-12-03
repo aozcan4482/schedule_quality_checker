@@ -107,8 +107,80 @@ sched:Check8_HighDurationShape a sh:NodeShape ;
         sh:message "Check 8 (High Duration): Incomplete task has duration greater than the allowed working days threshold." ;
     ] .
 
+sched:InvalidDatesCandidateTarget a sh:SPARQLTarget ;
+    sh:prefixes sched:DcmaPrefixes ;
+    sh:select """
+        SELECT DISTINCT ?this
+        WHERE {
+            ?this a sched:Activity .
+            OPTIONAL { ?this sched:dataDate ?actDD }
+            OPTIONAL {
+                ?proj a sched:Project ;
+                      sched:dataDate ?projDD .
+            }
+            BIND (COALESCE(?actDD, ?projDD) AS ?dataDate)
+            FILTER (BOUND(?dataDate))
+            {
+                ?this sched:status ?status ;
+                      sched:start ?value .
+                FILTER (LCASE(STR(?status)) NOT IN ("complete", "completed"))
+                FILTER NOT EXISTS { ?this sched:actualStart ?as }
+                BIND ("before" AS ?mode)
+            }
+            UNION
+            {
+                ?this sched:status ?status ;
+                      sched:finish ?value .
+                FILTER (LCASE(STR(?status)) NOT IN ("complete", "completed"))
+                BIND ("before" AS ?mode)
+            }
+            UNION
+            {
+                ?this sched:actualStart ?value .
+                BIND ("after" AS ?mode)
+            }
+            UNION
+            {
+                ?this sched:actualFinish ?value .
+                BIND ("after" AS ?mode)
+            }
+            FILTER (
+                (?mode = "before" && ?value < ?dataDate)
+                || (?mode = "after" && ?value > ?dataDate)
+            )
+        }
+    """ .
+
+sched:MissedActivityCandidateTarget a sh:SPARQLTarget ;
+    sh:prefixes sched:DcmaPrefixes ;
+    sh:select """
+        SELECT DISTINCT ?this
+        WHERE {
+            ?this a sched:Activity ;
+                  sched:activityType ?type ;
+                  sched:baselineFinish ?baselineFinish ;
+                  sched:status ?status .
+            FILTER (LCASE(STR(?type)) NOT IN ("loe", "level of effort", "summary"))
+            OPTIONAL { ?this sched:dataDate ?actDD }
+            OPTIONAL {
+                ?proj a sched:Project ;
+                      sched:dataDate ?projDD .
+            }
+            BIND (COALESCE(?actDD, ?projDD) AS ?dataDate)
+            FILTER (BOUND(?dataDate))
+            FILTER (?baselineFinish <= ?dataDate)
+            OPTIONAL { ?this sched:actualFinish ?actualFinish }
+            OPTIONAL { ?this sched:finish ?finish }
+            FILTER (
+                LCASE(STR(?status)) NOT IN ("complete", "completed")
+                || (BOUND(?actualFinish) && ?actualFinish > ?baselineFinish)
+                || (BOUND(?finish) && ?finish > ?baselineFinish)
+            )
+        }
+    """ .
+
 sched:Check9_InvalidDatesShape a sh:NodeShape ;
-    sh:targetClass sched:Activity ;
+    sh:target sched:InvalidDatesCandidateTarget ;
     sh:sparql [
         a sh:SPARQLConstraint ;
         sh:prefixes sched:DcmaPrefixes ;
@@ -165,7 +237,7 @@ sched:Check10_ResourceShape a sh:NodeShape ;
     ] .
 
 sched:Check11_MissedActivityShape a sh:NodeShape ;
-    sh:targetClass sched:Activity ;
+    sh:target sched:MissedActivityCandidateTarget ;
     sh:sparql [
         a sh:SPARQLConstraint ;
         sh:prefixes sched:DcmaPrefixes ;

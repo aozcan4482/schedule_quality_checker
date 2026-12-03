@@ -122,7 +122,7 @@ def validate_programme_graph(
     _, results_graph, _ = validate(
         data_graph=data_graph,
         shacl_graph=shapes_graph,
-        inference="rdfs",
+        inference="none",
         advanced=True,
     )
 
