@@ -4,20 +4,10 @@
 
 ## TÜRKÇE KILAVUZ
 
-### 1. Projenin Amacı ve Güncel Ekip / Dosya Sahipliği
+### 1. Projenin Amacı ve Dosya Sahipliği
 Bu proje, inşaat projelerinde yüklenicilerin teslim ettiği iş programlarını (Excel şablonu üzerinden) **DCMA 14-Point Schedule Assessment** standartlarına göre otomatik denetleyen bir Python aracıdır. Excel verisi önce bir **RDF Bilgi Çizgesine (Knowledge Graph)** dönüştürülür, ardından **SHACL** kuralları ile hatalı satırlar yakalanır ve **SPARQL** sorguları ile her kontrolün oranı / geçti-kaldı durumu hesaplanır.
 
-#### Ekip ve Dosya Sahipliği (`docs/rules/02_MIMARI_SOZLESMELER.md` bölüm 2)
-| Alan / Modül | Yollar | Sahip | İkinci (Reviewer) | Görevi |
-| :--- | :--- | :--- | :--- | :--- |
-| **Template Reader** | `reader/`, `tests/test_reader_*.py`, `tests/test_s1_*.py`, `tests/test_s2_*.py`, `docs/guide/` | Aysu Akdüzen (`aysu`) | Esra Kaya (`esra`) | 3 sayfalı Excel şablonunu okuma, sütun kontrolü, regex ile temizleme, boş şablon üretici |
-| **RDF Vocabulary & Mapping** | `graph/__init__.py`, `graph/vocabulary.py`, `graph/models.py`, `graph/schedule.ttl`, `graph/ARCHITECTURE.md`, `tests/test_mapping.py`, `tests/test_vocabulary.py` | Eylem Sarıbal (`eylem`) | Burak Sami Şirin (`burak`) | Program sözlüğü, veri sınıfları ve Excel'den RDF'e eşleme (`programme_to_graph`) |
-| **DCMA Checks 1–5 & Giriş Noktası** | `shapes/dcma_1_5.ttl`, `shapes/queries/`, `graph/ratios.py`, `graph/audit.py`, `tests/test_dcma_1_5.py`, `tests/test_ratios.py`, `tests/test_audit.py`, `tests/test_uctan_uca.py`, `tests/test_review_6_11.py`, `tests/test_s3.py` | Burak Sami Şirin (`burak`) | Eylem Sarıbal (`eylem`) | Logic, Leads, Lags, Relationship Types, Hard Constraints kuralları ve 12 kontrol için tek giriş noktası (`audit_programme`) |
-| **DCMA Checks 6–11 & BEI (14)** | `shapes/float_date_resource_shapes.ttl`, `graph/metrics.py`, `graph/validator.py`, `graph/GUIDE_TR_EN.md`, `tests/test_s4.py`, `tests/test_s5.py`, `tests/test_integration_compat.py` | **Arda Çiftçi (`ardac`)** | Burak Sami Şirin (`burak`) | High/Negative Float, High Duration, Invalid Dates, Resources, Missed Activities, BEI ve `pySHACL` doğrulayıcı |
-| **Repo, CI & Sürümler** | `README.md`, `pyproject.toml`, `.gitignore`, `.gitattributes`, `.github/` | **Arda Çiftçi (`ardac`)** | Arda Özcan (`arda`) | Bağımlılıklar, GitHub Actions CI, PR şablonu, merge ve sürüm etiketleri (`v0.9.0`, `v1.0.0`) |
-| **Excel Audit Report** | `report/`, `tests/test_report_*.py`, `tests/test_s6_*.py`, `proposal/`, `AGENTS.md`, `docs/rules/` | Arda Özcan (`arda`) | Aysu Akdüzen (`aysu`) | Summary, Findings ve Method sayfalı Excel raporunu üretme, müşteri doğrulaması |
-| **CLI & Folder Mode** | `cli/`, `tests/test_cli.py`, `tests/test_s7_*.py` | Esra Kaya (`esra`) | Arda Özcan (`arda`) | Tek dosya veya klasörü paralel (`ThreadPoolExecutor`) tarama ve klasör özet tablosu |
-| **Synthetic Programmes & Tests** | `tests/synthetic/`, `tests/TEST_PLAN.md`, `tests/test_generator.py`, `tests/test_write_template.py`, `tests/test_measure.py`, `tests/test_scenarios.py`, `tests/test_performance.py`, `docs/reports/` | Mehmet Mert Seyhan (`mehmet`) | **Arda Çiftçi (`ardac`)** | Hata tohumlanmış sentetik program üreteci, O1 ölçümü, performans ve senaryo testleri |
+Ekibin tüm klasör ve dosya sahipliği tablosunun tek geçerli kaynağı **`docs/rules/02_MIMARI_SOZLESMELER.md` (bölüm 2)** belgesidir. Bu kılavuz yalnızca **Arda Çiftçi (`ardac`)** tarafından geliştirilen **Kontrol 6–11 ve BEI (Kontrol 14)** modülünü ve doğrulayıcıyı özetler.
 
 ---
 
@@ -32,7 +22,7 @@ Bu proje, inşaat projelerinde yüklenicilerin teslim ettiği iş programların�
 | `tests/test_s5.py` | Story S5 (`.ttl` üzerinden gün ve yüzde eşiği değiştirme) testleri | `44 -> 30` gün ve `5.0 -> 50.0` yüzde eşiği testleri |
 | `tests/test_integration_compat.py` | Check 1–5 ve ortak sözlükle uyumluluk testleri | URI tabanlı bağlantılar, proje seviyesi `dataDate`, SHACL–SPARQL tutarlılığı |
 
-*(Not: `graph/vocabulary.py` ve `graph/models.py` başlangıçta birlikte kuruldu; güncel sahiplik tablosuna göre sahipliği **Eylem Sarıbal (`eylem`)** üzerindedir.)*
+*(Not: `graph/vocabulary.py` ve `graph/models.py` dosyalarının sahipliği `docs/rules/02_MIMARI_SOZLESMELER.md` bölüm 2 uyarınca **Eylem Sarıbal (`eylem`)** üzerindedir. Ortak repo/CI yolları olan `README.md`, `pyproject.toml`, `.gitignore`, `.gitattributes`, `.github/` ise `ardac` sahipliğindedir.)*
 
 ---
 
@@ -46,7 +36,7 @@ Bu proje, inşaat projelerinde yüklenicilerin teslim ettiği iş programların�
    * **Check 9:** Başlamamış işlerin (`actualStart` yok) tahmini `start < dataDate`, tamamlanmamış işlerin tahmini `finish < dataDate`, tüm işlerin `actualStart/actualFinish > dataDate` durumları.
    * **Check 11 ve Check 14 (BEI):** `LOE` ve `Summary` dışlanır; `Task` ve `Milestone` sayılır.
 3. **Eşikler Yalnızca Kural Dosyalarında (K-003):** Tüm yüzde eşikleri `sched:CheckN` düğümlerinde, Check 6 ve Check 8'in 44 iş günü sınırı `sh:maxInclusive` içinde tutulur.
-4. **Gelişmiş SHACL Modu (`advanced=True`):** `graph/validator.py` birden fazla `.ttl` dosyasını (`shapes/dcma_1_5.ttl` + `shapes/float_date_resource_shapes.ttl`) tek geçişte doğrular.
+4. **Gelişmiş SHACL Modu (`advanced=True`):** `graph/validator.py` birden fazla `.ttl` dosyasını (`shapes/dcma_1_5.ttl` + `shapes/float_date_resource_shapes.ttl`) tek geçişte doğrular (`inference="none"`).
 
 ---
 
@@ -70,30 +60,20 @@ python -m pytest -q
 
 ## ENGLISH GUIDE
 
-### 1. Project Overview & Current Team / File Ownership
+### 1. Project Overview & File Ownership
 The **Schedule Quality Checker (SQC)** audits construction programmes exported from Primavera P6 or MS Project into a three-sheet Excel template (`Project`, `Activities`, `Relationships`). It maps schedule rows into an **RDF Knowledge Graph**, detects rule violations using **SHACL** shapes (`pySHACL`), and calculates pass/fail ratios and the Baseline Execution Index (BEI) using **SPARQL** queries.
 
-#### Team & File Ownership Matrix (`docs/rules/02_MIMARI_SOZLESMELER.md` section 2)
-| Module / Area | Paths | Owner | Second (Reviewer) | Responsibility |
-| :--- | :--- | :--- | :--- | :--- |
-| **Template Reader** | `reader/`, `tests/test_reader_*.py`, `tests/test_s1_*.py`, `tests/test_s2_*.py`, `docs/guide/` | Aysu Akdüzen (`aysu`) | Esra Kaya (`esra`) | Read 3-sheet Excel template via `openpyxl`, validate headers, clean values via regex, empty template generator |
-| **Vocabulary & RDF Mapping** | `graph/__init__.py`, `graph/vocabulary.py`, `graph/models.py`, `graph/schedule.ttl`, `graph/ARCHITECTURE.md`, `tests/test_mapping.py`, `tests/test_vocabulary.py` | Eylem Sarıbal (`eylem`) | Burak Sami Şirin (`burak`) | Schedule RDFS vocabulary, domain dataclasses, and `programme_to_graph()` |
-| **DCMA Checks 1–5 & Entry Point** | `shapes/dcma_1_5.ttl`, `shapes/queries/`, `graph/ratios.py`, `graph/audit.py`, `tests/test_dcma_1_5.py`, `tests/test_ratios.py`, `tests/test_audit.py`, `tests/test_uctan_uca.py`, `tests/test_review_6_11.py`, `tests/test_s3.py` | Burak Sami Şirin (`burak`) | Eylem Sarıbal (`eylem`) | Logic, Leads, Lags, Relationship Types, Hard Constraints and unified 12-check entry point (`audit_programme`) |
-| **DCMA Checks 6–11 & BEI (14)** | `shapes/float_date_resource_shapes.ttl`, `graph/metrics.py`, `graph/validator.py`, `graph/GUIDE_TR_EN.md`, `tests/test_s4.py`, `tests/test_s5.py`, `tests/test_integration_compat.py` | **Arda Çiftçi (`ardac`)** | Burak Sami Şirin (`burak`) | High/Negative Float, High Duration, Invalid Dates, Resources, Missed Activities, BEI and `pySHACL` validator |
-| **Repo, CI & Releases** | `README.md`, `pyproject.toml`, `.gitignore`, `.gitattributes`, `.github/` | **Arda Çiftçi (`ardac`)** | Arda Özcan (`arda`) | Packaging, GitHub Actions CI, PR template, merges, and tagged releases (`v0.9.0`, `v1.0.0`) |
-| **Excel Audit Report** | `report/`, `tests/test_report_*.py`, `tests/test_s6_*.py`, `proposal/`, `AGENTS.md`, `docs/rules/` | Arda Özcan (`arda`) | Aysu Akdüzen (`aysu`) | Generate 3-sheet Excel report (`Summary`, `Findings`, `Method`), client validation |
-| **CLI & Folder Mode** | `cli/`, `tests/test_cli.py`, `tests/test_s7_*.py` | Esra Kaya (`esra`) | Arda Özcan (`arda`) | Single-file and parallel folder CLI (`pathlib` + `ThreadPoolExecutor`) and folder summary |
-| **Synthetic Programmes & Tests** | `tests/synthetic/`, `tests/TEST_PLAN.md`, `tests/test_generator.py`, `tests/test_write_template.py`, `tests/test_measure.py`, `tests/test_scenarios.py`, `tests/test_performance.py`, `docs/reports/` | Mehmet Mert Seyhan (`mehmet`) | **Arda Çiftçi (`ardac`)** | Seeded-defect synthetic generator, O1 measurement, scenarios and D5 performance test |
+The single source of truth for full team folder and file ownership is **`docs/rules/02_MIMARI_SOZLESMELER.md` (section 2)**. This guide focuses on the **Checks 6–11 and BEI (Check 14)** module and validator owned by **Arda Çiftçi (`ardac`)**.
 
 ---
 
 ### 2. Arda Çiftçi's Module Files (Checks 6–11 & BEI)
 * **`shapes/float_date_resource_shapes.ttl`**: `sched:Check` metadata nodes (`Check6`–`Check11`, `Check14`), `sh:SPARQLTarget` selectors, and 6 SHACL node shapes.
 * **`graph/metrics.py`**: `PASS`/`FAIL`/`NOT_APPLICABLE` constants, independent SPARQL calculation functions (`calculate_check_6_high_float` through `calculate_check_14_bei`), and `evaluate_checks_6_to_11_and_bei()`.
-* **`graph/validator.py`**: Unified `pySHACL` runner (`advanced=True`) and dynamic threshold reader supporting single or multiple `.ttl` files.
+* **`graph/validator.py`**: Unified `pySHACL` runner (`advanced=True`, `inference="none"`) and dynamic threshold reader supporting single or multiple `.ttl` files.
 * **`tests/test_s4.py`, `tests/test_s5.py`, `tests/test_integration_compat.py`**: Automated tests for Stories S4 (including Check 5 + Check 6) and S5, boundary values (44 vs 45 days), in-progress start dates, LOE/Summary exclusions, absent baselines, and cross-module compatibility.
 
-*(Note: `graph/vocabulary.py` and `graph/models.py` are now maintained by **Eylem Sarıbal (`eylem`)** per the team ownership table.)*
+*(Note: `graph/vocabulary.py` and `graph/models.py` are owned by **Eylem Sarıbal (`eylem`)** per `docs/rules/02_MIMARI_SOZLESMELER.md` section 2. Shared repository/CI files — `README.md`, `pyproject.toml`, `.gitignore`, `.gitattributes`, `.github/` — are owned by `ardac`.)*
 
 ---
 
