@@ -10,12 +10,9 @@
 Hedef: 1.000 aktiviteli program 30 saniyenin altında kontrol edilir. Yalnızca audit_programme süresi
 ölçülür; programın üretilmesi dahil değildir.
 
-28 Kasım ölçümü yaklaşık 80 sn (graph/ARCHITECTURE.md R1). ACI-3 bitene kadar test xfail(strict=True):
-süre aşılırsa XFAIL, ACI-3 sonrası süre hedefin altına inerse XPASS olur ve strict yüzünden takım kırılır.
-O zaman xfail işareti kaldırılır.
-
-xfail yalnızca SlowAudit hatasına bağlıdır (raises=SlowAudit). Üreteç ya da kontrollerde başka bir hata
-çıkarsa test XFAIL'e saklanmaz, gerçekten kırılır.
+28 Kasım ölçümü yaklaşık 80 sn idi (graph/ARCHITECTURE.md R1). #33 (ACI-3) main'e girdikten sonra
+ölçüm 1.000 aktivite, 1.095 ilişki için yaklaşık 3-6 sn; xfail(strict=True) işareti bu yüzden kaldırıldı.
+Süre hedefi aşılırsa test SlowAudit ile kırılır.
 
 Çalıştırma (proje klasöründe, .venv aktifken):
     python -m pytest tests/test_performance.py -q -rxX -s     # -s: aktivite ve ilişki sayısı, süre
@@ -40,11 +37,6 @@ class SlowAudit(AssertionError):
 
 
 @pytest.mark.slow
-@pytest.mark.xfail(
-    raises=SlowAudit,
-    strict=True,
-    reason="D5: 28 Kas ölçümü ~80 sn; ACI-3 (ardac) bitince xfail kaldırılır",
-)
 def test_d5_audit_1000_activities_under_30_seconds():
     project, defects = generate_programme(N_ACTIVITIES, seed=0)
     assert defects == []
