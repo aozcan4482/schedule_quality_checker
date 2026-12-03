@@ -346,6 +346,7 @@ def s1_programme(tmp_path_factory):
     """Üreteç → write_template → read_programme → programme_to_graph zinciri (S1, sentetik, seed 0)."""
     generated, defects = generate_programme(S1_ACTIVITIES, seed=0)
     assert defects == []
+    assert generated.relationships, "üreteç ilişki üretmedi; sayı testleri bir şey denemiyor"
     path = write_template(generated, tmp_path_factory.mktemp("s1") / "s1_200_activities.xlsx")
     project = read_programme(path)
     return generated, project, programme_to_graph(project)
