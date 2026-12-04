@@ -1,0 +1,263 @@
+# SQC-FILE
+# module:   graph
+# owner:    eylem           second: burak
+# story:    -
+# contract: 02#3 namespace, 02#4 veri modeli
+# depends:  -
+# status:   stable
+#
+# =====================================================================
+#  Program sözlüğü (RDFS) — Schedule Quality Checker
+# =====================================================================
+#
+#  Bu dosya ne yapar?
+#    graph/vocabulary.py'deki her sınıfı ve özelliği insan okuyabilir hâlde
+#    tanımlar: etiket (rdfs:label), açıklama (rdfs:comment), hangi sınıfa ait
+#    olduğu (rdfs:domain) ve değer türü (rdfs:range). Proposal'daki "small
+#    vocabulary for project, activity and relationship" budur (D3).
+#
+#  Bu dosya ne YAPMAZ?
+#    Kontrol hesaplamaz ve doğrulamada kullanılmaz. pySHACL'a veri ya da
+#    ontoloji grafiği olarak VERİLMEZ (ARCHITECTURE.md, R4): validator
+#    inference="rdfs" ile çalıştığı için, buradaki domain/range kuralları
+#    grafiğe yeni rdf:type üçlüleri ekleyebilirdi.
+#
+#  Eşleşme kuralı:
+#    vocabulary.py'deki her terim burada, buradaki her terim vocabulary.py'de
+#    vardır. tests/test_vocabulary.py bunu iki yönlü denetler. Yeni bir terim
+#    eklemek 02 bölüm 4'ün değişmesidir (02 bölüm 10).
+#
+#  Namespace: geçici adres (K-001). Karar değişirse bu dosyadaki @prefix
+#  satırı da aynı PR'da değişir.
+# =====================================================================
+
+@prefix sched: <http://example.org/schedule#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+
+# ---------------------------------------------------------------------
+#  Sınıflar
+# ---------------------------------------------------------------------
+
+sched:Project a rdfs:Class ;
+    rdfs:label "Project"@en ;
+    rdfs:comment "The programme being checked, with its name and data date. One project per graph (sched:project_main)."@en .
+
+sched:Activity a rdfs:Class ;
+    rdfs:label "Activity"@en ;
+    rdfs:comment "A work item of the programme with its type, status, duration, dates, total float, constraint, baseline finish and resource. IRI: sched:activity_<Activity ID>."@en .
+
+# Mapper'ın ek türleri (K-002). Mapper bunları kendisi işaretler; buradaki
+# alt sınıf ilişkisi yalnızca anlamı belgeler.
+sched:IncompleteActivity a rdfs:Class ;
+    rdfs:subClassOf sched:Activity ;
+    rdfs:label "Incomplete activity"@en ;
+    rdfs:comment "An activity whose type is Task and whose status is not Complete (or Completed). The denominator of most DCMA ratios (K-002)."@en .
+
+sched:PositiveDurationActivity a rdfs:Class ;
+    rdfs:subClassOf sched:IncompleteActivity ;
+    rdfs:label "Positive-duration activity"@en ;
+    rdfs:comment "An incomplete activity whose duration is greater than zero working days (check 10)."@en .
+
+sched:Relationship a rdfs:Class ;
+    rdfs:label "Relationship"@en ;
+    rdfs:comment "A predecessor-successor link between two activities, with its type (FS, SS, FF, SF) and lag. IRI: sched:relationship_<n>, n being its position in the template."@en .
+
+sched:Check a rdfs:Class ;
+    rdfs:label "Check"@en ;
+    rdfs:comment "One DCMA rule in the rules files (shapes/*.ttl), with its number, name, threshold, comparison and counting rule."@en .
+
+# Finding ve AuditReport grafiğe yazılmaz; Python'da graph.models sınıflarıyla
+# taşınır (02 bölüm 4). Sözlükte tanımlı oldukları için burada da vardırlar.
+sched:Finding a rdfs:Class ;
+    rdfs:label "Finding"@en ;
+    rdfs:comment "The result of one check for one activity or relationship, with the measured value and a message. Not written to the graph."@en .
+
+sched:AuditReport a rdfs:Class ;
+    rdfs:label "Audit report"@en ;
+    rdfs:comment "The result of checking one project: one result per check and the list of findings. Not written to the graph."@en .
+
+
+# ---------------------------------------------------------------------
+#  Proje
+# ---------------------------------------------------------------------
+
+sched:projectName a rdf:Property ;
+    rdfs:label "project name"@en ;
+    rdfs:comment "Name of the project, from the Project sheet of the template."@en ;
+    rdfs:domain sched:Project ;
+    rdfs:range xsd:string .
+
+# BİLEREK rdfs:domain YOK (ARCHITECTURE.md, R4).
+# sched:dataDate hem projede hem (projeden kopya olarak) her aktivitede
+# kullanılır. RDFS'te birden fazla rdfs:domain "ve" anlamına gelir: Project
+# ve Activity birlikte yazılırsa, RDFS çıkarımı sched:project_main'i bir
+# Activity sayar ve bütün oranlar bozulur. Ortak bir üst sınıf eklemek ise
+# 02 bölüm 4'e yeni bir terim eklemek olurdu.
+sched:dataDate a rdf:Property ;
+    rdfs:label "data date"@en ;
+    rdfs:comment "The date the programme was updated to. Used on the project and copied to every activity for checks 9, 11 and 14. Has no rdfs:domain on purpose, because it is used on two classes."@en ;
+    rdfs:range xsd:date .
+
+
+# ---------------------------------------------------------------------
+#  Aktivite — şablonun Activities sayfası (02 bölüm 6.1)
+#  Boş hücre için üçlü yazılmaz (02 bölüm 4); "boş olabilir" yazanlar
+#  bir aktivitede hiç bulunmayabilir.
+# ---------------------------------------------------------------------
+
+sched:activityId a rdf:Property ;
+    rdfs:label "activity ID"@en ;
+    rdfs:comment "Identifier of the activity as exported; part of the activity IRI."@en ;
+    rdfs:domain sched:Activity ;
+    rdfs:range xsd:string .
+
+sched:activityName a rdf:Property ;
+    rdfs:label "activity name"@en ;
+    rdfs:comment "Name of the activity as exported."@en ;
+    rdfs:domain sched:Activity ;
+    rdfs:range xsd:string .
+
+sched:activityType a rdf:Property ;
+    rdfs:label "activity type"@en ;
+    rdfs:comment "One of Task, Milestone, Level of Effort, Summary (canonical values, 02 section 3)."@en ;
+    rdfs:domain sched:Activity ;
+    rdfs:range xsd:string .
+
+sched:status a rdf:Property ;
+    rdfs:label "status"@en ;
+    rdfs:comment "One of Not Started, In Progress, Complete (canonical values, 02 section 3)."@en ;
+    rdfs:domain sched:Activity ;
+    rdfs:range xsd:string .
+
+sched:duration a rdf:Property ;
+    rdfs:label "duration"@en ;
+    rdfs:comment "Duration in working days, as exported."@en ;
+    rdfs:domain sched:Activity ;
+    rdfs:range xsd:decimal .
+
+sched:start a rdf:Property ;
+    rdfs:label "start"@en ;
+    rdfs:comment "Forecast start date, as exported. May be absent."@en ;
+    rdfs:domain sched:Activity ;
+    rdfs:range xsd:date .
+
+sched:finish a rdf:Property ;
+    rdfs:label "finish"@en ;
+    rdfs:comment "Forecast finish date, as exported. May be absent."@en ;
+    rdfs:domain sched:Activity ;
+    rdfs:range xsd:date .
+
+sched:actualStart a rdf:Property ;
+    rdfs:label "actual start"@en ;
+    rdfs:comment "Actual start date. Absent if the activity has not started."@en ;
+    rdfs:domain sched:Activity ;
+    rdfs:range xsd:date .
+
+sched:actualFinish a rdf:Property ;
+    rdfs:label "actual finish"@en ;
+    rdfs:comment "Actual finish date. Absent if the activity has not finished."@en ;
+    rdfs:domain sched:Activity ;
+    rdfs:range xsd:date .
+
+sched:totalFloat a rdf:Property ;
+    rdfs:label "total float"@en ;
+    rdfs:comment "Total float in working days, as exported; may be negative. Absent if the cell is empty."@en ;
+    rdfs:domain sched:Activity ;
+    rdfs:range xsd:decimal .
+
+sched:constraintType a rdf:Property ;
+    rdfs:label "constraint type"@en ;
+    rdfs:comment "Scheduling constraint as exported; hard constraints use the exact canonical spelling (02 section 3). Absent if none."@en ;
+    rdfs:domain sched:Activity ;
+    rdfs:range xsd:string .
+
+sched:baselineFinish a rdf:Property ;
+    rdfs:label "baseline finish"@en ;
+    rdfs:comment "Baseline finish date. Absent if the cell is empty, which makes checks 11 and 14 Not Applicable."@en ;
+    rdfs:domain sched:Activity ;
+    rdfs:range xsd:date .
+
+sched:resource a rdf:Property ;
+    rdfs:label "resource"@en ;
+    rdfs:comment "Assigned resource as exported. Absent if none (check 10)."@en ;
+    rdfs:domain sched:Activity ;
+    rdfs:range xsd:string .
+
+
+# ---------------------------------------------------------------------
+#  İlişki — şablonun Relationships sayfası
+# ---------------------------------------------------------------------
+
+sched:predecessor a rdf:Property ;
+    rdfs:label "predecessor"@en ;
+    rdfs:comment "The activity that comes first in the link (an activity IRI)."@en ;
+    rdfs:domain sched:Relationship ;
+    rdfs:range sched:Activity .
+
+sched:successor a rdf:Property ;
+    rdfs:label "successor"@en ;
+    rdfs:comment "The activity that follows in the link (an activity IRI)."@en ;
+    rdfs:domain sched:Relationship ;
+    rdfs:range sched:Activity .
+
+sched:relationshipType a rdf:Property ;
+    rdfs:label "relationship type"@en ;
+    rdfs:comment "One of FS, SS, FF, SF (canonical values, 02 section 3)."@en ;
+    rdfs:domain sched:Relationship ;
+    rdfs:range xsd:string .
+
+sched:lag a rdf:Property ;
+    rdfs:label "lag"@en ;
+    rdfs:comment "Lag in working days; negative means a lead. An empty cell is read as 0."@en ;
+    rdfs:domain sched:Relationship ;
+    rdfs:range xsd:decimal .
+
+
+# ---------------------------------------------------------------------
+#  Kontrol — kural dosyalarındaki sched:CheckN düğümleri (02 bölüm 7)
+# ---------------------------------------------------------------------
+
+sched:checkNumber a rdf:Property ;
+    rdfs:label "check number"@en ;
+    rdfs:comment "Number of the DCMA check: 1 to 11, or 14."@en ;
+    rdfs:domain sched:Check ;
+    rdfs:range xsd:integer .
+
+sched:checkName a rdf:Property ;
+    rdfs:label "check name"@en ;
+    rdfs:comment "Name of the DCMA check as shown in the report."@en ;
+    rdfs:domain sched:Check ;
+    rdfs:range xsd:string .
+
+sched:thresholdPercent a rdf:Property ;
+    rdfs:label "threshold (percent)"@en ;
+    rdfs:comment "Threshold of a ratio check as a percentage (5.0 means 5%). Checks 1 to 11."@en ;
+    rdfs:domain sched:Check ;
+    rdfs:range xsd:decimal .
+
+sched:thresholdIndex a rdf:Property ;
+    rdfs:label "threshold (index)"@en ;
+    rdfs:comment "Threshold of an index check (0.95). Check 14, the baseline execution index."@en ;
+    rdfs:domain sched:Check ;
+    rdfs:range xsd:decimal .
+
+sched:comparison a rdf:Property ;
+    rdfs:label "comparison"@en ;
+    rdfs:comment "How the measured value is compared with the threshold: <= or >=."@en ;
+    rdfs:domain sched:Check ;
+    rdfs:range xsd:string .
+
+sched:countingRule a rdf:Property ;
+    rdfs:label "counting rule"@en ;
+    rdfs:comment "Which activities or links are counted, in plain words; written to the Method sheet of the report."@en ;
+    rdfs:domain sched:Check ;
+    rdfs:range xsd:string .
+
+sched:ratioQuery a rdf:Property ;
+    rdfs:label "ratio query"@en ;
+    rdfs:comment "File name of the SPARQL query in shapes/queries/ that counts the ratio. Checks 1 to 5."@en ;
+    rdfs:domain sched:Check ;
+    rdfs:range xsd:string .

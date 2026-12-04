@@ -1,3 +1,10 @@
+# SQC-FILE
+# module:   tests
+# owner:    burak           second: eylem
+# story:    S3
+# contract: 02#4, 02#7
+# depends:  -
+# status:   stable
 """DCMA kontrol 1–5 shape'lerinin testleri.
 
 Çalıştırma (proje klasöründe, .venv aktifken):
@@ -116,7 +123,7 @@ def test_kontrol1_milestone_ve_tamamlanmis_aktiviteleri_saymaz():
 def test_kontrol1_tamamlanan_task_sayilmaz():
     """A5 tamamlanmış olursa ardılı olmaması artık sorun değil."""
     g = load_programme()
-    set_value(g, "activity_A5", "status", "Completed")
+    set_value(g, "activity_A5", "status", "Complete")
     assert only_check(findings(g), "Check1") == set()
 
 

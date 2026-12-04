@@ -57,7 +57,6 @@ from graph.models import AuditReport, CheckResult, Finding, Project, programme_t
 from graph.ratios import compute_ratios
 from graph.validator import (
     SH,
-    get_shape_threshold,
     load_ratio_thresholds,
     validate_programme_graph,
 )
@@ -119,6 +118,15 @@ def _is_number(value: object) -> bool:
     return True
 
 
+def _day_limit_values(rules: Graph, shape) -> set:
+    """Bir shape'in içindeki sh:maxInclusive değerleri (kontrol 6 ve 8'in gün sınırı)."""
+    return {
+        limit
+        for prop in rules.objects(shape, SH.property)
+        for limit in rules.objects(prop, SH.maxInclusive)
+    }
+
+
 def _rule_problems(rules: Graph) -> list[str]:
     """On iki kontrolün tanımındaki bütün sorunlar; sorun yoksa boş liste.
 
@@ -160,11 +168,7 @@ def _rule_problems(rules: Graph) -> list[str]:
                 problems.append(f"Check {number}: {problem}")
 
     for number, shape in _DAY_LIMIT_SHAPES.items():
-        values = {
-            limit
-            for prop in rules.objects(shape, SH.property)
-            for limit in rules.objects(prop, SH.maxInclusive)
-        }
+        values = _day_limit_values(rules, shape)
         label = f"sh:maxInclusive of sched:{shape.split('#')[-1]}"
         problem = _field_problem(values, label)
         if problem is None and not all(_is_number(v) for v in values):
@@ -215,8 +219,10 @@ def run_all_checks(
 
     # 3) Kontrol 6–11 ve BEI. Eşikler kural dosyasından (Arda'nın
     #    run_float_date_resource_audit'teki adımların aynısı).
-    max_float = get_shape_threshold(shapes, SCHED.Check6_HighFloatShape, SH.maxInclusive, 44.0)
-    max_duration = get_shape_threshold(shapes, SCHED.Check8_HighDurationShape, SH.maxInclusive, 44.0)
+    #    Gün sınırları denetimden geçti: her birinin tam bir değeri var, yedek gerekmez.
+    max_float, max_duration = (
+        float(str(_day_limit_values(shapes, _DAY_LIMIT_SHAPES[n]).pop())) for n in (6, 8)
+    )
     results.update(
         evaluate_checks_6_to_11_and_bei(
             data,

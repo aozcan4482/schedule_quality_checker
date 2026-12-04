@@ -1,3 +1,10 @@
+# SQC-FILE
+# module:   tests
+# owner:    burak           second: eylem
+# story:    S4
+# contract: 02#5.3
+# depends:  graph.metrics, graph.models, graph.validator, tests.test_dcma_1_5
+# status:   stable
 """Kontrol 6–11 ve BEI (Arda Çiftçi) için review testleri — ikinci kişi: Burak.
 
 Çalıştırma (proje klasöründe, .venv aktifken):
@@ -66,7 +73,7 @@ def task(id_, **fields):
 
 def test_kontrol9_veri_tarihine_esit_gercek_bitis_gecerli():
     """Gerçek bitiş = veri tarihi -> 'gelecekte gerçek tarih' sayılmamalı (> değil)."""
-    g = graph_of(task("A1", status="Completed", actual_start=date(2026, 10, 20),
+    g = graph_of(task("A1", status="Complete", actual_start=date(2026, 10, 20),
                       actual_finish=DATA_DATE, start=date(2026, 10, 20), finish=DATA_DATE))
     assert calculate_check_9_invalid_dates(g).offending_count == 0
 
@@ -116,10 +123,10 @@ def test_kontrol9_devam_eden_isin_gecmisteki_baslangici_hata_degil():
 #   kümesinden sayılmalı.
 def test_bei_payi_ve_paydasi_ayni_aktivite_kumesini_sayar():
     g = graph_of(
-        task("T1", status="Completed", baseline_finish=date(2026, 10, 10),
+        task("T1", status="Complete", baseline_finish=date(2026, 10, 10),
              actual_finish=date(2026, 10, 10), finish=date(2026, 10, 10)),
         task("T2", baseline_finish=date(2026, 10, 20)),          # vadesi geçti, bitmedi
-        Activity("S1", "Özet", activity_type="Summary", status="Completed", duration=5),
+        Activity("S1", "Özet", activity_type="Summary", status="Complete", duration=5),
     )
     r = calculate_check_14_bei(g)
     assert (r.measured_value, r.status) == (0.5, FAIL)
@@ -132,9 +139,9 @@ def test_bei_payi_ve_paydasi_ayni_aktivite_kumesini_sayar():
 #   sayılır. Bu test sadece LOE'ye bakıyor.
 def test_kontrol11_ve_bei_loe_saymaz():
     g = graph_of(
-        task("T1", status="Completed", baseline_finish=date(2026, 10, 10),
+        task("T1", status="Complete", baseline_finish=date(2026, 10, 10),
              actual_finish=date(2026, 10, 10), finish=date(2026, 10, 10)),
-        Activity("L1", "Proje yönetimi", activity_type="LOE", status="In Progress",
+        Activity("L1", "Proje yönetimi", activity_type="Level of Effort", status="In Progress",
                  duration=60, baseline_finish=date(2026, 10, 15)),
     )
     check11 = calculate_check_11_missed_activities(g)
@@ -162,7 +169,7 @@ def test_kontrol11_vadesi_gelen_is_yoksa_not_applicable():
 def mixed_programme():
     """6, 7, 8, 9, 10, 11 için birer hata içeren program."""
     return [
-        task("T1", status="Completed", actual_start=date(2026, 10, 1), actual_finish=date(2026, 10, 10),
+        task("T1", status="Complete", actual_start=date(2026, 10, 1), actual_finish=date(2026, 10, 10),
              start=date(2026, 10, 1), finish=date(2026, 10, 10), baseline_finish=date(2026, 10, 12)),
         task("T2", total_float=61, resource=None),                       # 6 ve 10
         task("T3", total_float=-4, duration=50),                         # 7 ve 8
@@ -204,7 +211,7 @@ def test_iki_shapes_dosyasi_birlikte_kontrol_numaralarini_dogru_bulur():
     ile aynı hataları taşıyor ama mapper'dan geçiyor."""
     acts = [
         Activity("A0", "Başlangıç", activity_type="Milestone", duration=0),
-        task("A1", status="Completed"), task("A2", status="In Progress", start=DATA_DATE,
+        task("A1", status="Complete"), task("A2", status="In Progress", start=DATA_DATE,
                                              actual_start=DATA_DATE),
         task("A3"), task("A4", constraint_type="Must Finish On"), task("A5"), task("A6"),
         Activity("A8", "Bitiş", activity_type="Milestone", duration=0),
