@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-04T08:31:15.883Z",
+ "saved": "2026-12-04T08:54:22.999Z",
  "proposal": {
   "course": "SEN0414",
   "stage": "proposal",
@@ -722,6 +722,48 @@
     "ref": "",
     "prev": "493edb4545ae2047fc9f144f4b7214489e75f3e900863f23f85f9c1291627e17",
     "hash": "041437a0cba0fdd1dfa6f4a91c2b10781530a9d6bd166890294bf27a589a79eb"
+   },
+   {
+    "seq": 40,
+    "ts": "2026-12-04T08:53:29.211Z",
+    "member": "Arda Çiftçi",
+    "process": "P07",
+    "story": "S4",
+    "hours": 2.5,
+    "description": "On 8-15 November, implemented Checks 6-11 SHACL shapes, SPARQL metrics, BEI query, validator, and Stories S4-S5 pytest suites",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/2",
+    "kind": "work",
+    "ref": "",
+    "prev": "041437a0cba0fdd1dfa6f4a91c2b10781530a9d6bd166890294bf27a589a79eb",
+    "hash": "45e3806b0cf70f61368c073cb602d3e71b4a496760689327089330a1eff66674"
+   },
+   {
+    "seq": 41,
+    "ts": "2026-12-04T08:53:48.027Z",
+    "member": "Arda Çiftçi",
+    "process": "P07",
+    "story": "S4",
+    "hours": 1.5,
+    "description": "On 26-29 November, fixed Check 9 in-progress start date, Check 11/BEI LOE and Summary filters, and added S4 Check 5 acceptance test",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/9",
+    "kind": "work",
+    "ref": "",
+    "prev": "45e3806b0cf70f61368c073cb602d3e71b4a496760689327089330a1eff66674",
+    "hash": "8e6d02cb97e185b05acdb137b7fe31c4315705b1d1d37a816bb74dc0ccf97eca"
+   },
+   {
+    "seq": 42,
+    "ts": "2026-12-04T08:53:50.030Z",
+    "member": "Arda Çiftçi",
+    "process": "P10",
+    "story": "",
+    "hours": 2,
+    "description": "On 29-30 November, configured pyproject.toml, .gitignore (ACI-0), GitHub Actions CI workflow, and pull request template (ACI-1)",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/21",
+    "kind": "work",
+    "ref": "",
+    "prev": "8e6d02cb97e185b05acdb137b7fe31c4315705b1d1d37a816bb74dc0ccf97eca",
+    "hash": "2c1dedc4138145b52d47c0d898b03a2e15b64cd93a2fa14472413526bd30cd13"
    }
   ],
   "customers": [
