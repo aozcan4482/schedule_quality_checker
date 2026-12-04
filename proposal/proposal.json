@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-02T19:48:18.734Z",
+ "saved": "2026-12-04T08:31:15.883Z",
  "proposal": {
   "course": "SEN0414",
   "stage": "proposal",
@@ -694,6 +694,34 @@
     "ref": "",
     "prev": "0fc2c99ce7cbc9a443296cb904a9652dd5bc5f98b4e0e1060c4967df6896424a",
     "hash": "780af1ec9affa0b4f7da7fc82010ead954619a3de417d44e6f60b2a7b95fd957"
+   },
+   {
+    "seq": 38,
+    "ts": "2026-12-04T08:30:49.063Z",
+    "member": "Arda Çiftçi",
+    "process": "P07",
+    "story": "S4",
+    "hours": 2,
+    "description": "Optimized Check 9 and Check 11 SHACL targets and disabled unused RDFS inference to meet the D5 performance target under 30 seconds (ACI-3)",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/33",
+    "kind": "work",
+    "ref": "",
+    "prev": "780af1ec9affa0b4f7da7fc82010ead954619a3de417d44e6f60b2a7b95fd957",
+    "hash": "493edb4545ae2047fc9f144f4b7214489e75f3e900863f23f85f9c1291627e17"
+   },
+   {
+    "seq": 39,
+    "ts": "2026-12-04T08:31:00.211Z",
+    "member": "Arda Çiftçi",
+    "process": "P08",
+    "story": "",
+    "hours": 1.5,
+    "description": "Reviewed and merged approved team pull requests into main including the D5 performance test update and CLI workbook validation",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/44",
+    "kind": "work",
+    "ref": "",
+    "prev": "493edb4545ae2047fc9f144f4b7214489e75f3e900863f23f85f9c1291627e17",
+    "hash": "041437a0cba0fdd1dfa6f4a91c2b10781530a9d6bd166890294bf27a589a79eb"
    }
   ],
   "customers": [
