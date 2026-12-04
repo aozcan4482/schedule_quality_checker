@@ -38,16 +38,16 @@ Dört senaryonun tamamı `tests/test_scenarios.py`'de toplanır (MMS-3). Rejecti
 
 | Senaryo | Beklenen | Planlanan test (`tests/test_scenarios.py`) | Bugün karşılayan test | Bağımlılık | Durum |
 | --- | --- | --- | --- | --- | --- |
-| Nominal | Hatasız 200 aktiviteli sentetik program → on iki kontrolün hepsi Pass, Findings boş | `test_nominal_200_activities_all_checks_pass` | `test_uctan_uca.py` :: `test_hatalar_duzeltilince_on_iki_kontrolun_hepsi_gecer` (14 aktivite, Excel'siz) | MMS-1, MMS-2, AYS-2 | kısmen |
-| Rejection | Relationships'te Predecessor sütunu yok → araç durur, eksik sütunu adıyla söyler, rapor yazmaz | `test_rejection_missing_predecessor_column_writes_no_report` | — | MMS-2, AYS-2, ESR-2 (CLI'siz hâli: `TemplateError` ve rapor klasöründe dosya yok) | yok |
-| Boundary | Total float tam 44 iş günü → kontrol 6 bulgu vermez; 45 günde verir | `test_boundary_float_44_no_finding_45_finding` (`audit_programme` üzerinden) | `test_s4.py` :: `test_boundary_float_44_passes_and_45_fails` (`run_float_date_resource_audit` üzerinden) | — | var (senaryo dosyasına `audit_programme` ile tekrar eklenecek) |
-| Absent | Baseline finish sütunu boş → kontrol 11 ve 14 Not Applicable, Pass değil | `test_absent_baseline_checks_11_and_14_not_applicable` (`audit_programme` üzerinden) | `test_s4.py` :: `test_absent_baseline_marks_check_11_and_14_not_applicable` (metrik fonksiyonları üzerinden, tek aktivite) | MMS-1 | kısmen |
+| Nominal | Hatasız 200 aktiviteli sentetik program → on iki kontrolün hepsi Pass, Findings boş | `test_nominal_200_activities_all_checks_pass` | `test_uctan_uca.py` :: `test_hatalar_duzeltilince_on_iki_kontrolun_hepsi_gecer` (14 aktivite, Excel'siz) | MMS-1, MMS-2, AYS-2 | var |
+| Rejection | Relationships'te Predecessor sütunu yok → araç durur, eksik sütunu adıyla söyler, rapor yazmaz | `test_rejection_missing_predecessor_column_raises_template_error` (reader), `test_rejection_missing_predecessor_column_writes_no_report` (`cli.__main__.main`: çıkış 1, rapor klasöründe dosya yok) | — | MMS-2, AYS-2, ESR-2 | var |
+| Boundary | Total float tam 44 iş günü → kontrol 6 bulgu vermez; 45 günde verir | `test_boundary_float_44_no_finding_45_finding` (`audit_programme` üzerinden) | `test_s4.py` :: `test_boundary_float_44_passes_and_45_fails` (`run_float_date_resource_audit` üzerinden) | — | var |
+| Absent | Baseline finish sütunu boş → kontrol 11 ve 14 Not Applicable, Pass değil | `test_absent_baseline_checks_11_and_14_not_applicable` (`audit_programme` üzerinden) | `test_s4.py` :: `test_absent_baseline_marks_check_11_and_14_not_applicable` (metrik fonksiyonları üzerinden, tek aktivite) | MMS-1 | var |
 
 ## 3. D5 — performans
 
 | Hedef | Test | Veri | Ölçülen | Durum |
 | --- | --- | --- | --- | --- |
-| 1.000 aktiviteli program 30 saniyenin altında kontrol edilir | `tests/test_performance.py` :: `test_d5_audit_1000_activities_under_30_seconds`, `@pytest.mark.slow` (MMS-4) | `generate_programme(1000, seed=0)` | Yalnızca `audit_programme` süresi (`time.perf_counter`); üretim süresi dahil değil. Aktivite ve ilişki sayısı test çıktısına yazılır | yok. 28 Kas ölçümü yaklaşık 80 sn; ACI-3 bitene kadar `xfail(strict=True)` |
+| 1.000 aktiviteli program 30 saniyenin altında kontrol edilir | `tests/test_performance.py` :: `test_d5_audit_1000_activities_under_30_seconds`, `@pytest.mark.slow` (MMS-4) | `generate_programme(1000, seed=0)` | Yalnızca `audit_programme` süresi (`time.perf_counter`); üretim süresi dahil değil. Aktivite ve ilişki sayısı test çıktısına yazılır | var. 28 Kas ölçümü yaklaşık 80 sn; ACI-3 (#33) sonrası yaklaşık 6 sn, xfail #44'te kaldırıldı |
 
 Yavaş testler yerelde `python -m pytest -q -m "not slow"` ile atlanabilir; CI'da çalışır.
 
