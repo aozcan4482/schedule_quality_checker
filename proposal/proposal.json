@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-04T10:02:00.594Z",
+ "saved": "2026-12-04T20:27:04.397Z",
  "proposal": {
   "course": "SEN0414",
   "stage": "proposal",
@@ -778,6 +778,62 @@
     "ref": "",
     "prev": "2c1dedc4138145b52d47c0d898b03a2e15b64cd93a2fa14472413526bd30cd13",
     "hash": "704ff0242a36b2c6acc685fa4c3de9e73dee38b3947cfddcf9638e184b0d7ef8"
+   },
+   {
+    "seq": 44,
+    "ts": "2026-12-04T20:25:16.101Z",
+    "member": "Mehmet Mert Seyhan",
+    "process": "P09",
+    "story": "S3",
+    "hours": 1.5,
+    "description": "Wrote the test plan mapping the S1–S7 stories and their scenarios to tests",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/8",
+    "kind": "work",
+    "ref": "",
+    "prev": "704ff0242a36b2c6acc685fa4c3de9e73dee38b3947cfddcf9638e184b0d7ef8",
+    "hash": "1cc5a48fa7960215afcb954d7ee2e17fcb79d418b478f896f67cdc475e58bf71"
+   },
+   {
+    "seq": 45,
+    "ts": "2026-12-04T20:25:43.953Z",
+    "member": "Mehmet Mert Seyhan",
+    "process": "P09",
+    "story": "S3",
+    "hours": 0.25,
+    "description": "Entry 13 had no deliverable in the repository; the test plan was done and delivered in entry 44 (pull request 8)",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/8",
+    "kind": "correction",
+    "ref": "13",
+    "prev": "1cc5a48fa7960215afcb954d7ee2e17fcb79d418b478f896f67cdc475e58bf71",
+    "hash": "915dd3798c2637285c51ba00c5326d8769c3eb1a75efae6a8842327c3dfd91a9"
+   },
+   {
+    "seq": 46,
+    "ts": "2026-12-04T20:26:24.220Z",
+    "member": "Mehmet Mert Seyhan",
+    "process": "P07",
+    "story": "S3",
+    "hours": 2,
+    "description": "Implemented the synthetic programme generator with seeded defects for checks 1–11 and 14",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/27",
+    "kind": "work",
+    "ref": "",
+    "prev": "915dd3798c2637285c51ba00c5326d8769c3eb1a75efae6a8842327c3dfd91a9",
+    "hash": "9e25b3c4c864eb401d60cab724698ccf8e5acd4699ed227cd5cb75ae020c496c"
+   },
+   {
+    "seq": 47,
+    "ts": "2026-12-04T20:26:52.277Z",
+    "member": "Mehmet Mert Seyhan",
+    "process": "P09",
+    "story": "",
+    "hours": 1,
+    "description": "Added the D5 performance test for a 1,000-activity programme; measured 65.8 s and marked it strict xfail until the performance fix",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/28",
+    "kind": "work",
+    "ref": "",
+    "prev": "9e25b3c4c864eb401d60cab724698ccf8e5acd4699ed227cd5cb75ae020c496c",
+    "hash": "8e8dbd7f032a3154b63c7f9b82bdb64da82f4b0608fbd99002d17e63de2bb9be"
    }
   ],
   "customers": [
