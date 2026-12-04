@@ -1,18 +1,18 @@
 # Work log taslakları ve devir notu — Burak Sami Şirin (`burak`)
 
-## Durum (2026-12-02)
+## Durum (2026-12-04)
 
-Biten (main'de): kontrol 1–5 shape'leri ve oranları, `graph/audit.py`, 27 Kasım teslimatı (PR #2), BRK-1 (PR #3), BRK-2 (PR #12), BRK-3 (PR #14); work log kayıtları 24–28 (PR #22); review notlarının takibi (PR #25)
+Biten (main'de): kontrol 1–5 shape'leri ve oranları, `graph/audit.py`, 27 Kasım teslimatı (PR #2), BRK-1 (PR #3), BRK-2 (PR #12), BRK-3 (PR #14), #25 (review notlarının takibi), BRK-4 (PR #34; #33 merge'den sonra kontrol 1–5'in 133 testi `main`'de yeşil), BRK-5 (PR #35); work log kayıtları 24–28 (PR #22). Review'lar: #33, #36, #42 (onay), #41 (değişiklik istendi: sahiplik tablosu `02` bölüm 2'den ayrılıyor)
 
-PR'da: #34 — BRK-4, kontrol 1–5 doğrulama süresi koruma testi (onay bekliyor: eylem, mehmet; merge: ardac)
+PR'da: —
 
 Sürüyor: —
 
-Beklediklerim: BRK-5, MMS-2'nin Excel gidiş-dönüş testini ve ESR-2'yi bekliyor; #33'ün (ACI-3) merge edilmesi ve Mehmet'in `test_performance.py`'deki xfail'i kaldırması (şu an `main`'de bu test kırmızı)
+Beklediklerim: — (görev listesindeki BRK-1–5 bitti). `main`'in CI'ı #33'ten beri kırmızı: D5 testi strict xfail iken XPASS; Mehmet'in #44'ü düzeltiyor
 
-Sıradaki adım: BRK-5 (9 Aralık: `tests/test_uctan_uca.py`'ye Excel girişli senaryo); haftalık toplantı notu (`docs/minutes/`; 30 Kasım notu henüz yazılmadı)
+Sıradaki adım: haftalık toplantı notu (`docs/minutes/`; 30 Kasım notu yazılmadı, 7 Aralık toplantısı Faz 2 kapısından (9 Ara) önce). Faz 2 için `v0.9.0` öncesi kontrol 1–5 tarafında açık iş yok; Arda Çiftçi'nin ve Eylem'in PR'larında ikinci reviewer'lık sürüyor
 
-Açık sorular: 10–27 Kasım çalışmalarının work log'a nasıl gireceği (Esra Kaya ve Arda Özcan'a sorulacak; geriye dönük toplu kayıt girilmeyecek)
+Açık sorular: 10–27 Kasım çalışmalarının work log'a nasıl gireceği (Esra Kaya ve Arda Özcan'a sorulacak; geriye dönük toplu kayıt girilmeyecek). Aşağıdaki "(doldurulacak)" satırlarının saatleri ve Workbench'e girişi
 
 ## Work log taslakları
 
@@ -30,3 +30,7 @@ harcanan süre yazılır.
 | 2026-12-01 | P07 | — | (doldurulacak) | Changed the checks 1 to 5 tests to canonical values and removed the unused day limit fallback in the audit | https://github.com/aozcan4482/schedule_quality_checker/pull/25 | hayır |
 | 2026-12-02 | P09 | — | (doldurulacak) | Reviewed pull request 33, compared the audit results of main and the branch on 52 programmes and measured the checks 1 to 5 validation time | https://github.com/aozcan4482/schedule_quality_checker/pull/33 | hayır |
 | 2026-12-02 | P09 | — | (doldurulacak) | Added a slow test that keeps the checks 1 to 5 validation of 1,000 activities under ten seconds | https://github.com/aozcan4482/schedule_quality_checker/pull/34 | hayır |
+| 2026-12-02 | P09 | S3 | (doldurulacak) | Added three end-to-end scenarios that write a synthetic programme to Excel, read it back and check that each check finds its seeded defects | https://github.com/aozcan4482/schedule_quality_checker/pull/35 | hayır |
+| 2026-12-03 | P09 | S1 | (doldurulacak) | Reviewed pull request 36, ran the full test suite merged with main and checked the graph counts for the 200-activity programme | https://github.com/aozcan4482/schedule_quality_checker/pull/36 | hayır |
+| 2026-12-03 | P09 | — | (doldurulacak) | Reviewed pull request 41 and compared the module guide's ownership table and check definitions with the architecture rules and the shapes | https://github.com/aozcan4482/schedule_quality_checker/pull/41 | hayır |
+| 2026-12-04 | P09 | — | (doldurulacak) | Reviewed pull request 42 on the namespace decision and confirmed the checks 1 to 5 tests stay green on main after the performance fix | https://github.com/aozcan4482/schedule_quality_checker/pull/42 | hayır |
