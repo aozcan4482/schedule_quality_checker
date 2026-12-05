@@ -2,10 +2,10 @@
 
 ## Durum (2026-12-05)
 Biten (main'de): EYL-R1 (#19), EYL-R2 (#20), EYL-2 (#29), EYL-3 (#36), EYL-1 bizim payımız (#42); work log 31–36 girildi
-PR'da: EYL-4 (part) — `docs/architecture-sync`: `ARCHITECTURE.md` bileşen durumu, R1 (çözüldü, 3.2 s), R3, R4, R5 ve iş listesi 4 Aralık `main`'ine göre
+PR'da: EYL-4 (part) — `docs/architecture-sync`: `ARCHITECTURE.md` bileşen durumu, R1 (çözüldü, 3.2 s), R3, R4, R5 ve iş listesi 4 Aralık `main`'ine göre; 7. bölüm: final proposal'ın model alanları için kodla eşleşen metinler ve bileşen diyagramı (son teslim 9 Ara)
 Sürüyor: EYL-1 — `07_KARARLAR.md`'de K-001'in "Verildi" olarak işlenmesi (kural seti repoda yok; Aysu'ya iletilecek)
 Beklediklerim: Arda Çiftçi: ACI-2 (v1.0.0) → EYL-4'ün kalanı. Arda: `report/writer.py` (bileşen tablosu ve diyagramlar ona göre)
-Sıradaki adım: v1.0.0 etiketi atılınca EYL-4'ü bitir: belgeyi etiketteki kodla son kez karşılaştır, `CheckResult`'ı sınıf modeline ekle, diyagramları final proposal'a hazırla
+Sıradaki adım: 7–8 Ara: rapor yazıcısı ve klasör modu main'e girince 1. ve 7. bölümü koda göre son kez kontrol et, EYL-4'ü (done) kapat; v1.0.0 etiketi yoksa teslim öncesi son main'e göre
 Açık sorular: iletilecek not (Arda Çiftçi): `validator.py`'deki üç sessiz varsayılan ve kontrol 6–14'te `sched:comparison`'ın okunmaması; bozuk `--shapes` dosyasında CLI'ın çıkış kodu `02` 5.6'da tanımlı değil (esra, arda); R3 kararı (`02` bölüm 4 cümlesi); `.gitignore`'a `.DS_Store` (ardac)
 
 ## Kayıt taslakları
@@ -19,3 +19,4 @@ Açık sorular: iletilecek not (Arda Çiftçi): `validator.py`'deki üç sessiz 
 | 2026-12-02 | P09 | S1 | 1 | Wrote the mapping tests: every activity field goes to its property and datatype, empty fields write no triple, K-002 types, relationship order, and mapper values match the vocabulary ranges | https://github.com/aozcan4482/schedule_quality_checker/pull/29 | evet (35) |
 | 2026-12-02 | P09 | S1 | 1 | Added the S1 graph-side test: a 200-activity synthetic programme written to Excel and read back maps to one activity and one relationship node per row, in order | https://github.com/aozcan4482/schedule_quality_checker/pull/36 | evet (36) |
 | 2026-12-05 | P04 | — | 0.5 | Brought graph/ARCHITECTURE.md up to date with main: component status, the performance risk closed at 3.2 s, and the status of the other risks and follow-up work | (PR linki) | hayır |
+| 2026-12-05 | P04 | — | 0.5 | Wrote the final proposal's class, data, interface and interaction models from the code into graph/ARCHITECTURE.md, with a component diagram | (PR linki) | hayır |

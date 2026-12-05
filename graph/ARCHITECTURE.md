@@ -4,8 +4,9 @@ Sahip: Eylem Sarıbal (`eylem`) · İkinci: Burak Sami Şirin (`burak`) · Göre
 Kaynak: `proposal/proposal.json` (sıra modeli, sınıf modeli, bileşen modeli), `docs/rules/01`, `02`, `07`
 İncelenen kod: `main`, `03557c6` (30 Kasım 2026); bileşen durumu ve riskler `94f83c4` (4 Aralık 2026) ile güncellendi
 
-Bu belge, proposal'daki mimarinin bugünkü kodla karşılaştırmasıdır. Beş bölümü vardır: bileşenler ve
-sahipleri, veri akışı, sınırlardaki sözleşmeler, sınıf modeli ve kodla farkları, açık riskler.
+Bu belge, proposal'daki mimarinin bugünkü kodla karşılaştırmasıdır. Bölümleri: bileşenler ve
+sahipleri, veri akışı, sınırlardaki sözleşmeler, sınıf modeli ve kodla farkları, açık riskler, bu incelemeden
+çıkan işler ve final proposal için modeller.
 Sözleşmelerin kendisi `docs/rules/02_MIMARI_SOZLESMELER.md`'dedir. Bu belge onları tekrar etmez, yalnızca
 nereye bağlandıklarını gösterir. İkisi çelişirse `02` geçerlidir.
 
@@ -144,6 +145,8 @@ classDiagram
         resource: str?
     }
     class Relationship {
+        predecessor: str
+        successor: str
         relationship_type: str
         lag: float
     }
@@ -232,3 +235,64 @@ Durum: 4 Aralık.
 | `validator.py`'deki sessiz varsayılanlar ve kontrol 6–14'te `sched:comparison` için not | eylem → ardac | `04` bölüm 8 notu | İletilecek |
 | R3: ek türler ya kullanılsın ya `02` bölüm 4 düzeltilsin | eylem → arda, burak, ardac | — | Açık |
 | `CheckResult`'ın final proposal'ın sınıf modeline eklenmesi; bileşen ve sınıf diyagramlarının `v1.0.0` ile son kontrolü | eylem → arda | EYL-4 | `v1.0.0`'ı (ACI-2) bekliyor |
+
+## 7. Final proposal için modeller
+
+Final teslimde proposal'ın model alanları (`classModel`, `model_Data`, `model_Interface`, `model_Interaction`,
+`sequence`) kodun bugünkü hâline göre güncellenmeli. Aşağıdaki metinler `graph/models.py`, `graph/audit.py`,
+`cli/__main__.py` ve kural dosyalarıyla karşılaştırılarak yazıldı; Workbench'e olduğu gibi yapıştırılabilir.
+Proposal dosyası arda'nındır; metinler onun ya da final proposal'ı dolduran kişinin kullanması içindir.
+
+Proposal'daki hâline göre farklar: `CheckResult` sınıfı eklendi; ilişkilerin Project'te tutulduğu ve aktiviteleri
+kimlikleriyle bağladığı yazıldı; Metrics'in iki modüle bölündüğü (K-008) ve `graph/audit.py` giriş noktası
+eklendi; RDF tarafında IRI şeması, `schedule.ttl` ve K-002 türleri anlatıldı.
+
+Rapor yazıcısı (`report/writer.py`) ve klasör modu (`cli/summary.py`, PR #55) 5 Aralık'ta henüz `main`'de değil.
+Metinler onların `02` bölüm 5.5 ve 5.6'daki sözleşmelerine göre yazıldı; teslimden önce EYL-4'ün son adımında
+koda göre bir kez daha kontrol edilecek.
+
+**`classModel`**
+```text
+Project has a name and a data date and holds many Activities and many Relationships. Activity has an id, name, type (Task, Milestone, Level of Effort, Summary), status (Not Started, In Progress, Complete), duration, start, finish, actual start, actual finish, total float, constraint type, baseline finish and resource. Relationship links a predecessor Activity to a successor Activity by their ids and has a type (FS, SS, FF, SF) and a lag. Check has a number, a name, a threshold and a counting rule, read from the rules files. CheckResult is the outcome of one Check for the project: measured value, threshold, comparison, status (Pass, Fail or Not Applicable), the number of offending items and the number of applicable items. Finding links one Check, by its number, to one Activity or Relationship, by its id, and has a measured value and a message. AuditReport belongs to one Project and holds one CheckResult per check (1 to 11 and 14) and the list of Findings.
+```
+
+**`model_Data`**
+```text
+Class diagram: Project, Activity, Relationship, Check, CheckResult, Finding and AuditReport as in the class model (graph/models.py). In the RDF graph the project is sched:project_main, each activity sched:activity_<id> and each relationship sched:relationship_<n>; the vocabulary is described in RDFS in graph/schedule.ttl. Incomplete tasks are also typed sched:IncompleteActivity and, with a positive duration, sched:PositiveDurationActivity. One SHACL node shape per check, in shapes/dcma_1_5.ttl (checks 1-5) and shapes/float_date_resource_shapes.ttl (checks 6-11 and 14), selects its activities or links with a SPARQL target; each sched:CheckN node carries the check's threshold, comparison and counting rule, so a threshold is changed in the rules file, not in code. Findings and results are not written to the graph.
+```
+
+**`model_Interface`**
+```text
+Component diagram: the CLI (cli/) calls the Reader (reader/, openpyxl and re), which returns a Project or stops with every missing sheet, missing column and unreadable cell. The audit entry point (graph/audit.py) checks the rules files, has the Mapper (graph/models.py, RDFLib) build the RDF graph, has the Validator (graph/validator.py, pySHACL) check it against the shapes, and has Metrics compute the ratios and the baseline execution index with SPARQL (graph/ratios.py for checks 1-5, graph/metrics.py for checks 6-11 and 14). The ReportWriter (report/, openpyxl) writes the Excel report; for a folder the CLI also writes one summary table. The file contracts are the three-sheet input template (Project, Activities, Relationships) and the three-sheet report (Summary, Findings, Method).
+```
+
+**`model_Interaction`**
+```text
+Sequence diagram: the planning engineer runs python -m cli with a file or folder path; for each workbook the tool calls read_programme, audit_programme and write_report and prints the report path, or prints the missing columns and unreadable cells and stops without a report; the project manager opens the report and reads the Summary sheet.
+```
+
+**`sequence`**
+```text
+The planning engineer calls the command-line tool with a path. The tool asks the Reader for the programme and receives a Project, or a TemplateError listing the missing sheets, missing columns and unreadable cells, in which case it stops. It passes the Project to audit_programme, which checks the rules files, has the Mapper build the RDF graph, has the Validator (pySHACL) return the findings and has Metrics run the SPARQL queries for one result per check, and returns an AuditReport. The tool passes the AuditReport to the ReportWriter, which writes the Excel file and returns its path, and the tool prints the path for the engineer.
+```
+
+Bileşen diyagramı (final proposal için, bölüm 1'deki bağımlılık yönüyle aynı):
+
+```mermaid
+flowchart LR
+    PE([Planning engineer]) -->|path| CLI["cli<br/>argparse, pathlib, threads"]
+    CLI -->|read_programme| R["reader<br/>openpyxl, re"]
+    R -->|Project / TemplateError| CLI
+    CLI -->|audit_programme| A["graph.audit"]
+    A --> M["Mapper<br/>graph.models, RDFLib"]
+    A --> V["Validator<br/>graph.validator, pySHACL"]
+    A --> Q["Metrics<br/>graph.ratios, graph.metrics, SPARQL"]
+    S[("shapes/*.ttl<br/>rules files")] --> V
+    S --> Q
+    A -->|AuditReport| CLI
+    CLI -->|write_report| W["ReportWriter<br/>report, openpyxl"]
+    W --> X[("Excel report<br/>Summary, Findings, Method")]
+    T[("Excel template<br/>Project, Activities, Relationships")] --> R
+```
+
+Sınıf diyagramı bölüm 4'tedir; sıra diyagramı bölüm 2'dedir.
