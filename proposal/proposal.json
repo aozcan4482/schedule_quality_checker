@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-05T15:17:34.230Z",
+ "saved": "2026-12-05T15:43:06.587Z",
  "proposal": {
   "course": "SEN0414",
   "stage": "proposal",
@@ -988,6 +988,20 @@
     "ref": "",
     "prev": "aeecf4cdbe4591370e8964c04fe466ba24b0543b0bd0a220d41518c96959c488",
     "hash": "2c4aaa710012a4e5251cd7006bb9e007b94b35080a8303b0f801e9e5d83ceb09"
+   },
+   {
+    "seq": 59,
+    "ts": "2026-12-05T15:41:49.577Z",
+    "member": "Esra Kaya",
+    "process": "P09",
+    "story": "",
+    "hours": 0.5,
+    "description": "Performed the weekly work-log integrity check on 4 December.",
+    "evidence": "",
+    "kind": "work",
+    "ref": "",
+    "prev": "2c4aaa710012a4e5251cd7006bb9e007b94b35080a8303b0f801e9e5d83ceb09",
+    "hash": "b4aca28e56c6ae3b5cccbd7ccaea14756a1591a2864e3d448be833174b75bf5f"
    }
   ],
   "customers": [
