@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-04T20:27:04.397Z",
+ "saved": "2026-12-05T09:40:44.564Z",
  "proposal": {
   "course": "SEN0414",
   "stage": "proposal",
@@ -834,6 +834,20 @@
     "ref": "",
     "prev": "9e25b3c4c864eb401d60cab724698ccf8e5acd4699ed227cd5cb75ae020c496c",
     "hash": "8e8dbd7f032a3154b63c7f9b82bdb64da82f4b0608fbd99002d17e63de2bb9be"
+   },
+   {
+    "seq": 48,
+    "ts": "2026-12-05T09:40:34.303Z",
+    "member": "Eylem Sarıbal",
+    "process": "P04",
+    "story": "",
+    "hours": 0.5,
+    "description": "Brought graph/ARCHITECTURE.md up to date with main: component status, the performance risk closed at 3.2 s, and the status of the other risks and follow-up work",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/51",
+    "kind": "work",
+    "ref": "",
+    "prev": "8e8dbd7f032a3154b63c7f9b82bdb64da82f4b0608fbd99002d17e63de2bb9be",
+    "hash": "c8c6d164e3a395b133891f36d4698dd22ea0565faff4f0d9ee1ba287adbb0ec2"
    }
   ],
   "customers": [
