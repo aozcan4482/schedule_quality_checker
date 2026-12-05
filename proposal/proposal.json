@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-05T16:07:47.103Z",
+ "saved": "2026-12-05T16:27:23.687Z",
  "proposal": {
   "course": "SEN0414",
   "stage": "proposal",
@@ -1016,6 +1016,20 @@
     "ref": "",
     "prev": "b4aca28e56c6ae3b5cccbd7ccaea14756a1591a2864e3d448be833174b75bf5f",
     "hash": "6dc42b7c3f343dba7b0cd730274b08a50896b3d3e3927cf123fff0c140c79222"
+   },
+   {
+    "seq": 61,
+    "ts": "2026-12-05T16:27:11.883Z",
+    "member": "Aysu Akdüzen",
+    "process": "P03",
+    "story": "",
+    "hours": 2,
+    "description": "Wrote the Turkish user guide: exporting from P6 and MS Project, running the tool, error messages, reading the report and changing thresholds",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/60",
+    "kind": "work",
+    "ref": "",
+    "prev": "6dc42b7c3f343dba7b0cd730274b08a50896b3d3e3927cf123fff0c140c79222",
+    "hash": "26856fdbd90e21b2430ca7a26c7f41e6a04413b39e802bb59dd5d11e656cac89"
    }
   ],
   "customers": [
