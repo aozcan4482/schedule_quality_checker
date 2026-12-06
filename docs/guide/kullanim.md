@@ -5,8 +5,7 @@ Sahip: Aysu Akdüzen (`aysu`) · Görev: AYS-5 · Okuyucu: planlama mühendisi v
 Bu kılavuz, yüklenicinin programını Excel şablonuna aktarmayı, aracı çalıştırmayı, raporu okumayı ve
 eşikleri firmanıza göre değiştirmeyi anlatır. Kurulum için `README.md`'ye bakın.
 
-> **Not.** Şablon başlıklarının firmayla teyidi (K-005) sürüyor. Bölüm 2'deki başlıklar ve diğer yazımlar
-> teyitten sonra güncellenebilir; değişirse bu kılavuz da güncellenir.
+Şablon başlıkları ve rapor dili firmanın planlama ekibiyle teyit edilmiştir (K-005, K-006; 6 Aralık 2026).
 
 ---
 
