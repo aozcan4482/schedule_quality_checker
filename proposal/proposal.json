@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-05T19:22:10.742Z",
+ "saved": "2026-12-06T15:17:54.986Z",
  "proposal": {
   "course": "SEN0414",
   "stage": "proposal",
@@ -1058,6 +1058,34 @@
     "ref": "",
     "prev": "c04d6065b2eab5d7fd48ceb421b9fafac3477f37351cb3b0cc33a002133f6411",
     "hash": "6e999d9da5ab6cbe817083d95ba29b3132bf18aa90c9670bc98f91c1b583031a"
+   },
+   {
+    "seq": 64,
+    "ts": "2026-12-06T15:15:46.184Z",
+    "member": "Esra Kaya",
+    "process": "P07",
+    "story": "S5",
+    "hours": 1,
+    "description": "Added and tested the --shapes and --workers CLI options, including error handling for invalid rule files.",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/67",
+    "kind": "work",
+    "ref": "",
+    "prev": "6e999d9da5ab6cbe817083d95ba29b3132bf18aa90c9670bc98f91c1b583031a",
+    "hash": "d5868bdc883f853098a3fc178195d6a01242408a91a1f3401ae00d1793b337df"
+   },
+   {
+    "seq": 65,
+    "ts": "2026-12-06T15:17:23.157Z",
+    "member": "Esra Kaya",
+    "process": "P07",
+    "story": "S5",
+    "hours": 0.25,
+    "description": "Connected the CLI to the real Excel report writer, removed the temporary writer, and ran the full test suite.",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/67",
+    "kind": "work",
+    "ref": "",
+    "prev": "d5868bdc883f853098a3fc178195d6a01242408a91a1f3401ae00d1793b337df",
+    "hash": "25c03769810e25777ffd7adb66e77ed761f13122919b768180ec7d2686e2d24f"
    }
   ],
   "customers": [
