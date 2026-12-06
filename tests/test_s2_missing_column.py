@@ -217,3 +217,33 @@ def test_s2_message_lists_every_problem(tmp_path):
 
     assert text.startswith("The programme template cannot be read; no report was written.")
     assert text.count("Unreadable cell:") == 2
+
+
+# --- Bozuk dosya (TEST_PLAN bölüm 5, madde 7) ---------------------------------------------------
+
+def _zip_without_workbook(path):
+    import zipfile
+
+    with zipfile.ZipFile(path, "w") as archive:
+        archive.writestr("notes.txt", "not a workbook")
+
+
+@pytest.mark.parametrize("kind", ["empty", "text", "zip_without_workbook"])
+def test_s2_corrupt_xlsx_is_a_template_error(tmp_path, kind):
+    path = tmp_path / "programme.xlsx"
+    if kind == "empty":
+        path.write_bytes(b"")
+    elif kind == "text":
+        path.write_text("Activity ID;Activity Name", encoding="utf-8")
+    else:
+        _zip_without_workbook(path)
+
+    error = read_error(path)
+
+    assert error.missing_sheets == [] and error.missing_columns == []
+    assert len(error.cell_errors) == 1
+    cell = error.cell_errors[0]
+    assert (cell.row, cell.value) == (0, "programme.xlsx")
+    assert "not a readable Excel workbook" in str(error)
+    assert "Unreadable file: programme.xlsx is not a readable Excel workbook" in str(error)
+    assert path.exists()
