@@ -4,7 +4,7 @@
 # story:    S1, S2
 # contract: 02#5.4 clean.py, 02#3 kanonik değerler
 # depends:  -
-# status:   wip
+# status:   stable
 """Hücre değerlerini temizleyen kurallar.
 
 Planlama mühendisi programı P6'dan, MS Project'ten ya da elle şablona aktarır; aynı değer farklı
@@ -56,7 +56,7 @@ def _show(value: object) -> str:
 # --- Süre, total float, lag (iş günü) ----------------------------------------------------------
 
 # Bir sayı ve isteğe bağlı iş günü birimi. Metindeki ondalık en çok iki hanedir: "1.200" gibi bir
-# değer binlik ayırıcı mı ondalık mı belli olmadığı için kabul edilmez (TEMPLATE.md SORU-7).
+# değer binlik ayırıcı mı ondalık mı belli olmadığı için kabul edilmez (TEMPLATE.md bölüm 6, S7).
 _WORKDAY_RE = re.compile(
     r"^(?P<num>[+-]?\d+(?:[.,]\d{1,2})?)\s*(?P<unit>d|day|days|gün|gun|iş günü|is gunu)?$",
     re.IGNORECASE,
@@ -170,7 +170,7 @@ def parse_date(value: object) -> date | None:
 
 # Anahtarlar _key() biçimindedir. Değerler 02 bölüm 3'teki kanonik yazımlardır; diğer modüller
 # (kontroller, rapor) yalnızca bu yazımlara güvenir.
-# SQC-DECISION(K-005): Türkçe ve P6/MS Project yazımları TEMPLATE.md bölüm 4.3'teki önerilerdir.
+# Türkçe ve P6/MS Project yazımları K-005 ile onaylandı (TEMPLATE.md bölüm 4.3).
 _ACTIVITY_TYPES = {
     "task": "Task", "task dependent": "Task", "resource dependent": "Task", "görev": "Task",
     "milestone": "Milestone", "start milestone": "Milestone", "finish milestone": "Milestone",
