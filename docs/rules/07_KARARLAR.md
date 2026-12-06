@@ -1,6 +1,6 @@
 # 07 — Kararlar
 
-Kural seti sürüm 1.1 · 2026-12-06
+Kural seti sürüm 1.2 · 2026-12-06
 
 Bu dosyanın tek amacı: **ekibin verdiği ve vermesi gereken tasarım kararlarını** tek yerde tutmak.
 Bir tasarım seçimi yapmadan önce buraya bak. "Verildi" durumundaki bir kararı kod yazarken değiştirme;
@@ -14,8 +14,8 @@ Yeni karar eklemek ya da bir kararı değiştirmek: `02_MIMARI_SOZLESMELER.md` b
 | K-002 | Hangi aktiviteler sayılır | Verildi | burak, ardac | — |
 | K-003 | Eşikler yalnızca kural dosyalarında | Verildi | burak, ardac | — |
 | K-004 | O4'ün ölçüm sorgusu | Açık (önerilen sorgu kullanılıyor) | arda | 8 Aralık 20:00 |
-| K-005 | Şablon başlıkları ve kabul edilen diğer yazımlar | Açık (geçici başlıklar) | aysu, arda | 8 Aralık 18:00 |
-| K-006 | Rapor ve mesaj dili | Açık (geçici: İngilizce) | arda | 8 Aralık 18:00 |
+| K-005 | Şablon başlıkları ve kabul edilen diğer yazımlar | Verildi (6 Aralık, firmanın onayı): `02` bölüm 6.1'deki başlıklar | aysu, arda | — |
+| K-006 | Rapor ve mesaj dili | Verildi (6 Aralık, firmanın onayı): İngilizce | arda | — |
 | K-007 | Gerçek programlar | Verildi | arda, mehmet | — |
 | K-008 | İki oran modülü | Verildi | burak, ardac | — |
 | K-009 | Kural setinin yeri | Verildi | arda | — |
@@ -73,7 +73,20 @@ Arda Özcan sorgunun kesin hâlini ve neden genişletildiğini final proposal'da
 
 ## K-005 — Şablon başlıkları ve kabul edilen diğer yazımlar
 
-Açık. Geçici başlıklar `02` bölüm 6.1'dedir. Karar verilecek: (a) şablondaki kesin başlıklar, (b) kabul edilecek
+Verildi (6 Aralık 2026). Firmanın planlama ekibi sorumlusu, ekibin önerisini olduğu gibi onayladı
+(`docs/customer/2026-12-06-template-and-language.md`):
+
+- (a) Kesin başlıklar `02` bölüm 6.1'deki 19 başlıktır.
+- (b) Kabul edilen diğer yazımlar `reader/template.py`'deki `aliases` listeleridir (P6, MS Project, Türkçe).
+  Büyük/küçük harf ve fazla boşluk farkı önemsizdir. Project sayfası iki biçimde okunur.
+- (c) Süreler, total float ve lag iş günüdür: `12`, `12d`, `12 days`, `12 gün`, `12 iş günü`; negatif total
+  float ve lag kabul edilir. Saat, takvim günü, hafta ve ay birimleri kabul edilmez; okunamayan hücre olarak
+  mesajla bildirilir (araç takvim hesabı yapmaz).
+
+Kodda değişiklik gerekmez; `reader/TEMPLATE.md`'deki "geçici" notlarını ve `SQC-DECISION(K-005)` işaretlerini
+Aysu kaldırır (AYS-3).
+
+Kararın ilk metni: Karar verilecek: (a) şablondaki kesin başlıklar, (b) kabul edilecek
 diğer yazımlar (P6 ve MS Project dışa aktarımındaki adlar, Türkçe adlar: ör. "Toplam Bolluk", "Öncül"),
 (c) süre birimleri ("d", "days", "gün", "iş günü"). Proposal'ın risk planı şablonun planlama ekibiyle ilk hafta
 kararlaştırılmasını istiyordu; bu gecikmiştir. Aysu başlık listesini çıkarır (AYS-R1), Arda Özcan firmaya teyit
@@ -81,7 +94,12 @@ ettirir (ARD-3), sonuç `reader/TEMPLATE.md`'ye ve `02` bölüm 6.1'e yazılır.
 
 ## K-006 — Rapor ve mesaj dili
 
-Açık. Geçici: İngilizce (sayfa adları `Summary`, `Findings`, `Method`; sonuçlar `Pass`, `Fail`, `Not Applicable`;
+Verildi (6 Aralık 2026). Rapor ve mesajlar **İngilizce** kalır; firmanın planlama ekibi sorumlusu onayladı
+(`docs/customer/2026-12-06-template-and-language.md`). Gerekçe: shape mesajları ve sayım kuralı metinleri kural
+dosyalarında İngilizce; yalnızca başlıkları çevirmek karışık dilde bir rapor verirdi, rapor yükleniciye de
+gönderiliyor. Türkçe ya da iki dilli rapor bir sonraki sürüm için not edildi.
+
+Kararın ilk metni: Geçici: İngilizce (sayfa adları `Summary`, `Findings`, `Method`; sonuçlar `Pass`, `Fail`, `Not Applicable`;
 shape mesajları ve `sched:countingRule` metinleri zaten İngilizce). Raporu okuyacak ekip Türkçe çalışıyor ve rapor
 yükleniciye gönderiliyor. Karar verilecek: rapor İngilizce mi, Türkçe mi, iki dilli mi. Arda Özcan firmaya sorar.
 Türkçe seçilirse yalnızca görünen metinler değişir; `PASS`/`FAIL`/`NOT_APPLICABLE` sabitlerinin değerleri ve

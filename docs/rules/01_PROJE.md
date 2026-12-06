@@ -1,6 +1,6 @@
 # 01 — Proje: amaç, kapsam, hedefler
 
-Kural seti sürüm 1.1 · 2026-12-06
+Kural seti sürüm 1.2 · 2026-12-06
 
 Bu dosyanın tek amacı: Schedule Quality Checker'ın **ne olduğunu, ne yaptığını ve ne yapmadığını**
 tanımlamak. Kaynak: `proposal/proposal.json` (SEN0414 Advanced Programming, 2026-2027 Güz, proposal).
@@ -156,12 +156,12 @@ Son teslim 9 Aralık'tır (K-011).
 | Kontrol 1–5 (Burak) | `main`'de; S3 kabul testi (#3), S5 eşik testleri (#12), kural dosyası hataları (#14) |
 | Kontrol 6–11, BEI (Arda Çiftçi) | `main`'de; S4 (#9); D5 performansı 1.000 aktivitede 3,2 sn (#33) |
 | Sözlük ve mapper (Eylem) | `main`'de; `graph/schedule.ttl` (#20), eşleme testleri (#29, #36); mimari belgesi (#19, #51); K-001 Verildi |
-| `reader/` (Aysu) | `main`'de: `read_programme` (#16), boş şablon üretici (#38), O2 = 19/19 (#56). Başlık teyidi (K-005) açık |
+| `reader/` (Aysu) | `main`'de: `read_programme` (#16), boş şablon üretici (#38), O2 = 19/19 (#56). Başlıklar firmaca onaylandı (K-005 Verildi) |
 | Sentetik program üreteci (Mehmet) | `main`'de: `generate_programme` (#27), `write_template` (#31), O1 ölçümü (#32), dört proposal senaryosu (#49), performans testi (#28, #44) |
 | `cli/` (Esra) | `main`'de: tek dosya (#40) ve klasör modu (#55). Rapor yerine geçici yazıcı (`cli/_stubs.py`) kullanıyor |
-| `report/` (Arda Özcan) | **Yok.** Faz 2'nin ilk işi |
+| `report/` (Arda Özcan) | `main`'de: `write_report` ve Summary (#66); Findings ve Method PR #68'de. Rapor dili İngilizce (K-006 Verildi) |
 | `README.md`, `pyproject.toml`, `.gitignore`, CI, PR şablonu (Arda Çiftçi) | `main`'de (#10, #11, #21) |
-| Kural seti (Arda Özcan) | Bu PR ile repoda (sürüm 1.1); 28 Kasım–6 Aralık arasında zip olarak kullanıldı |
+| Kural seti (Arda Özcan) | Repoda (#64); sürüm 1.2. 28 Kasım–6 Aralık arasında zip olarak kullanıldı |
 
 `main`'de `python -m pytest -q` (6 Aralık, `aae3c94`): **492 passed**.
 

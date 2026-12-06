@@ -1,6 +1,6 @@
 # Üye dosyası — Mehmet Mert Seyhan (`mehmet`)
 
-Kural seti sürüm 1.1 · 2026-12-06
+Kural seti sürüm 1.2 · 2026-12-06
 
 Bu dosyanın tek amacı: **Mehmet'in** rolünü, kapsamını, kurulumunu ve görevlerini tanımlamak.
 Yalnızca Mehmet ile çalışan araç bu dosyayı uygular.

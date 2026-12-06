@@ -1,6 +1,6 @@
 # 02 — Mimari ve sabit sözleşmeler
 
-Kural seti sürüm 1.1 · 2026-12-06
+Kural seti sürüm 1.2 · 2026-12-06
 
 Bu dosyanın tek amacı: **hangi kodun nerede duracağını, kimin olduğunu ve modüllerin birbirine hangi
 sabit arayüzlerle bağlandığını** tanımlamak. Yedi ayrı araçla yazılan kodun birleşince çalışması bu
@@ -397,10 +397,11 @@ kullanılır; ürün kodu (`reader/`, `graph/`, `report/`, `cli/`) `tests` paket
 
 ### 6.1 Girdi şablonu (19 gerekli sütun, O2)
 
-Başlıklar geçicidir: K-005 kapanınca (AYS-R1) kesin başlıklar ve kabul edilen diğer yazımlar burada ve
-`reader/template.py`'de birlikte güncellenir. `field` sütunu değişmez.
+Başlıklar kesindir (K-005, 6 Aralık; firmanın onayı). Kabul edilen diğer yazımlar `reader/template.py`'deki
+`aliases` listeleridir. Süreler, total float ve lag iş günüdür (`12`, `12d`, `12 days`, `12 gün`, `12 iş günü`);
+saat, takvim günü, hafta ve ay kabul edilmez. `field` sütunu değişmez.
 
-| Sayfa | Başlık (geçici) | `field` | Tür |
+| Sayfa | Başlık | `field` | Tür |
 | --- | --- | --- | --- |
 | Project | Project Name | `name` | metin |
 | Project | Data Date | `data_date` | tarih |

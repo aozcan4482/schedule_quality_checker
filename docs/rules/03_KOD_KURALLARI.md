@@ -1,6 +1,6 @@
 # 03 — Kod kuralları ve yorum satırı protokolü
 
-Kural seti sürüm 1.1 · 2026-12-06
+Kural seti sürüm 1.2 · 2026-12-06
 
 Bu dosyanın tek amacı: **kodun nasıl yazılacağını** ve yedi ayrı aracın ürettiği kodun birbirini
 tanıması için **yorum satırlarının nasıl kullanılacağını** tanımlamak.
@@ -11,7 +11,7 @@ tanıması için **yorum satırlarının nasıl kullanılacağını** tanımlama
 | --- | --- |
 | Değişken, fonksiyon, sınıf, dosya, klasör, RDF terimi adları | İngilizce |
 | Yorum satırları ve docstring'ler | Türkçe (mevcut İngilizce docstring'ler olduğu gibi kalır) |
-| Kullanıcının gördüğü metinler: CLI mesajları, rapor başlıkları, bulgu mesajları | İngilizce, K-006 kapanana kadar |
+| Kullanıcının gördüğü metinler: CLI mesajları, rapor başlıkları, bulgu mesajları | İngilizce (K-006) |
 | Commit mesajları ve PR başlıkları | İngilizce |
 | `docs/` altındaki belgeler | Türkçe (test raporu ve proposal metinleri İngilizce) |
 

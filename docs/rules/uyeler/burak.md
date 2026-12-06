@@ -1,6 +1,6 @@
 # Üye dosyası — Burak Sami Şirin (`burak`)
 
-Kural seti sürüm 1.1 · 2026-12-06
+Kural seti sürüm 1.2 · 2026-12-06
 
 Bu dosyanın tek amacı: **Burak'ın** rolünü, kapsamını, kurulumunu ve görevlerini tanımlamak.
 Yalnızca Burak ile çalışan araç bu dosyayı uygular.

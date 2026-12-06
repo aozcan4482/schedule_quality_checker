@@ -1,6 +1,6 @@
 # Üye dosyası — Aysu Akdüzen (`aysu`)
 
-Kural seti sürüm 1.1 · 2026-12-06
+Kural seti sürüm 1.2 · 2026-12-06
 
 Bu dosyanın tek amacı: **Aysu'nun** rolünü, kapsamını, kurulumunu ve görevlerini tanımlamak.
 Yalnızca Aysu ile çalışan araç bu dosyayı uygular.
@@ -84,7 +84,7 @@ Bu görev de branch → PR → `main` yolundan geçer (`Task: AYS-R1 (done)`). W
 | Kimden | Ne | Hazır değilse |
 | --- | --- | --- |
 | Eylem | `graph.models.Project`, `Activity`, `Relationship` (hazır) | — |
-| Arda Özcan | Firmanın başlık yanıtı (K-005) | Geçici başlıklarla devam; `SQC-DECISION(K-005)` |
+| Arda Özcan | Firmanın başlık yanıtı (K-005) | Verildi (6 Aralık): `02` bölüm 6.1 ve `reader/template.py`'deki diğer yazımlar onaylandı |
 | Mehmet | `tests.synthetic.write_template` | Testte şablonu doğrudan openpyxl ile kur |
 
 ## 7. İdari görevler
