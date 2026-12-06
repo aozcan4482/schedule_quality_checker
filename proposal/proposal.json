@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-06T16:46:31.905Z",
+ "saved": "2026-12-06T17:27:13.882Z",
  "proposal": {
   "course": "SEN0414",
   "stage": "proposal",
@@ -1184,6 +1184,62 @@
     "ref": "",
     "prev": "2f842087e5bd8df2b84a4e5009f0943d2f57eabf7d9557c69e0d19b105635060",
     "hash": "ee56125f7aa9a1896822aa53b992cdcfd3a41a5f2fe6d478933d05c10f297f06"
+   },
+   {
+    "seq": 73,
+    "ts": "2026-12-06T17:26:24.027Z",
+    "member": "Arda Çiftçi",
+    "process": "P10",
+    "story": "",
+    "hours": 1,
+    "description": "On 30 November, wrote README.md with setup steps, module ownership, usage instructions, and confidentiality rules (ACI-R1)",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/11",
+    "kind": "work",
+    "ref": "",
+    "prev": "ee56125f7aa9a1896822aa53b992cdcfd3a41a5f2fe6d478933d05c10f297f06",
+    "hash": "80c1686879076d7f484b2faa116f61bc355c5356a932ec3102f2d348352f7a4c"
+   },
+   {
+    "seq": 74,
+    "ts": "2026-12-06T17:26:37.322Z",
+    "member": "Arda Çiftçi",
+    "process": "P10",
+    "story": "",
+    "hours": 0.25,
+    "description": "Output of entry 12 was never committed; README.md with setup steps was redone and delivered in entry 73",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/11",
+    "kind": "correction",
+    "ref": "12",
+    "prev": "80c1686879076d7f484b2faa116f61bc355c5356a932ec3102f2d348352f7a4c",
+    "hash": "dca3c4024361323f34056c3f9251c9de46c7166530e251f27ebb818df9f32e2a"
+   },
+   {
+    "seq": 75,
+    "ts": "2026-12-06T17:26:50.527Z",
+    "member": "Arda Çiftçi",
+    "process": "P13",
+    "story": "",
+    "hours": 1,
+    "description": "Aligned graph/GUIDE_TR_EN.md (TR and EN) with module ownership in 02_MIMARI_SOZLESMELER.md and decision K-002 (ACI-5)",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/41",
+    "kind": "work",
+    "ref": "",
+    "prev": "dca3c4024361323f34056c3f9251c9de46c7166530e251f27ebb818df9f32e2a",
+    "hash": "b90f35140075983741b6b4f0a52aabea5daacf52a1b1fa17a65091f715cff7cb"
+   },
+   {
+    "seq": 76,
+    "ts": "2026-12-06T17:26:54.639Z",
+    "member": "Arda Çiftçi",
+    "process": "P08",
+    "story": "",
+    "hours": 1.5,
+    "description": "Completed Phase 2 integration verification (0 stubs, 0 O4 violations, 541 tests passing), merged approved PRs, and published v0.9.0 pre-release (ACI-2, ACI-4)",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/releases/tag/v0.9.0",
+    "kind": "work",
+    "ref": "",
+    "prev": "b90f35140075983741b6b4f0a52aabea5daacf52a1b1fa17a65091f715cff7cb",
+    "hash": "743019657e3fbf1189e631193bb2c46c501e830b74078c713aaa372a735d957e"
    }
   ],
   "customers": [
