@@ -1,18 +1,18 @@
 # Work log taslakları ve devir notu — Burak Sami Şirin (`burak`)
 
-## Durum (2026-12-04)
+## Durum (2026-12-05)
 
-Biten (main'de): kontrol 1–5 shape'leri ve oranları, `graph/audit.py`, 27 Kasım teslimatı (PR #2), BRK-1 (PR #3), BRK-2 (PR #12), BRK-3 (PR #14), #25 (review notlarının takibi), BRK-4 (PR #34; #33 merge'den sonra kontrol 1–5'in 133 testi `main`'de yeşil), BRK-5 (PR #35); work log kayıtları 24–28 (PR #22). Review'lar: #33, #36, #42 (onay), #41 (değişiklik istendi: sahiplik tablosu `02` bölüm 2'den ayrılıyor)
+Biten (main'de): kontrol 1–5 shape'leri ve oranları, `graph/audit.py`, 27 Kasım teslimatı (PR #2), BRK-1 (PR #3), BRK-2 (PR #12), BRK-3 (PR #14), #25 (review notlarının takibi), BRK-4 (PR #34; #33'ten sonra kontrol 1–5'in 133 testi yeşil), BRK-5 (PR #35); work log kayıtları 24–28 (PR #22); devir notu (#45). Review'lar: #33, #36, #41, #42, #51 (onay); log PR'ları #46, #47, #52 (hızlı yol onayı)
 
 PR'da: —
 
 Sürüyor: —
 
-Beklediklerim: — (görev listesindeki BRK-1–5 bitti). `main`'in CI'ı #33'ten beri kırmızı: D5 testi strict xfail iken XPASS; Mehmet'in #44'ü düzeltiyor
+Beklediklerim: — (görev listesindeki BRK-1–5 bitti; `main` CI'ı #44'ten beri yeşil)
 
-Sıradaki adım: haftalık toplantı notu (`docs/minutes/`; 30 Kasım notu yazılmadı, 7 Aralık toplantısı Faz 2 kapısından (9 Ara) önce). Faz 2 için `v0.9.0` öncesi kontrol 1–5 tarafında açık iş yok; Arda Çiftçi'nin ve Eylem'in PR'larında ikinci reviewer'lık sürüyor
+Sıradaki adım: haftalık toplantı notu (`docs/minutes/`; 30 Kasım notu yazılmadı, 7 Aralık toplantısı Faz 2 kapısından (9 Ara) önce). Kontrol 1–5 tarafında `v0.9.0` öncesi açık iş yok; Arda Çiftçi'nin ve Eylem'in PR'larında ikinci reviewer'lık sürüyor
 
-Açık sorular: 10–27 Kasım çalışmalarının work log'a nasıl gireceği (Esra Kaya ve Arda Özcan'a sorulacak; geriye dönük toplu kayıt girilmeyecek). Aşağıdaki "(doldurulacak)" satırlarının saatleri ve Workbench'e girişi
+Açık sorular: R3 (`graph/ARCHITECTURE.md`): shape'ler mapper'ın `IncompleteActivity`/`PositiveDurationActivity` türlerini mi kullansın, yoksa `02` bölüm 4 mü düzeltilsin (eylem, ardac, arda ile konuşulacak). 10–27 Kasım çalışmalarının work log'a nasıl gireceği (Esra Kaya ve Arda Özcan'a sorulacak). Aşağıdaki "(doldurulacak)" satırlarının saatleri ve Workbench'e girişi
 
 ## Work log taslakları
 
@@ -34,3 +34,5 @@ harcanan süre yazılır.
 | 2026-12-03 | P09 | S1 | (doldurulacak) | Reviewed pull request 36, ran the full test suite merged with main and checked the graph counts for the 200-activity programme | https://github.com/aozcan4482/schedule_quality_checker/pull/36 | hayır |
 | 2026-12-03 | P09 | — | (doldurulacak) | Reviewed pull request 41 and compared the module guide's ownership table and check definitions with the architecture rules and the shapes | https://github.com/aozcan4482/schedule_quality_checker/pull/41 | hayır |
 | 2026-12-04 | P09 | — | (doldurulacak) | Reviewed pull request 42 on the namespace decision and confirmed the checks 1 to 5 tests stay green on main after the performance fix | https://github.com/aozcan4482/schedule_quality_checker/pull/42 | hayır |
+| 2026-12-04 | P09 | — | (doldurulacak) | Reviewed the updated module guide in pull request 41 and checked the work-log pull requests 46 and 47 against the hash chain on main | https://github.com/aozcan4482/schedule_quality_checker/pull/41 | hayır |
+| 2026-12-05 | P09 | — | (doldurulacak) | Reviewed pull request 51 and checked the architecture document's component status and risks against the code and tests on main | https://github.com/aozcan4482/schedule_quality_checker/pull/51 | hayır |

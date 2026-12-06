@@ -17,6 +17,7 @@ from pathlib import Path
 
 from openpyxl import load_workbook
 
+from cli.__main__ import select_workbooks
 from tests.test_s1_read_template import chain, write_workbook
 
 
@@ -61,12 +62,9 @@ class CliTests(unittest.TestCase):
         for name in ("b.XLSX", "a.xlsx", "~$a.xlsx", "notes.txt"):
             (self.folder / name).touch()
 
-        result = self.run_cli(self.folder)
-
-        self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(
-            result.stdout.splitlines(),
-            [str(self.folder / "a.xlsx"), str(self.folder / "b.XLSX")],
+            select_workbooks(self.folder),
+            [self.folder / "a.xlsx", self.folder / "b.XLSX"],
         )
 
     def test_reports_missing_path(self):

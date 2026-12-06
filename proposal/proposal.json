@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-05T15:43:06.587Z",
+ "saved": "2026-12-05T19:22:10.742Z",
  "proposal": {
   "course": "SEN0414",
   "stage": "proposal",
@@ -1002,6 +1002,62 @@
     "ref": "",
     "prev": "2c4aaa710012a4e5251cd7006bb9e007b94b35080a8303b0f801e9e5d83ceb09",
     "hash": "b4aca28e56c6ae3b5cccbd7ccaea14756a1591a2864e3d448be833174b75bf5f"
+   },
+   {
+    "seq": 60,
+    "ts": "2026-12-05T16:07:38.854Z",
+    "member": "Aysu Akdüzen",
+    "process": "P09",
+    "story": "",
+    "hours": 1,
+    "description": "Measured objective O2: 19 of 19 required template columns are read back and reported when missing, with the method note",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/56",
+    "kind": "work",
+    "ref": "",
+    "prev": "b4aca28e56c6ae3b5cccbd7ccaea14756a1591a2864e3d448be833174b75bf5f",
+    "hash": "6dc42b7c3f343dba7b0cd730274b08a50896b3d3e3927cf123fff0c140c79222"
+   },
+   {
+    "seq": 61,
+    "ts": "2026-12-05T16:27:11.883Z",
+    "member": "Aysu Akdüzen",
+    "process": "P03",
+    "story": "",
+    "hours": 2,
+    "description": "Wrote the Turkish user guide: exporting from P6 and MS Project, running the tool, error messages, reading the report and changing thresholds",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/60",
+    "kind": "work",
+    "ref": "",
+    "prev": "6dc42b7c3f343dba7b0cd730274b08a50896b3d3e3927cf123fff0c140c79222",
+    "hash": "26856fdbd90e21b2430ca7a26c7f41e6a04413b39e802bb59dd5d11e656cac89"
+   },
+   {
+    "seq": 62,
+    "ts": "2026-12-05T16:41:26.346Z",
+    "member": "Esra Kaya",
+    "process": "P07",
+    "story": "S7",
+    "hours": 1,
+    "description": "Implemented and tested CLI folder auditing, including individual Excel reports, a folder summary, and per-file error handling.",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/55",
+    "kind": "work",
+    "ref": "",
+    "prev": "26856fdbd90e21b2430ca7a26c7f41e6a04413b39e802bb59dd5d11e656cac89",
+    "hash": "c04d6065b2eab5d7fd48ceb421b9fafac3477f37351cb3b0cc33a002133f6411"
+   },
+   {
+    "seq": 63,
+    "ts": "2026-12-05T19:21:59.214Z",
+    "member": "Eylem Sarıbal",
+    "process": "P04",
+    "story": "",
+    "hours": 0.5,
+    "description": "Wrote the final proposal's class, data, interface and interaction models from the code into graph/ARCHITECTURE.md, with a component diagram",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/51",
+    "kind": "work",
+    "ref": "",
+    "prev": "c04d6065b2eab5d7fd48ceb421b9fafac3477f37351cb3b0cc33a002133f6411",
+    "hash": "6e999d9da5ab6cbe817083d95ba29b3132bf18aa90c9670bc98f91c1b583031a"
    }
   ],
   "customers": [
