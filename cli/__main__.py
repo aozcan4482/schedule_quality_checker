@@ -20,17 +20,9 @@ from graph.audit import SHAPES_FILES, audit_programme
 from graph.models import AuditReport
 from reader.errors import TemplateError
 from reader.read import read_programme
-
-# Arda’nın yazıcısı main dalına girene kadar aynı imzalı geçici yazıcı kullanılır.
-try:
-    from report.writer import write_report
-except ModuleNotFoundError as error:
-    if error.name != "report.writer":
-        raise
-    from cli._stubs import write_report
+from report.writer import write_report
 
 _AUDIT_LOCK = Lock()
-
 # SQC-CONTRACT(02#5.6)
 def select_workbooks(path: Path) -> list[Path]:
     if path.is_file():
