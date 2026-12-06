@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-06T16:28:02.933Z",
+ "saved": "2026-12-06T16:46:31.905Z",
  "proposal": {
   "course": "SEN0414",
   "stage": "proposal",
@@ -1156,6 +1156,34 @@
     "ref": "",
     "prev": "236c4daa68fd3886c6d27af1ec8526f4b67877f7ac4f784bc4a21a51bffa1413",
     "hash": "9d14c5a930762c244340915196fbfce6245fe7c89d90e46c5e3cb8e1bb998a59"
+   },
+   {
+    "seq": 71,
+    "ts": "2026-12-06T16:44:58.298Z",
+    "member": "Aysu Akdüzen",
+    "process": "P03",
+    "story": "",
+    "hours": 0.5,
+    "description": "Applied Esra's CLI review notes to the user guide: folder workers and the K-012 rules file behaviour",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/60",
+    "kind": "work",
+    "ref": "",
+    "prev": "9d14c5a930762c244340915196fbfce6245fe7c89d90e46c5e3cb8e1bb998a59",
+    "hash": "2f842087e5bd8df2b84a4e5009f0943d2f57eabf7d9557c69e0d19b105635060"
+   },
+   {
+    "seq": 72,
+    "ts": "2026-12-06T16:45:27.661Z",
+    "member": "Aysu Akdüzen",
+    "process": "P07",
+    "story": "S2",
+    "hours": 0.5,
+    "description": "Fixed the reader for corrupt .xlsx files: a clear template error instead of a traceback, with three S2 tests",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/79",
+    "kind": "work",
+    "ref": "",
+    "prev": "2f842087e5bd8df2b84a4e5009f0943d2f57eabf7d9557c69e0d19b105635060",
+    "hash": "ee56125f7aa9a1896822aa53b992cdcfd3a41a5f2fe6d478933d05c10f297f06"
    }
   ],
   "customers": [
