@@ -192,11 +192,11 @@ dosyaları ve raporun tarihi. Altında her kontrol için bir satır:
 | Check, Name | Kontrol numarası ve adı |
 | Value | Ölçülen değer: 1–11'de yüzde, 14'te indeks |
 | Threshold | Eşik (kural dosyasından) |
-| Result | `PASS`, `FAIL` ya da `NOT_APPLICABLE` |
+| Result | `Pass`, `Fail` ya da `Not Applicable` |
 | Offending | Bulgu sayısı |
 | Applicable | Kontrolün bu programa uygulanıp uygulanamadığı |
 
-`NOT_APPLICABLE` bir başarı değildir: kontrol için veri yoktur. Örneğin Baseline Finish sütunu boşsa kontrol
+`Not Applicable` bir başarı değildir: kontrol için veri yoktur. Örneğin Baseline Finish sütunu boşsa kontrol
 11 ve 14 uygulanamaz.
 
 **Findings** (planlama mühendisi için). Her bulgu bir satır: kontrol, hedef türü (Activity ya da Relationship),
@@ -235,7 +235,7 @@ boş hücre çıkar.
 
 **Rapor yazılmadı, ekranda "Missing column" var.** Şablonda bir başlık eksik ya da tanınmayan bir yazımla. Bölüm 4.
 
-**Kontrol 11 ve 14 NOT_APPLICABLE.** Baseline Finish sütunu boş. Programı baseline ile aktarın.
+**Kontrol 11 ve 14 Not Applicable.** Baseline Finish sütunu boş. Programı baseline ile aktarın.
 
 **Kontrol 9 beklenmedik bulgular veriyor.** Data date'i ve gerçekleşen tarihleri kontrol edin; program dışa
 aktarılmadan önce güncellenmemiş olabilir.
