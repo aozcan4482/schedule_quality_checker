@@ -131,7 +131,10 @@ Klasördeki her `.xlsx` dosyası ayrı denetlenir ve kendi raporunu alır; `fold
 tek tabloda listeler (dosya, proje, data date, rapor, başarısız kontroller, hata). Hatalı bir dosya diğerlerini
 durdurmaz; özette hatasıyla görünür. Excel'in açık dosyalar için bıraktığı `~$` ile başlayan dosyalar atlanır.
 
-> Klasör modu ve `--shapes`, `--workers` seçenekleri Esra'nın ESR-3 görevi tamamlanınca kullanılabilir.
+Klasördeki dosyalar aynı anda en fazla dört dosya olacak şekilde paralel işlenir. `--workers N` ile bu sayı
+değiştirilebilir.
+
+> `--shapes` ve `--workers` seçenekleri Esra'nın ESR-4 görevi (PR #67) `main`'e girince kullanılabilir.
 
 ### 3.3 Çıkış kodları
 
