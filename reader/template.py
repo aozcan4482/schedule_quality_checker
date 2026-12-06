@@ -4,15 +4,15 @@
 # story:    S1, S2
 # contract: 02#5.4 SHEETS/Column/COLUMNS, 02#6.1
 # depends:  -
-# status:   wip
+# status:   stable
 """Girdi şablonunun tanımı: üç sayfa ve 19 gerekli sütun.
 
 Reader (`reader/read.py`) sayfaları ve başlıkları bu listeye göre kontrol eder; Mehmet'in sentetik
 üreteci (`tests.synthetic.write_template`) şablonu bu listeye göre yazar; `python -m reader.make_template`
 boş şablonu buradan üretir. Böylece başlıkların tek bir kaynağı olur (proposal D1, O2: 19/19 sütun).
 
-Başlıklar ve kabul edilen diğer yazımlar geçicidir; firmanın teyidi (K-005) gelince yalnızca bu dosya
-ve `reader/TEMPLATE.md` değişir. `field` adları `graph.models` sınıflarının alanlarıdır ve değişmez.
+Başlıklar ve kabul edilen diğer yazımlar firmanın onayıyla kesindir (K-005, 6 Aralık); değişirse yalnızca
+bu dosya ve `reader/TEMPLATE.md` değişir. `field` adları `graph.models` sınıflarının alanlarıdır ve değişmez.
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ class Column:
 
 
 # SQC-CONTRACT(02#5.4, 02#6.1): 19 gerekli sütun; sıra 02 bölüm 6.1'deki tablonun sırasıdır.
-# SQC-DECISION(K-005): başlıklar ve diğer yazımlar geçici; reader/TEMPLATE.md bölüm 3'teki önerilerdir.
+# Başlıklar ve diğer yazımlar K-005 ile onaylandı (reader/TEMPLATE.md bölüm 3).
 # Diğer yazımların sırası: önce P6, sonra MS Project, sonra Türkçe. Üreteç "aliases" biçiminde ilkini kullanabilir.
 COLUMNS: tuple[Column, ...] = (
     # --- Project ---
