@@ -130,18 +130,23 @@ Klasördeki her `.xlsx` dosyası ayrı denetlenir ve kendi raporunu alır; `fold
 tek tabloda listeler (dosya, proje, data date, rapor, başarısız kontroller, hata). Hatalı bir dosya diğerlerini
 durdurmaz; özette hatasıyla görünür. Excel'in açık dosyalar için bıraktığı `~$` ile başlayan dosyalar atlanır.
 
-Klasördeki dosyalar aynı anda en fazla dört dosya olacak şekilde paralel işlenir. `--workers N` ile bu sayı
-değiştirilebilir.
+Varsayılan iş parçacığı sayısı dosya sayısına göre en fazla 4'tür; `--workers N` ile değiştirilir:
 
-> `--shapes` ve `--workers` seçenekleri Esra'nın ESR-4 görevi (PR #67) `main`'e girince kullanılabilir.
+```
+python -m cli C:\Programlar\Kasim --workers 2
+```
+
+Dosyaların okunması ve raporların yazılması paralel yürür; denetim adımı dosyalar arasında sırayla çalışır.
+Araç her dosya bittikçe ilerlemeyi ekrana yazar (`[1/3] proje_a.xlsx ...`) ve en sonda `folder_summary.xlsx`'in
+yolunu basar.
 
 ### 3.3 Çıkış kodları
 
 | Kod | Anlamı |
 | --- | --- |
 | 0 | Denetim tamamlandı, rapor yazıldı (klasörde: bütün dosyalar) |
-| 1 | Şablon okunamadı ya da bir dosya hatalı; tek dosyada **rapor yazılmaz** |
-| 2 | Yol yok, `.xlsx` değil ya da komut yanlış yazıldı |
+| 1 | Şablon okunamadı, kural dosyası bulunamadı ya da bozuk, ya da klasörde en az bir dosya hatalı; tek dosyada **rapor yazılmaz** |
+| 2 | Yol yok, `.xlsx` değil ya da komut yanlış yazıldı (ör. `--workers 0`) |
 
 ---
 
@@ -225,8 +230,12 @@ Eşikler kodda değil, `shapes/` klasöründeki kural dosyalarındadır. Firman�
    ```
 
 Raporun Method sayfası kullanılan eşikleri gösterir; Summary'deki kural dosyası adları hangi kopyanın
-kullanıldığını belli eder. Kopyada on iki kontrolün düğümünün hepsi bulunmalıdır; bir alan silinirse raporda
-boş hücre çıkar.
+kullanıldığını belli eder.
+
+Kopyada on iki kontrolün tanımlarının hepsi bulunmalıdır. Kural dosyası bulunamazsa, geçerli bir Turtle dosyası
+değilse ya da gerekli kontrol tanımları eksikse araç bir hata mesajı yazar, **rapor yazmaz** ve `1` ile çıkar
+(K-012). Klasör modunda o dosyanın satırı `folder_summary.xlsx`'te hatasıyla görünür. Bu yüzden kopyada yalnızca
+sayıları değiştirin, satır silmeyin.
 
 ---
 
