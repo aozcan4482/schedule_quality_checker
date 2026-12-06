@@ -1,6 +1,6 @@
 # Üye dosyası — Arda Çiftçi (`ardac`)
 
-Kural seti sürüm 1.1 · 2026-12-06
+Kural seti sürüm 1.2 · 2026-12-06
 
 Bu dosyanın tek amacı: **Arda Çiftçi'nin** rolünü, kapsamını, kurulumunu ve görevlerini tanımlamak.
 Yalnızca Arda Çiftçi ile çalışan araç bu dosyayı uygular. (Arda Özcan'ın dosyası `arda.md`'dir.)

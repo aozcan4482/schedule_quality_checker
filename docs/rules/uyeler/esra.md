@@ -1,6 +1,6 @@
 # Üye dosyası — Esra Kaya (`esra`)
 
-Kural seti sürüm 1.1 · 2026-12-06
+Kural seti sürüm 1.2 · 2026-12-06
 
 Bu dosyanın tek amacı: **Esra'nın** rolünü, kapsamını, kurulumunu ve görevlerini tanımlamak.
 Yalnızca Esra ile çalışan araç bu dosyayı uygular.
