@@ -1,33 +1,34 @@
 # Mimari — Schedule Quality Checker
 
-Sahip: Eylem Sarıbal (`eylem`) · İkinci: Burak Sami Şirin (`burak`) · Görev: EYL-R1 · Process: P04
+Sahip: Eylem Sarıbal (`eylem`) · İkinci: Burak Sami Şirin (`burak`) · Görev: EYL-R1, EYL-4 · Process: P04
 Kaynak: `proposal/proposal.json` (sıra modeli, sınıf modeli, bileşen modeli), `docs/rules/01`, `02`, `07`
-İncelenen kod: `main`, `03557c6` (30 Kasım 2026)
+İncelenen kod: `main`, `03557c6` (30 Kasım 2026); bileşen durumu ve riskler `94f83c4` (4 Aralık 2026) ile güncellendi
 
-Bu belge, proposal'daki mimarinin bugünkü kodla karşılaştırmasıdır. Beş bölümü vardır: bileşenler ve
-sahipleri, veri akışı, sınırlardaki sözleşmeler, sınıf modeli ve kodla farkları, açık riskler.
+Bu belge, proposal'daki mimarinin bugünkü kodla karşılaştırmasıdır. Bölümleri: bileşenler ve
+sahipleri, veri akışı, sınırlardaki sözleşmeler, sınıf modeli ve kodla farkları, açık riskler, bu incelemeden
+çıkan işler ve final proposal için modeller.
 Sözleşmelerin kendisi `docs/rules/02_MIMARI_SOZLESMELER.md`'dedir. Bu belge onları tekrar etmez, yalnızca
 nereye bağlandıklarını gösterir. İkisi çelişirse `02` geçerlidir.
 
-Belge `v1.0.0`'daki kodla EYL-4 görevinde yeniden eşitlenecek. Final proposal'ın sınıf ve bileşen
-diyagramları o zaman buradan alınacak.
+Belge `v1.0.0`'daki kodla EYL-4 görevinde son kez eşitlenecek; 4 Aralık güncellemesi bunun ilk adımıdır.
+Final proposal'ın sınıf ve bileşen diyagramları o zaman buradan alınacak.
 
 ## 1. Bileşenler ve sahipleri
 
 Proposal'ın bileşen modeli beş parça sayar: CLI, Reader, Mapper, Validator, Metrics ve ReportWriter.
 Kodda bunlara bir giriş noktası (`graph/audit.py`) eklenmiştir. Ayrıca Metrics iki modüle bölünmüştür (K-008).
 
-| Bileşen (proposal) | Kod | Sahip | Kütüphane | Durum (30 Kas, `main`) |
+| Bileşen (proposal) | Kod | Sahip | Kütüphane | Durum (4 Ara, `main`) |
 | --- | --- | --- | --- | --- |
-| CLI | `cli/__main__.py` (`select_workbooks`, `main`), `cli/summary.py` | esra | argparse, pathlib, ThreadPoolExecutor | Yalnızca `cli/__init__.py`. `select_workbooks` PR #1'de |
-| Reader | `reader/template.py`, `reader/clean.py`, `reader/errors.py`, `reader/read.py` | aysu | openpyxl, re | `template.py` ve `clean.py` `main`'de. `errors.py` ve `read.py` `feature/S2-read-programme`'da (AYS-2, PR #16) |
+| CLI | `cli/__main__.py` (`select_workbooks`, `main`), `cli/summary.py` | esra | argparse, pathlib, ThreadPoolExecutor | Tek dosya modu `main`'de (ESR-2, #40): okur, denetler, raporu yazar, yolu basar. Rapor yazıcısı gelene kadar `cli/_stubs.py`'deki geçici `write_report` kullanılıyor. Klasör modu şimdilik yalnızca dosyaları listeliyor; `cli/summary.py` yok |
+| Reader | `reader/template.py`, `reader/clean.py`, `reader/errors.py`, `reader/read.py`, `reader/make_template.py` | aysu | openpyxl, re | Hepsi `main`'de (AYS-1, AYS-2 #16, boş şablon üreteci #38) |
 | Mapper | `graph/models.py` (`programme_to_graph`), `graph/vocabulary.py` | eylem | RDFLib | `main`'de, testli (PR #2) |
 | Validator | `graph/validator.py`, kurallar `shapes/dcma_1_5.ttl` (1–5) ve `shapes/float_date_resource_shapes.ttl` (6–11, 14) | ardac (validator, 6–11 kuralları), burak (1–5 kuralları) | pySHACL (`advanced=True`) | `main`'de |
 | Metrics, 1–5 | `graph/ratios.py`, `shapes/queries/check1…5_*.rq` | burak | RDFLib SPARQL | `main`'de |
 | Metrics, 6–11 ve BEI | `graph/metrics.py` | ardac | RDFLib SPARQL | `main`'de |
-| Giriş noktası (proposal'da yok) | `graph/audit.py` (`audit_programme`, `run_all_checks`) | burak | — | `main`'de. Kural dosyası denetimi `feature/S5-rules-file-errors`'da (BRK-3) |
-| ReportWriter | `report/writer.py` (`write_report`) | arda | openpyxl | Yalnızca `report/__init__.py` |
-| Sentetik programlar (test) | `tests/synthetic/` (`generate_programme`, `write_template`) | mehmet | openpyxl | Yalnızca `tests/synthetic/DESIGN.md` |
+| Giriş noktası (proposal'da yok) | `graph/audit.py` (`audit_programme`, `run_all_checks`) | burak | — | `main`'de; kural dosyaları kontroller çalışmadan önce denetleniyor (BRK-3, #14) |
+| ReportWriter | `report/writer.py` (`write_report`) | arda | openpyxl | Yok; yalnızca `report/__init__.py`. CLI geçici yazıcıyla çalışıyor |
+| Sentetik programlar (test) | `tests/synthetic/` (`generate_programme`, `write_template`, `measure.py`) | mehmet | openpyxl | `main`'de: üreteç (#27), Excel yazıcı (#31), O1 ölçümü (#32), proposal'ın dört senaryosu (#49) |
 
 Paketler arası bağımlılık yönü (`03` bölüm 5):
 
@@ -144,6 +145,8 @@ classDiagram
         resource: str?
     }
     class Relationship {
+        predecessor: str
+        successor: str
         relationship_type: str
         lag: float
     }
@@ -211,21 +214,85 @@ olup olmadığını kendisi belirliyor. Durum karşılaştırması büyük/küç
 
 | No | Risk | Etki | Sahibi | Öneri |
 | --- | --- | --- | --- | --- |
-| R1 | **Performans (D5).** 1.000 aktivitede `audit_programme` yaklaşık 80 sn sürüyor; hedef < 30 sn. Sürenin yaklaşık 71 sn'si `float_date_resource_shapes.ttl` doğrulamasında (`01` bölüm 10) | D5 kaçar; klasör modunda süre dosya sayısıyla çarpılır | ardac (ACI-3), burak destek | Ölçülmemiş üç aday var. (a) Kontrol 9 ve 11 `sh:targetClass sched:Activity` ile bir `sh:sparql` kısıtı kullanıyor. Bu, her aktivite için ayrı bir SPARQL sorgusu demek; her sorgu projenin data date'ini yeniden arıyor. (b) Kontrol 6–8 ve 10'un hedefleri `sh:SPARQLTarget`. Oysa mapper aynı kümeyi zaten `sched:IncompleteActivity` ve `sched:PositiveDurationActivity` türüyle işaretliyor; `sh:targetClass` bunların yerine geçebilir. (c) `validate_programme_graph` `inference="rdfs"` ile çalışıyor; şu an bir ontoloji verilmediği için çıkarımın kontrollere katkısı görünmüyor ama süresi ölçülmeli. Mapper tarafında değişiklik gerekirse yalnızca ACI-3'ün isteğiyle ve `02` bölüm 10'la yapılır |
+| R1 | **Performans (D5): Çözüldü (3 Aralık, ACI-3 #33).** 28 Kasım'da 1.000 aktivitede `audit_programme` yaklaşık 80 sn sürüyordu; hedef < 30 sn. Ölçümler (`tests/test_performance.py`, 1.000 aktivite, 1.095 ilişki): mehmet 65.8 sn (#28), eylem 34.7 sn (2 Ara, MacBook Air M4), burak 28.8 ve 27.7 sn (2–3 Ara); #33'ten sonra eylem 3.2 sn (3 Ara, aynı makine) | Yok; D5 karşılanıyor. Klasör modunda süre dosya sayısıyla çarpılır | ardac (ACI-3), burak (BRK-4 koruma testi) | #33 iki adayı uyguladı: (a) kontrol 9 ve 11 artık her aktivite yerine önceden süzülmüş adaylara bakıyor (`InvalidDatesCandidateTarget`, `MissedActivityCandidateTarget`); (c) validator `inference="none"` ile çalışıyor. (b) uygulanmadı, gerek kalmadı; R3'le birlikte açık. Strict xfail kaldırıldı (#44). Koruma: `tests/test_performance.py` (< 30 sn) ve `tests/test_d5_checks_1_5.py` (kontrol 1–5, < 10 sn) |
 | R2 | **K-001 namespace: Verildi (2 Aralık 2026).** Adres `http://example.org/schedule#` olarak kalıyor. Adres 16 dosyada geçiyor: `graph/vocabulary.py`, `graph/metrics.py` (16 yerde), `graph/ratios.py`, `graph/validator.py`, `graph/GUIDE_TR_EN.md`, iki `shapes/*.ttl` (her birinde `@prefix` ve `sh:declare`), beş `shapes/queries/*.rq`, `tests/data/ornek_program.ttl`, `tests/test_dcma_1_5.py`, `tests/test_integration_compat.py`, `proposal/proposal_lineage.ttl`. Gerekçe: grafik hiçbir yere yayımlanmıyor, adres yalnızca bir etiket; değiştirmek dört üyenin dosyasını değiştirir ve ürüne bir şey katmaz. Öneri 1 Aralık'ta gruba yazıldı, 2 Aralık 21:00'e kadar itiraz gelmedi | Yok; `example.org` örnekler için ayrılmış bir alan adı olduğundan "geçici" görünür, gerekçe burada ve `07`'de yazılı | eylem, arda | `07_KARARLAR.md`'de "Verildi" olarak işlenmesi arda'da. Yeni dosyalar adresi `graph.vocabulary.SCHED`'den alsın; Python sorgularında metin olarak tekrar yazmak yeni kodda yapılmasın |
-| R3 | **Belge ile kod arasında fark: ek türler kullanılmıyor.** `eylem.md` ve `02` bölüm 4, `IncompleteActivity` ve `PositiveDurationActivity`'yi kontrol 6–10'un hedefi olarak anlatıyor. Bugünkü kodda hiçbir shape, `.rq` dosyası ya da `metrics.py` sorgusu bu türleri kullanmıyor; hepsi aynı filtreyi kendi SPARQL'ında yeniden yazıyor. K-002 filtresi bugün en az beş yerde yazılı: mapper, `dcma_1_5.ttl`'deki üç hedef (kontrol 1, 2–4, 5), `float_date_resource_shapes.ttl`'deki iki hedef, `metrics.py` sorguları ve `shapes/queries/*.rq` | Filtre bir yerde değişip diğerlerinde değişmezse kontroller farklı kümeleri sayar. Bu türlerin testi de yok | eylem (mapper testi), burak ve ardac (shape'ler) | EYL-2'de iki türün K-002'ye uyduğunu test et. Tek kaynağa geçmek R1(b) ile birlikte ACI-3'te değerlendirilsin. O zamana kadar `tests/test_integration_compat.py` tarzı uyum testleri korunur |
-| R4 | **`schedule.ttl` (EYL-R2) ve RDFS çıkarımı.** `sched:dataDate` hem `sched:Project`'te hem `sched:Activity`'de kullanılıyor. RDFS'te birden fazla `rdfs:domain` "ve" anlamına gelir. Bu yüzden `rdfs:domain sched:Activity` yazılırsa ve sözlük bir gün çıkarımla birlikte yüklenirse, `sched:project_main` bir Activity sayılır. Validator zaten `inference="rdfs"` ile çalışıyor | Aktivite sayıları ve oranlar sessizce bozulur | eylem (EYL-R2) | `sched:dataDate`'e `rdfs:domain` yazma ya da ortak bir üst sınıf kullan; seçimi `schedule.ttl`'de yorumla açıkla. `schedule.ttl` doğrulamada veri ya da ontoloji grafiği olarak verilmez. Bunu `test_vocabulary.py`'de bir testle sabitle |
-| R5 | **Sessiz varsayılanlar.** `load_check_definitions` eşik yoksa 0.0, `get_shape_threshold` shape bulunamazsa 44.0 döndürüyor. `_resolve_check_number` kontrolü bulamazsa 0 döndürüyor. Bunlar `03` bölüm 5'teki "sessizce boş sonuç dönme" ve `02` bölüm 7 ile çelişiyor | Bozuk bir kural kopyası (`--shapes`) yanlış ama "geçerli" görünen bir rapor üretir | burak (BRK-3, `audit.py` tarafı), ardac (`validator.py` tarafı) | BRK-3 (`feature/S5-rules-file-errors`) `audit.py` girişinde kural dosyalarını denetliyor. Review'u eylem'de. `validator.py`'deki varsayılanlar için Arda Çiftçi'ye not iletilir (`04` bölüm 8) |
+| R3 | **Belge ile kod arasında fark: ek türler kullanılmıyor.** `eylem.md` ve `02` bölüm 4, `IncompleteActivity` ve `PositiveDurationActivity`'yi kontrol 6–10'un hedefi olarak anlatıyor. 4 Aralık'ta da hiçbir shape, `.rq` dosyası ya da `metrics.py` sorgusu bu türleri kullanmıyor. K-002 filtresi artık en az yedi yerde yazılı: mapper, `dcma_1_5.ttl`'deki üç hedef (kontrol 1, 2–4, 5), `float_date_resource_shapes.ttl`'deki dört hedef (`IncompleteTaskTarget`, `PositiveDurationTaskTarget` ve #33'le gelen iki aday hedefi), `metrics.py` sorguları ve `shapes/queries/*.rq` | Filtre bir yerde değişip diğerlerinde değişmezse kontroller farklı kümeleri sayar | eylem (mapper), burak ve ardac (shape'ler) | Mapper tarafı testli (EYL-2, `tests/test_mapping.py`). Tek kaynağa geçmek (shape'lerde `sh:targetClass sched:IncompleteActivity`) artık performans için gerekmiyor; yalnızca tutarlılık için. v1.0.0'dan önce yapılmayacaksa `02` bölüm 4'teki cümle "mapper işaretler; shape'ler aynı filtreyi kendi hedeflerinde yazar" diye düzeltilmeli (`02` bölüm 10, arda) |
+| R4 | **`schedule.ttl` (EYL-R2) ve RDFS çıkarımı.** `sched:dataDate` hem `sched:Project`'te hem `sched:Activity`'de kullanılıyor. RDFS'te birden fazla `rdfs:domain` "ve" anlamına gelir; `rdfs:domain sched:Activity` yazılsaydı ve sözlük çıkarımla birlikte yüklenseydi, `sched:project_main` bir Activity sayılırdı | Düşük: #33'ten beri validator çıkarım kullanmıyor (`inference="none"`) ve `schedule.ttl` doğrulamaya verilmiyor | eylem | Yapıldı (EYL-R2, #20): `sched:dataDate`'in domain'i yok, gerekçesi `schedule.ttl`'de; `tests/test_vocabulary.py` hem domain'in yokluğunu hem RDFS çıkarımında sayıların değişmediğini sabitliyor. Çıkarım bir gün yeniden açılırsa bu testler uyarır |
+| R5 | **Sessiz varsayılanlar.** `load_check_definitions` eşik yoksa 0.0, `get_shape_threshold` shape bulunamazsa 44.0 döndürüyor. `_resolve_check_number` kontrolü bulamazsa 0 döndürüyor. Bunlar `03` bölüm 5'teki "sessizce boş sonuç dönme" ve `02` bölüm 7 ile çelişiyor | Ürün akışında kapandı: `audit_programme` kural dosyalarını kontrollerden önce denetliyor ve eksik ya da bozuk bir tanımda duruyor (BRK-3, #14). Varsayılanlar yalnızca `validator.py` doğrudan çağrılırsa devreye girer | burak (`audit.py`, yapıldı), ardac (`validator.py`) | `validator.py`'deki üç varsayılan hâlâ duruyor; Arda Çiftçi'ye not iletilecek (`04` bölüm 8). Ayrıca kontrol 6–14'te `sched:comparison` kural dosyasından okunmuyor, `metrics.py`'de sabit (#14 review'u) |
 | R6 | **`Activity.status` varsayılanı** `"Incomplete"` kanonik değil | Ürün akışında etkisi yok. Testlerde elle kurulan nesneler kanonik olmayan bir durum taşıyor; rapor bir gün durumu yazarsa görünür | eylem | Varsayılanı değiştirmek sözleşme değişikliğidir (`02` 5.1). Şimdilik değiştirilmiyor; EYL-2 testleri kanonik değerlerle kurulur. Gerekirse `02` bölüm 10 ile önerilir |
 | R7 | **Tek proje varsayımı.** IRI `sched:project_main` sabit; grafikte proje ile aktivite arasında bağlantı yok | İki programı aynı grafikte birleştirmek yanlış sonuç verir | eylem | Proposal bunu gerektirmiyor (her dosya ayrı kontrol edilir). Bu belgede sınır olarak kayıtlı; değişiklik yok |
 
 ## 6. Bu incelemeden çıkan işler
 
-| İş | Kim | Görev |
-| --- | --- | --- |
-| `IncompleteActivity` ve `PositiveDurationActivity` için K-002 testleri; boş alan için üçlü yok testleri | eylem | EYL-2 |
-| `schedule.ttl`'de `sched:dataDate` için domain seçimi ve gerekçesi; çıkarım riskini sabitleyen test | eylem | EYL-R2 |
-| Namespace kararı: Verildi, `example.org` kalıyor (2 Ara); `07`'ye işlenmesi | eylem, arda | EYL-1 |
-| R1 (a)–(c) adaylarının ölçümü | ardac | ACI-3 |
-| `validator.py`'deki sessiz varsayılanlar için not | eylem → ardac | `04` bölüm 8 notu |
-| `CheckResult`'ın final proposal'ın sınıf modeline eklenmesi | eylem → arda | EYL-4 |
+Durum: 4 Aralık.
+
+| İş | Kim | Görev | Durum |
+| --- | --- | --- | --- |
+| `IncompleteActivity` ve `PositiveDurationActivity` için K-002 testleri; boş alan için üçlü yok testleri | eylem | EYL-2 | Yapıldı (#29) |
+| `schedule.ttl`'de `sched:dataDate` için domain seçimi ve gerekçesi; çıkarım riskini sabitleyen test | eylem | EYL-R2 | Yapıldı (#20) |
+| Namespace kararı: `example.org` kalıyor (2 Ara) | eylem, arda | EYL-1 | Verildi (#42); `07`'ye işlenmesi bekliyor |
+| R1 (a)–(c) adaylarının ölçümü ve uygulanması | ardac | ACI-3 | Yapıldı (#33): (a) ve (c), 3.2 sn |
+| `validator.py`'deki sessiz varsayılanlar ve kontrol 6–14'te `sched:comparison` için not | eylem → ardac | `04` bölüm 8 notu | İletilecek |
+| R3: ek türler ya kullanılsın ya `02` bölüm 4 düzeltilsin | eylem → arda, burak, ardac | — | Açık |
+| `CheckResult`'ın final proposal'ın sınıf modeline eklenmesi; bileşen ve sınıf diyagramlarının `v1.0.0` ile son kontrolü | eylem → arda | EYL-4 | `v1.0.0`'ı (ACI-2) bekliyor |
+
+## 7. Final proposal için modeller
+
+Final teslimde proposal'ın model alanları (`classModel`, `model_Data`, `model_Interface`, `model_Interaction`,
+`sequence`) kodun bugünkü hâline göre güncellenmeli. Aşağıdaki metinler `graph/models.py`, `graph/audit.py`,
+`cli/__main__.py` ve kural dosyalarıyla karşılaştırılarak yazıldı; Workbench'e olduğu gibi yapıştırılabilir.
+Proposal dosyası arda'nındır; metinler onun ya da final proposal'ı dolduran kişinin kullanması içindir.
+
+Proposal'daki hâline göre farklar: `CheckResult` sınıfı eklendi; ilişkilerin Project'te tutulduğu ve aktiviteleri
+kimlikleriyle bağladığı yazıldı; Metrics'in iki modüle bölündüğü (K-008) ve `graph/audit.py` giriş noktası
+eklendi; RDF tarafında IRI şeması, `schedule.ttl` ve K-002 türleri anlatıldı.
+
+Rapor yazıcısı (`report/writer.py`) ve klasör modu (`cli/summary.py`, PR #55) 5 Aralık'ta henüz `main`'de değil.
+Metinler onların `02` bölüm 5.5 ve 5.6'daki sözleşmelerine göre yazıldı; teslimden önce EYL-4'ün son adımında
+koda göre bir kez daha kontrol edilecek.
+
+**`classModel`**
+```text
+Project has a name and a data date and holds many Activities and many Relationships. Activity has an id, name, type (Task, Milestone, Level of Effort, Summary), status (Not Started, In Progress, Complete), duration, start, finish, actual start, actual finish, total float, constraint type, baseline finish and resource. Relationship links a predecessor Activity to a successor Activity by their ids and has a type (FS, SS, FF, SF) and a lag. Check has a number, a name, a threshold and a counting rule, read from the rules files. CheckResult is the outcome of one Check for the project: measured value, threshold, comparison, status (Pass, Fail or Not Applicable), the number of offending items and the number of applicable items. Finding links one Check, by its number, to one Activity or Relationship, by its id, and has a measured value and a message. AuditReport belongs to one Project and holds one CheckResult per check (1 to 11 and 14) and the list of Findings.
+```
+
+**`model_Data`**
+```text
+Class diagram: Project, Activity, Relationship, Check, CheckResult, Finding and AuditReport as in the class model (graph/models.py). In the RDF graph the project is sched:project_main, each activity sched:activity_<id> and each relationship sched:relationship_<n>; the vocabulary is described in RDFS in graph/schedule.ttl. Incomplete tasks are also typed sched:IncompleteActivity and, with a positive duration, sched:PositiveDurationActivity. One SHACL node shape per check, in shapes/dcma_1_5.ttl (checks 1-5) and shapes/float_date_resource_shapes.ttl (checks 6-11 and 14), selects its activities or links with a SPARQL target; each sched:CheckN node carries the check's threshold, comparison and counting rule, so a threshold is changed in the rules file, not in code. Findings and results are not written to the graph.
+```
+
+**`model_Interface`**
+```text
+Component diagram: the CLI (cli/) calls the Reader (reader/, openpyxl and re), which returns a Project or stops with every missing sheet, missing column and unreadable cell. The audit entry point (graph/audit.py) checks the rules files, has the Mapper (graph/models.py, RDFLib) build the RDF graph, has the Validator (graph/validator.py, pySHACL) check it against the shapes, and has Metrics compute the ratios and the baseline execution index with SPARQL (graph/ratios.py for checks 1-5, graph/metrics.py for checks 6-11 and 14). The ReportWriter (report/, openpyxl) writes the Excel report; for a folder the CLI also writes one summary table. The file contracts are the three-sheet input template (Project, Activities, Relationships) and the three-sheet report (Summary, Findings, Method).
+```
+
+**`model_Interaction`**
+```text
+Sequence diagram: the planning engineer runs python -m cli with a file or folder path; for each workbook the tool calls read_programme, audit_programme and write_report and prints the report path, or prints the missing columns and unreadable cells and stops without a report; the project manager opens the report and reads the Summary sheet.
+```
+
+**`sequence`**
+```text
+The planning engineer calls the command-line tool with a path. The tool asks the Reader for the programme and receives a Project, or a TemplateError listing the missing sheets, missing columns and unreadable cells, in which case it stops. It passes the Project to audit_programme, which checks the rules files, has the Mapper build the RDF graph, has the Validator (pySHACL) return the findings and has Metrics run the SPARQL queries for one result per check, and returns an AuditReport. The tool passes the AuditReport to the ReportWriter, which writes the Excel file and returns its path, and the tool prints the path for the engineer.
+```
+
+Bileşen diyagramı (final proposal için, bölüm 1'deki bağımlılık yönüyle aynı):
+
+```mermaid
+flowchart LR
+    PE([Planning engineer]) -->|path| CLI["cli<br/>argparse, pathlib, threads"]
+    CLI -->|read_programme| R["reader<br/>openpyxl, re"]
+    R -->|Project / TemplateError| CLI
+    CLI -->|audit_programme| A["graph.audit"]
+    A --> M["Mapper<br/>graph.models, RDFLib"]
+    A --> V["Validator<br/>graph.validator, pySHACL"]
+    A --> Q["Metrics<br/>graph.ratios, graph.metrics, SPARQL"]
+    S[("shapes/*.ttl<br/>rules files")] --> V
+    S --> Q
+    A -->|AuditReport| CLI
+    CLI -->|write_report| W["ReportWriter<br/>report, openpyxl"]
+    W --> X[("Excel report<br/>Summary, Findings, Method")]
+    T[("Excel template<br/>Project, Activities, Relationships")] --> R
+```
+
+Sınıf diyagramı bölüm 4'tedir; sıra diyagramı bölüm 2'dedir.
