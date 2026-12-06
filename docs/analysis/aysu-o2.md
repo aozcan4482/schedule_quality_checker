@@ -1,6 +1,6 @@
 # O2 ölçümü: reader'ın kabul ettiği gerekli şablon sütunları
 
-Sahip: Aysu Akdüzen (`aysu`) · Görev: AYS-4 · Hedef: proposal O2 (G2), başlangıç 0, hedef 19 · Tarih: 2026-12-05
+Sahip: Aysu Akdüzen (`aysu`) · Görev: AYS-4 · Hedef: proposal O2 (G2), başlangıç 0, hedef 19 · Tarih: 2026-12-05, K-005 sonrası yeniden çalıştırma 2026-12-06
 
 ## Sonuç
 
@@ -65,8 +65,8 @@ Bütün veriler sentetiktir; şablonlar geçici bir klasöre yazılır ve silini
 
 ## Sınırlar
 
-- **Başlıklar firmayla teyit edilmedi (K-005).** Diğer yazımlar `reader/TEMPLATE.md` bölüm 3'teki önerilerdir.
-  Firmanın yanıtı gelince `COLUMNS` güncellenir ve ölçüm yeniden çalıştırılır (AYS-3).
+- Başlıklar ve diğer yazımlar firmanın onayıyla kesindir (K-005, 6 Aralık); onayda değişiklik istenmediği için
+  ölçüm aynı `COLUMNS` ile geçerlidir ve 6 Aralık'ta yeniden çalıştırıldı: 19/19.
 - Üreteç değerleri Python türleriyle yazar (tarih hücresi, sayı). `12 gün`, `01.11.2026`, `01-Nov-26 A` gibi
   metin biçimleri bu ölçümde değil, `tests/test_reader_clean.py` ve `tests/test_s1_read_template.py`'de sınanır.
 - Gerçek bir program ölçüme girmez (gizlilik). Anonimleştirilmiş bir programla doğrulama, firma oturumunda
