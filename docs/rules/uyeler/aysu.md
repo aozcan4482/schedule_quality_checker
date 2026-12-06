@@ -1,6 +1,6 @@
 # Üye dosyası — Aysu Akdüzen (`aysu`)
 
-Kural seti sürüm 1.0 · 2026-11-28
+Kural seti sürüm 1.1 · 2026-12-06
 
 Bu dosyanın tek amacı: **Aysu'nun** rolünü, kapsamını, kurulumunu ve görevlerini tanımlamak.
 Yalnızca Aysu ile çalışan araç bu dosyayı uygular.
@@ -57,8 +57,8 @@ Bu görev de branch → PR → `main` yolundan geçer (`Task: AYS-R1 (done)`). W
 | AYS-1 | `reader/template.py` (`SHEETS`, `Column`, `COLUMNS`) ve `reader/clean.py` (`02` bölüm 5.4) | `tests/test_reader_clean.py`: `12`, `12d`, `12 d`, `12 days`, `12 gün` → 12.0; negatif float; Excel tarihi ve metin tarih; kanonik tür, durum, ilişki türü; altı sert kısıtın birebir yazımı (`02` bölüm 3); bilinmeyen değer → `ValueError`. `COLUMNS` 19 gerekli sütun içeriyor | AYS-R1 | 2 Ara |
 | AYS-2 | `reader/errors.py` ve `reader/read.py`: `read_programme(path) -> Project` | `tests/test_s1_read_template.py`: bütün sütunları olan şablon → aktivite ve ilişki sayıları beklenenle aynı, ilişki sırası korunmuş. `tests/test_s2_missing_column.py`: predecessor sütunu olmayan şablon → `TemplateError`, `missing_columns` içinde `("Relationships", "Predecessor")`; okunamayan hücre → `CellError` sayfa ve satırıyla; olmayan Activity ID'yi gösteren ilişki → `CellError` (K-010) | AYS-1 | 4 Ara |
 | AYS-3 | Başlık varyantları ve Project sayfasının iki biçimi; `python -m reader.make_template` | Firmanın onayladığı diğer yazımlarla (K-005) yazılmış şablon aynı `Project`'i verir; boş şablon üç sayfa ve 19 başlıkla açılır. O2: 19/19 | AYS-2, ARD-3 | 8 Ara |
-| AYS-4 | O2 ölçümü | Üreteçle yazılmış şablonlarda (varsayılan ve diğer başlıklarla) reader'ın kabul ettiği gerekli sütun sayısı; sonuç ve yöntem Mehmet'in test raporuna | AYS-3, MMS-2 | 11 Ara |
-| AYS-5 | Kullanıcı kılavuzu (Documentation lead) | `docs/guide/kullanim.md` (Türkçe): P6 ve MS Project'ten şablona aktarma, aracı tek dosya ve klasörle çalıştırma, raporu okuma, eşiği değiştirme (S5), sık hatalar ve mesajları. Doğrulama oturumunda kullanılmış | AYS-3, ESR-3 | 11 Ara |
+| AYS-4 | O2 ölçümü | Üreteçle yazılmış şablonlarda (varsayılan ve diğer başlıklarla) reader'ın kabul ettiği gerekli sütun sayısı; sonuç ve yöntem Mehmet'in test raporuna | AYS-3, MMS-2 | 8 Ara 12:00 |
+| AYS-5 | Kullanıcı kılavuzu (Documentation lead) | `docs/guide/kullanim.md` (Türkçe): P6 ve MS Project'ten şablona aktarma, aracı tek dosya ve klasörle çalıştırma, raporu okuma, eşiği değiştirme (S5), sık hatalar ve mesajları. Doğrulama oturumunda kullanılmış | AYS-3, ESR-3 | 8 Ara 12:00 |
 
 **Tasarım notları (aracın uyacağı):**
 
@@ -77,7 +77,7 @@ Bu görev de branch → PR → `main` yolundan geçer (`Task: AYS-R1 (done)`). W
 | Mehmet | `reader.template.COLUMNS` (üretecin `write_template`'i için) | 2 Ara |
 | Esra | `reader.read_programme`, `reader.errors.TemplateError` | 4 Ara |
 | Arda Özcan | Başlık listesi (firmaya teyit için) | 1 Ara |
-| Herkes | Kullanıcı kılavuzu | 11 Ara |
+| Herkes | Kullanıcı kılavuzu | 8 Ara 12:00 |
 
 ## 6. Başkalarından beklediklerin
 

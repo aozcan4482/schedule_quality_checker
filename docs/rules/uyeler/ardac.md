@@ -1,6 +1,6 @@
 # Üye dosyası — Arda Çiftçi (`ardac`)
 
-Kural seti sürüm 1.0 · 2026-11-28
+Kural seti sürüm 1.1 · 2026-12-06
 
 Bu dosyanın tek amacı: **Arda Çiftçi'nin** rolünü, kapsamını, kurulumunu ve görevlerini tanımlamak.
 Yalnızca Arda Çiftçi ile çalışan araç bu dosyayı uygular. (Arda Özcan'ın dosyası `arda.md`'dir.)
@@ -15,7 +15,7 @@ Yalnızca Arda Çiftçi ile çalışan araç bu dosyayı uygular. (Arda Özcan'�
 | Sahip olduğu modül | **Float, date and resource shapes, kontrol 6–11 ve BEI** (`shapes/float_date_resource_shapes.ttl`, `graph/metrics.py`, `graph/validator.py`; E2, story S4, S5) |
 | İkincisi olduğu modül | Synthetic programmes and tests (Mehmet) — Mehmet'in PR'larını inceler |
 | Planlanan iş payı | %14 |
-| Sorumlu olduğu ara teslim | 18 Aralık: test raporlu, etiketli `v1.0.0` sürümü |
+| Sorumlu olduğu ara teslim | 8 Aralık 20:00 (K-011): test raporlu, etiketli `v1.0.0` sürümü |
 
 ## 2. Kapsam
 
@@ -64,10 +64,10 @@ ACI-R1 de branch → PR → `main` yolundan geçer (`Task: ACI-R1 (done)`); Work
 | --- | --- | --- | --- | --- |
 | ACI-0 | `pyproject.toml` (`02` bölüm 1), `.gitignore` (`02` bölüm 2'deki liste), `pytest` ayarı (`slow` işareti) | Temiz bir sanal ortamda `pip install -e ".[dev]"` ve `python -m pytest -q` yeşil; GitHub Desktop'ta `.venv/` ve `__pycache__/` görünmüyor; bir `.xlsx` dosyası Changes listesine düşmüyor | — | 30 Kas |
 | ACI-1 | CI ve PR şablonu: `.github/workflows/ci.yml` (Python 3.12, her push ve PR'da `pip install -e ".[dev]"` + `python -m pytest -q`), `.github/pull_request_template.md` (`04` bölüm 6'daki bölümler ve Definition of Done kutuları), `main` için branch koruması (Arda Özcan'la) | PR'larda yeşil tik görünüyor; kırmızı CI'lı PR merge edilemiyor | ACI-0 | 2 Ara |
-| ACI-2 | Entegrasyon (P08): Faz 2'nin sırası (`05` Faz 2); sahtelerin silinmesini takip | `05` Faz 2 çıkış kapısı; `grep -rn "SQC-STUB" .` yalnızca `tests/` altında sonuç verir ya da hiç vermez | herkesin Faz 1 çıktısı | 9 Ara |
+| ACI-2 | Entegrasyon (P08): Faz 2'nin sırası (`05` Faz 2); sahtelerin silinmesini takip | `05` Faz 2 çıkış kapısı; `grep -rn "SQC-STUB" .` yalnızca `tests/` altında sonuç verir ya da hiç vermez | herkesin Faz 1 çıktısı | 7 Ara |
 | ACI-3 | Performans (D5): 1.000 aktivite < 30 sn | 28 Kasım ölçümü: 1.000 aktivitede `audit_programme` ~80 sn; bunun ~71 sn'si `float_date_resource_shapes.ttl` doğrulaması. Şüpheli: `sh:targetClass sched:Activity` + `sh:sparql` kısıtları (kontrol 9 ve 11'in shape'leri, her aktivite için ayrı SPARQL çalışıyor) ve `validate(..., inference="rdfs")`. Bulgular **aynı kalarak** (`test_review_6_11.py`, `test_uctan_uca.py`, `test_s4.py` yeşil) Mehmet'in `tests/test_performance.py`'si < 30 sn | MMS-4 (ölçüm için; beklemeden başlanabilir) | 8 Ara |
-| ACI-4 | Sürümler: `v0.9.0` (entegrasyon) ve `v1.0.0` (final; test raporu linki ve örnek rapor `.xlsx` sürüm eki olarak, repoya değil) | Etiketler GitHub'da; Releases sayfasında sürüm notu | ACI-2; MMS-6 | 9 Ara, 18 Ara |
-| ACI-5 | Bakım (P13): `GUIDE_TR_EN.md`'yi güncel ekip ve dosya sahipliğiyle eşitle | Kılavuzdaki tablo `02` bölüm 2 ile çelişmiyor | — | 11 Ara |
+| ACI-4 | Sürümler: `v0.9.0` (entegrasyon) ve `v1.0.0` (final; test raporu linki ve örnek rapor `.xlsx` sürüm eki olarak, repoya değil) | Etiketler GitHub'da; Releases sayfasında sürüm notu | ACI-2; MMS-6 | 7 Ara, 8 Ara 20:00 |
+| ACI-5 | Bakım (P13): `GUIDE_TR_EN.md`'yi güncel ekip ve dosya sahipliğiyle eşitle | Kılavuzdaki tablo `02` bölüm 2 ile çelişmiyor | — | 8 Ara 12:00 |
 
 **Tasarım notları (aracın uyacağı):**
 
@@ -85,7 +85,7 @@ ACI-R1 de branch → PR → `main` yolundan geçer (`Task: ACI-R1 (done)`); Work
 | Herkes | `pyproject.toml`, `.gitignore`, README | 30 Kas |
 | Herkes | CI ve PR şablonu | 2 Ara |
 | Herkes | Merge'ler (24 saat içinde) | sürekli |
-| Arda Özcan | `v1.0.0` (final proposal için) | 18 Ara |
+| Arda Özcan | `v1.0.0` (final proposal için) | 8 Ara 20:00 |
 
 ## 6. Başkalarından beklediklerin
 

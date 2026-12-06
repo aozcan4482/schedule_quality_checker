@@ -1,6 +1,6 @@
 # Schedule Quality Checker — Yapay zekâ araçları için giriş dosyası
 
-Sürüm: 1.0 · 2026-11-28 · Sorumlu: Arda Özcan
+Sürüm: 1.1 · 2026-12-06 · Sorumlu: Arda Özcan
 
 **Kural seti repodadır** (`aozcan4482/schedule_quality_checker`): bu dosya repo kökünde, diğer kural
 dosyaları `docs/rules/` altında. Geçerli kurallar her zaman `main`'deki hâlidir.
@@ -97,8 +97,11 @@ prosedürü) ve üyenin kararını bekle.
 
 ## 6. Kurallar araca nasıl ulaşır
 
-Kural seti repodadır; ayrıca dağıtılmaz. Repo klasöründe çalışan araçlar (Claude Code, Codex, Copilot,
-Cursor) kökteki `AGENTS.md`'yi kendiliğinden okur. Repoya erişimi olmayan bir araçla çalışılıyorsa üye
+Kural seti repodadır; ayrıca dağıtılmaz. Repo klasöründe çalışan araçların çoğu (Codex, Copilot, Cursor)
+kökteki `AGENTS.md`'yi kendiliğinden okur. Claude Code okumaz: oturuma "AGENTS.md'yi oku" diye başlanır.
+28 Kasım'da dağıtılan zip (sürüm 1.0) artık kullanılmaz; kurallar her zaman `main`'den okunur. Zip repo
+klasörünün içine açılmışsa o kopyalar silinir (içerik `main`'dekiyle aynıdır, silinmezse `git pull` durur).
+Repoya erişimi olmayan bir araçla çalışılıyorsa üye
 `AGENTS.md`'yi, `docs/rules/01`–`07`'yi ve **yalnızca kendi** üye dosyasını `main`'den alıp araca verir.
 
 Diğer üyelerin dosyalarını uygulamazsın; üyenin başkalarından ne beklediği kendi dosyasının 6. bölümünde yazar.
@@ -116,12 +119,13 @@ Sürüm notları:
 
 | Sürüm | Tarih | Değişiklik |
 | --- | --- | --- |
-| 1.0 | 2026-11-28 | İlk sürüm. Kural seti doğrudan repoda başlar: `AGENTS.md` kökte, diğerleri `docs/rules/` altında (K-009) |
+| 1.0 | 2026-11-28 | İlk sürüm. Kural seti doğrudan repoda başlar: `AGENTS.md` kökte, diğerleri `docs/rules/` altında (K-009). 28 Kasım–6 Aralık arasında repoya girmeden zip olarak kullanıldı |
+| 1.1 | 2026-12-06 | Kural seti repoya taşındı. Son teslim 9 Aralık'a çekildi (K-011): fazlar ve takvim (`05` bölüm 2), sürüm etiketi (`04` bölüm 10), bu tarihten sonraki bütün görev bitişleri 8 Aralık 20:00. 6–9 Aralık için hızlı review ve merge (`04` bölüm 6). K-001 Verildi. Bozuk ya da eksik kural dosyasında CLI davranışı (`02` bölüm 5.6, K-012). Durum tablosu 6 Aralık'a güncellendi (`01` bölüm 10). Claude Code notu (bölüm 6) |
 
 Kural seti repoda olduğu için güncelliği `git` ile izlenir: oturum başındaki senkron (`04` bölüm 2) ile
 `main` çekildiğinde kurallar da günceldir.
 
-- Her oturumun başında, okuduğun sürümü üyeye söyle: "Kural seti sürüm 1.0 ile çalışıyorum."
+- Her oturumun başında, okuduğun sürümü üyeye söyle: "Kural seti sürüm 1.1 ile çalışıyorum."
 - Dosyaların başındaki sürüm satırları birbirinden farklıysa dur ve söyle; bir kural değişikliği yarım kalmıştır.
 - Üyenin branch'i `main`'den geride kaldıysa kuralları `main`'deki hâliyle oku (`git show origin/main:AGENTS.md`)
   ya da önce branch'i güncelle (`04` bölüm 2).

@@ -1,6 +1,6 @@
 # 02 — Mimari ve sabit sözleşmeler
 
-Kural seti sürüm 1.0 · 2026-11-28
+Kural seti sürüm 1.1 · 2026-12-06
 
 Bu dosyanın tek amacı: **hangi kodun nerede duracağını, kimin olduğunu ve modüllerin birbirine hangi
 sabit arayüzlerle bağlandığını** tanımlamak. Yedi ayrı araçla yazılan kodun birleşince çalışması bu
@@ -360,6 +360,7 @@ python -m cli <dosya.xlsx | klasör> [--out KLASÖR] [--shapes DOSYA ...] [--wor
 | Tek dosya, sorunsuz | `<KLASÖR>/<dosya-adı>_audit.xlsx` yazılır, yolu ekrana basılır | 0 |
 | Tek dosya, `TemplateError` | Eksik sayfa/sütunlar ve hücre hataları (sayfa, satır) yazılır; **rapor yazılmaz** | 1 |
 | Klasör | Her dosya kendi thread'inde; her sorunsuz dosyanın raporu; `<KLASÖR>/folder_summary.xlsx` her dosyayı listeler. Hatalı dosya diğerlerini durdurmaz, özette `error` ile görünür | Hepsi sorunsuzsa 0, en az biri hatalıysa 1 |
+| Kural dosyası yok, Turtle değil ya da kontrol düğümleri eksik (K-012) | `audit_programme`'ın hata mesajı yazılır; **rapor yazılmaz**; klasörde dosyanın satırı özette `error` ile | 1 |
 | Yol yok, `.xlsx` yok, yanlış argüman | `argparse` hata mesajı | 2 |
 
 `--out` verilmezse rapor girdi dosyasının (ya da klasörün) içinde `audit_reports/` alt klasörüne yazılır.

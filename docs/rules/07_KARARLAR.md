@@ -1,6 +1,6 @@
 # 07 — Kararlar
 
-Kural seti sürüm 1.0 · 2026-11-28
+Kural seti sürüm 1.1 · 2026-12-06
 
 Bu dosyanın tek amacı: **ekibin verdiği ve vermesi gereken tasarım kararlarını** tek yerde tutmak.
 Bir tasarım seçimi yapmadan önce buraya bak. "Verildi" durumundaki bir kararı kod yazarken değiştirme;
@@ -10,25 +10,27 @@ Yeni karar eklemek ya da bir kararı değiştirmek: `02_MIMARI_SOZLESMELER.md` b
 
 | No | Karar | Durum | Sahibi | Son tarih |
 | --- | --- | --- | --- | --- |
-| K-001 | Namespace IRI'si | Açık (geçici değer kullanılıyor) | eylem, arda | 2 Aralık |
+| K-001 | Namespace IRI'si | Verildi (2 Aralık): `http://example.org/schedule#` kalıyor | eylem, arda | — |
 | K-002 | Hangi aktiviteler sayılır | Verildi | burak, ardac | — |
 | K-003 | Eşikler yalnızca kural dosyalarında | Verildi | burak, ardac | — |
-| K-004 | O4'ün ölçüm sorgusu | Açık (önerilen sorgu kullanılıyor) | arda | 4 Aralık |
-| K-005 | Şablon başlıkları ve kabul edilen diğer yazımlar | Açık (geçici başlıklar) | aysu, arda | 2 Aralık |
-| K-006 | Rapor ve mesaj dili | Açık (geçici: İngilizce) | arda | 4 Aralık |
+| K-004 | O4'ün ölçüm sorgusu | Açık (önerilen sorgu kullanılıyor) | arda | 8 Aralık 20:00 |
+| K-005 | Şablon başlıkları ve kabul edilen diğer yazımlar | Açık (geçici başlıklar) | aysu, arda | 8 Aralık 12:00 |
+| K-006 | Rapor ve mesaj dili | Açık (geçici: İngilizce) | arda | 8 Aralık 12:00 |
 | K-007 | Gerçek programlar | Verildi | arda, mehmet | — |
 | K-008 | İki oran modülü | Verildi | burak, ardac | — |
 | K-009 | Kural setinin yeri | Verildi | arda | — |
 | K-010 | Okuma hatasında davranış | Verildi | aysu, esra | — |
+| K-011 | Son teslim 9 Aralık | Verildi (6 Aralık, dersin hocası) | arda | — |
+| K-012 | Kural dosyası okunamazsa CLI davranışı | Verildi (6 Aralık, mevcut kodun davranışı) | esra, burak | — |
 
 ## K-001 — Namespace IRI'si
 
-Geçici değer: `http://example.org/schedule#` (`graph/vocabulary.py`, bütün `.ttl` ve `.rq` dosyaları,
-`graph/validator.py`'deki sorgu). `example.org` örnekler için ayrılmış bir alan adıdır. Karar verilecek:
-bu değer mi kalacak, yoksa projeye ait bir adrese mi geçilecek (ör.
-`https://github.com/aozcan4482/schedule_quality_checker/ns#`). Grafik dışarıya yayımlanmadığı için
-değişikliğin tek maliyeti dosyalardaki önek satırlarıdır; değişirse bütün dosyalar tek bir PR'da değişir
-(Eylem açar, Burak ve Arda Çiftçi kendi dosyaları için onaylar). Karar Faz 2'den önce verilmelidir.
+Verildi (2 Aralık 2026). Adres `http://example.org/schedule#` olarak kalır (`graph/vocabulary.py`, bütün
+`.ttl` ve `.rq` dosyaları, `graph/validator.py`'deki sorgu). Eylem 1 Aralık'ta ekip grubunda önerdi; 2 Aralık
+21:00'e kadar itiraz gelmedi; PR #42 ile `graph/ARCHITECTURE.md`'ye işlendi. Gerekçe: grafik hiçbir yere
+yayımlanmıyor, adres yalnızca bir etiket; değiştirmek 16 dosyayı ve dört üyenin onayını gerektirir, ürüne bir
+şey katmaz. `example.org` örnekler için ayrılmış bir alan adı olduğundan "geçici" görünür; gerekçe burada
+yazılıdır. Yeni kod adresi `graph.vocabulary.SCHED`'den alır, metin olarak tekrar yazmaz.
 
 ## K-002 — Hangi aktiviteler sayılır
 
@@ -115,3 +117,20 @@ okumadan durur ve eksiklerin hepsini birden adıyla bildirir. Okunamayan hücrel
 en az biri varsa reader yine durur ve listenin tamamını bildirir. Kısmi bir program kontrol edilmez ve rapor
 yazılmaz: yanlış bir rapor, hiç rapor olmamasından kötüdür ("I fix the export instead of trusting a wrong result").
 Klasör modunda hatalı dosya diğerlerini durdurmaz; klasör özetinde hata mesajıyla görünür.
+
+## K-011 — Son teslim 9 Aralık
+
+Verildi (6 Aralık 2026). Dersin hocası projenin son teslimini 9 Aralık Çarşamba'ya çekti. Proposal'daki 11 ve
+18 Aralık tarihleri artık geçerli değildir. Fazlar `05` bölüm 2'de yeniden yazıldı: bütün görevler ve work log
+kayıtları **8 Aralık 20:00**'de biter; `v1.0.0` 8 Aralık akşamı etiketlenir; 9 Aralık yalnızca teslim günüdür.
+Üye dosyalarında 8 Aralık'tan sonraya düşen her bitiş tarihi 8 Aralık 20:00 sayılır. Açık kararların (K-004,
+K-005, K-006) son tarihi 8 Aralık'tır; o saate kadar yanıt gelmezse geçici değer kesinleşir ve bu belgeye
+"Verildi (geçici değerle)" olarak yazılır.
+
+## K-012 — Kural dosyası okunamazsa CLI davranışı
+
+Verildi (6 Aralık 2026; Eylem'in PR #14 review notu). `--shapes` ile verilen ya da varsayılan bir kural dosyası
+bulunamazsa, geçerli Turtle değilse ya da on iki kontrolün düğümleri eksikse `graph.audit.audit_programme`
+açık bir hata atar (`FileNotFoundError` ya da `ValueError`, BRK-3). CLI mesajı yazar, **rapor yazmaz** ve
+`1` ile çıkar; klasör modunda dosyanın satırı özette `error` ile görünür. Bu, `main`'deki kodun bugünkü
+davranışıdır; `02` bölüm 5.6'daki tabloya eklendi.

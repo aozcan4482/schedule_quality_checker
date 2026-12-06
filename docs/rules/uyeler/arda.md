@@ -1,6 +1,6 @@
 # Üye dosyası — Arda Özcan (`arda`)
 
-Kural seti sürüm 1.0 · 2026-11-28
+Kural seti sürüm 1.1 · 2026-12-06
 
 Bu dosyanın tek amacı: **Arda Özcan'ın** rolünü, kapsamını, kurulumunu ve görevlerini tanımlamak.
 Yalnızca Arda Özcan ile çalışan araç bu dosyayı uygular. (Arda Çiftçi'nin dosyası `ardac.md`'dir.)
@@ -16,7 +16,7 @@ Yalnızca Arda Özcan ile çalışan araç bu dosyayı uygular. (Arda Çiftçi'n
 | İkincisi olduğu modül | Command line and folder mode (`cli/`) — Esra'nın PR'larını inceler |
 | Diğer | Kural setinin sorumlusu (`AGENTS.md`, `docs/rules/`); Arda Çiftçi'nin PR'larını merge eder; repo yöneticisi (GitHub ayarları) |
 | Planlanan iş payı | %16 |
-| Sorumlu olduğu ara teslim | 11 Aralık: Excel raporu, klasör modu, planlama ekibiyle doğrulama |
+| Sorumlu olduğu ara teslim | 8 Aralık 12:00 (K-011): Excel raporu, klasör modu, planlama ekibiyle doğrulama |
 
 ## 2. Kapsam
 
@@ -61,13 +61,13 @@ Sırayla yapılır. Her görev ayrı branch ve ayrı PR'dır (ARD-1 bir review'd
 | No | Görev | Kabul ölçütü | Bağımlılık | Bitiş |
 | --- | --- | --- | --- | --- |
 | ARD-0 | Kural setini repoya ekleyen PR (`docs/rules-in-repo`) ve ekip grubuna duyuru | PR `main`'de; duyuru atılmış; herkes `main`'i çekmiş | — | 30 Kas |
-| ARD-1 | PR #1'i (Esra, CLI girişi) incele: sahiplik, test, kapsam | Review yazıldı (onay ya da değişiklik isteği); 18 Kasım'dan beri bekliyor | — | 29 Kas |
+| ARD-1 | PR #1'i (Esra, CLI girişi) incele: sahiplik, test, kapsam | Gerek kalmadı: PR #1 Mert'in review'uyla 1 Aralık'ta merge edildi | — | — |
 | ARD-2 | `report/writer.py`: `write_report` ve **Summary** sayfası (`02` bölüm 5.5, 6.2) | `tests/test_s6_summary_sheet.py`: bilinen sonuçlu programda her kontrolün değeri, eşiği ve Pass/Fail/Not Applicable'ı beklenenle aynı; baseline yokken 11 ve 14 Not Applicable; proje adı, data date, aktivite ve ilişki sayısı üstte (S1). Dosya openpyxl ile yeniden açılabiliyor | `graph.audit` (mevcut) | 4 Ara |
 | ARD-3 | Firmayla teyit (Customer liaison): şablon başlıkları (K-005, Aysu'nun listesiyle) ve rapor dili (K-006) | Firmanın yanıtı `docs/customer/` altında bir notta; K-005 ve K-006 için kural seti PR'ı | AYS-R1 | 2 Ara |
-| ARD-4 | **Findings** ve **Method** sayfaları | `tests/test_report_findings_method.py`: her bulgu bir satır; ilişki bulgusu "predecessor → successor (tür, lag)" olarak; bulgu yoksa yalnızca başlık; Method'da 12 kontrolün sayım kuralı ve eşiği kural dosyasından; `--shapes` ile verilen kopyadaki eşik Method'da görünür. O3: üç sayfa elle düzenlemesiz | ARD-2 | 7 Ara |
+| ARD-4 | **Findings** ve **Method** sayfaları | `tests/test_report_findings_method.py`: her bulgu bir satır; ilişki bulgusu "predecessor → successor (tür, lag)" olarak; bulgu yoksa yalnızca başlık; Method'da 12 kontrolün sayım kuralı ve eşiği kural dosyasından; `--shapes` ile verilen kopyadaki eşik Method'da görünür. O3: üç sayfa elle düzenlemesiz | ARD-2 | 7 Ara 12:00 |
 | ARD-5 | K-004: O4 ölçüm sorgusunu ekiple kararlaştır | Karar `07`'de "Verildi"; sorgu README'de (Arda Çiftçi'ye ortak dosya talebi) | — | 4 Ara |
-| ARD-6 | Planlama ekibiyle doğrulama (P11): tek anonimleştirilmiş program, repo dışında | `docs/validation/2026-12-xx.md`: kimlerle (rolleriyle), ne denendi, bulguların doğru bulunup bulunmadığı, istenen değişiklikler (issue linkleriyle); lessons learned taslağı (en az 80 kelime). Program ve içeriği repoda değil | Faz 2 kapısı (`v0.9.0`) | 11 Ara |
-| ARD-7 | Final: proposal'ı Workbench'te final aşamasına güncelle (story teslim durumları ve kanıtları, O1–O4 ulaşılan değerler ve ölçüm, test raporu linki, `v1.0.0`, doğrulama, lessons learned) | `05` bölüm 3'teki bütün kapılar dolu | MMS-6, ACI-4, ARD-6 | 18 Ara |
+| ARD-6 | Planlama ekibiyle doğrulama (P11): tek anonimleştirilmiş program, repo dışında | `docs/validation/2026-12-xx.md`: kimlerle (rolleriyle), ne denendi, bulguların doğru bulunup bulunmadığı, istenen değişiklikler (issue linkleriyle); lessons learned taslağı (en az 80 kelime). Program ve içeriği repoda değil | Faz 2 kapısı (`v0.9.0`) | 8 Ara 12:00 |
+| ARD-7 | Final: proposal'ı Workbench'te final aşamasına güncelle (story teslim durumları ve kanıtları, O1–O4 ulaşılan değerler ve ölçüm, test raporu linki, `v1.0.0`, doğrulama, lessons learned) | `05` bölüm 3'teki bütün kapılar dolu | MMS-6, ACI-4, ARD-6 | 8 Ara 20:00 |
 
 **Tasarım notları (aracın uyacağı):**
 
@@ -83,10 +83,10 @@ Sırayla yapılır. Her görev ayrı branch ve ayrı PR'dır (ARD-1 bir review'd
 
 | Kime | Ne | Ne zaman |
 | --- | --- | --- |
-| Esra | `report.write_report` (CLI'nin son adımı) | 4 Ara Summary, 7 Ara tam |
+| Esra | `report.write_report` (CLI'nin son adımı) | 6 Ara Summary, 7 Ara öğlen tam (K-011) |
 | Herkes | Kural seti ve kararlar (K-004, K-005, K-006) | 30 Kas; kararlar 2–4 Ara |
 | Aysu | Firmanın şablon başlıkları hakkındaki yanıtı | 2 Ara |
-| Mehmet | Doğrulama oturumunun sonucu (test raporuna) | 11 Ara |
+| Mehmet | Doğrulama oturumunun sonucu (test raporuna) | 8 Ara 12:00 |
 
 ## 6. Başkalarından beklediklerin
 

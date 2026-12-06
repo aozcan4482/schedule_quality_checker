@@ -1,9 +1,9 @@
 # 05 — Pipeline: oturum akışı, fazlar, takvim
 
-Kural seti sürüm 1.0 · 2026-11-28
+Kural seti sürüm 1.1 · 2026-12-06
 
 Bu dosyanın tek amacı: **işin hangi sırayla yapılacağını** tanımlamak. İki düzeyi vardır: her çalışma
-oturumunda izlenen akış (bölüm 1) ve projenin 18 Aralık'a kadarki fazları (bölüm 2).
+oturumunda izlenen akış (bölüm 1) ve projenin 9 Aralık'taki son teslime kadarki fazları (bölüm 2).
 
 ## 1. Oturum akışı
 
@@ -122,73 +122,49 @@ Açık sorular: SQC-TODO(arda) reader/template.py — firmanın Türkçe başlı
 
 ## 2. Fazlar ve takvim
 
-Bugün 28 Kasım 2026 Cumartesi. Proposal'daki 13 Kasım teslimi (reader ve eşleme) gecikmiştir; 27 Kasım teslimi
-(on iki kontrol) 26 Kasım'da `main`'e girmiştir. Kalan iş aşağıdaki beş faza yerleştirilmiştir. Proposal'daki
-son iki tarih (11 Aralık ve 18 Aralık) korunur.
+**Son teslim 9 Aralık 2026 Çarşamba** (K-011; 6 Aralık'ta dersin hocası öne çekti). Proposal'daki 11 ve 18 Aralık
+tarihleri geçersizdir. Bütün görevler, kayıtlar ve etiketler **8 Aralık 20:00**'de biter; 9 Aralık yalnızca
+teslim günüdür. Üye dosyalarında 8 Aralık'tan sonraya düşen her bitiş tarihi 8 Aralık 20:00 sayılır.
+
+Faz 0 (kurallar ve iskelet, 30 Kasım) ve Faz 1 (modüller, 4 Aralık) geride kaldı. 6 Aralık'ta `main`'de olmayan
+Faz 0–1 işleri (kural seti PR'ı, rapor yazıcı) aşağıdaki fazların ilk işidir.
 
 | Faz | Bitiş | Amaç | Çıkış kapısı |
 | --- | --- | --- | --- |
-| **0 — Kurallar ve iskelet** | 30 Kasım Pazartesi | Herkesin aynı tabandan başlaması | `main`'de: kural seti, `pyproject.toml`, `.gitignore`, `README.md`, PR #1 (CLI girişi), S3 kabul testi. `burak` ve `ardac` branch'leri silinmiş. Herkesin kurulumu tamam, `python -m pytest -q` yeşil |
-| **1 — Modüller** | 4 Aralık Cuma | Her modül kendi başına, sahtelerle çalışır | `main`'de: `reader.read_programme` (S1, S2 testleri), üreteç (`generate_programme`), Summary sayfası (S6), tek dosyalık CLI akışı, `graph/schedule.ttl`, CI. K-001, K-004, K-005, K-006 kapalı |
-| **2 — Entegrasyon** | 9 Aralık Çarşamba | Excel'den rapora uçtan uca | `python -m cli <klasör>` üreteçle yazılmış şablonlardan üç sayfalı raporlar ve klasör özeti üretir (S7). Dört proposal senaryosu ve 1.000 aktivite < 30 sn testi yeşil. Etiket `v0.9.0` |
-| **3 — Doğrulama** | 11 Aralık Cuma | Planlama ekibiyle doğrulama | Firmanın planlama ekibiyle bir oturum (anonimleştirilmiş bir program, repo dışında); geri bildirimler issue olarak; O1, O2, O3 ölçülmüş; kullanıcı kılavuzu |
-| **4 — Teslim** | 18 Aralık Cuma | Final | Test raporu, güncel proposal (teslim durumları, ulaşılan değerler, lessons learned), örnek rapor eklenmiş `v1.0.0` sürümü |
+| **2 — Entegrasyon** | 7 Aralık Pazartesi akşamı | Excel'den rapora uçtan uca | `main`'de: üç sayfalı rapor yazıcı (`report.write_report`), sahteler silinmiş, `python -m cli <klasör>` üreteçle yazılmış şablonlardan üç sayfalı raporlar ve klasör özeti üretir (S7). Dört proposal senaryosu ve 1.000 aktivite < 30 sn testi yeşil. Etiket `v0.9.0` |
+| **3 — Doğrulama ve ölçüm** | 8 Aralık Salı öğlen | Planlama ekibiyle doğrulama; hedeflerin ölçümü | Firmanın planlama ekibiyle bir oturum (anonimleştirilmiş bir program, repo dışında) ya da yapılamadıysa nedeni yazılı; O1, O2, O3, O4 ölçülmüş; kullanıcı kılavuzu `main`'de; açık kararlar (K-004, K-005, K-006) kapalı |
+| **4 — Teslim** | 8 Aralık Salı 20:00 | Final | Test raporu, örnek rapor eklenmiş `v1.0.0` sürümü, her story'nin teslim durumu ve kanıtı, lessons learned; herkesin son work log kaydı girilmiş. 9 Aralık: Arda Özcan proposal dosyasını final aşamasında teslim eder |
 
-### Faz 0 — Kurallar ve iskelet (30 Kasım)
-
-| Görev | Kim |
-| --- | --- |
-| Kural seti PR'ı (`docs/rules-in-repo`); merge'den sonra ekip grubuna duyuru | arda (açar), herhangi bir üye (onaylar), ardac (merge) |
-| `pyproject.toml`, `.gitignore`, `README.md` | ardac (ACI-0, ACI-R1) |
-| PR #1'in review'u ve merge'ü | arda (review), esra (düzeltmeler), ardac (merge) |
-| S3 kabul testini `main`'e alan PR; `burak` branch'ini silme | burak (BRK-1) |
-| `ardac` branch'ini silme | ardac |
-| Kurulumu tamamla (`06_KURULUM.md`) ve ilk oturumu yap | herkes |
-
-### Faz 1 — Modüller (4 Aralık)
-
-Bağımlılık sırası. Solda olan, sağdakini bekletir; bu yüzden soldakiler önce `main`'e girer.
-
-```
-pyproject.toml (ardac) ──────────► herkes (kurulum)
-reader/template.py, COLUMNS (aysu) ► tests/synthetic.write_template (mehmet), reader.read_programme (aysu)
-reader.read_programme (aysu) ─────► cli tek dosya akışı (esra), S1 sayıları (arda, rapor)
-graph.audit (burak, mevcut) ──────► report.write_report (arda), cli (esra)
-report.write_report (arda) ───────► cli (esra), klasör modu (esra)
-tests.synthetic (mehmet) ─────────► S1, S7 testleri, senaryolar, performans testi, O1 ölçümü
-```
-
-Bağımlılığı hazır olmayan üye beklemez: sözleşmeye uyan bir `SQC-STUB` ile kendi modülünü yazar ve test eder.
-
-### Faz 2 — Entegrasyon (9 Aralık)
+### Faz 2 — Entegrasyon (7 Aralık)
 
 Entegrasyonun sahibi Arda Çiftçi'dir (P08). Sıra:
 
-1. `cli` gerçek `reader.read_programme`, `graph.audit.audit_programme` ve `report.write_report` ile bağlanır; sahteler silinir.
-2. Klasör modu: üç sentetik şablon, biri eksik sütunlu → iki rapor, bir hata satırı, bir klasör özeti.
-3. Mehmet dört proposal senaryosunu ve performans testini `tests/` altına yazar.
-4. Performans: 1.000 aktivite < 30 sn (Arda Çiftçi, ACI-3; Burak, kendi shape'leri için destek).
-5. Arda Çiftçi `v0.9.0` etiketini atar.
+1. Arda Özcan rapor yazıcıyı (Summary, Findings, Method) PR'a çıkarır; Summary 6 Aralık, tamamı 7 Aralık öğlen.
+2. `cli` gerçek `reader.read_programme`, `graph.audit.audit_programme` ve `report.write_report` ile bağlanır;
+   Esra `cli/_stubs.py`'yi siler.
+3. Klasör modu (S7): üç sentetik şablon, biri eksik sütunlu → iki rapor, bir hata satırı, bir klasör özeti.
+4. Arda Çiftçi `v0.9.0` etiketini atar.
 
-### Faz 3 — Doğrulama (11 Aralık)
+### Faz 3 — Doğrulama ve ölçüm (8 Aralık öğlen)
 
 - Arda Özcan: planlama ekibiyle doğrulama oturumu; anonimleştirilmiş tek program yalnızca o bilgisayarda; notlar `docs/validation/`.
 - Mehmet: O1 ölçümü (tohumlanan hataların ≥ %95'i bulunuyor).
 - Aysu: O2 ölçümü (19/19 sütun, başlık varyantlarıyla); kullanıcı kılavuzu `docs/guide/`.
 - Arda Özcan: O3 (3/3 sayfa elle düzenleme olmadan), O4 sorgusu (K-004).
-- Geri bildirimler GitHub Issues'a; düzeltmeler normal `fix/...` PR'larıyla.
+- Geri bildirimler GitHub Issues'a; düzeltmeler normal `fix/...` PR'larıyla, 8 Aralık 18:00'e kadar.
 
-### Faz 4 — Teslim (18 Aralık)
+### Faz 4 — Teslim (8 Aralık 20:00)
 
-- 14–16 Aralık: düzeltmeler; Mehmet test raporunu yazar (`docs/reports/test-report.md`).
-- 16 Aralık: Mehmet anonimleştirilmiş programın silindiğini doğrular ve not eder (P14).
-- 17 Aralık: her story için teslim durumu ve kanıt; lessons learned (en az 80 kelime).
-- 18 Aralık: Arda Özcan proposal dosyasını final aşamasına günceller; Arda Çiftçi `v1.0.0` etiketini atar.
+- Mehmet test raporunu yazar (`docs/reports/test-report.md`) ve anonimleştirilmiş programın silindiğini not eder (P14).
+- Story sahipleri teslim durumu ve kanıt metinlerini (İngilizce, `docs/analysis/<slug>-story-evidence.md`) verir.
+- Arda Özcan lessons learned'ü (en az 80 kelime) ve final proposal metinlerini hazırlar.
+- Arda Çiftçi `v1.0.0` etiketini atar; örnek rapor sürüme eklenir.
+- Herkes son work log kaydını 8 Aralık 20:00'den önce girer; Esra zinciri kontrol eder.
 
 ## 3. Final teslim kapıları
 
 Final değerlendirmesi proposal dosyası üzerinden yapılır ve şunları arar (Workbench'in final ölçütleri).
-Faz 4'ün sonunda hepsi tamam olmalı:
+8 Aralık 20:00'de hepsi tamam olmalı:
 
 | Kapı | Sorumlu |
 | --- | --- |
@@ -208,3 +184,7 @@ Faz 4'ün sonunda hepsi tamam olmalı:
 | Pazartesi | Haftalık toplantı (Burak yürütür, Process facilitator): geçen haftanın kapısı, engeller, bu haftanın görevleri. Not: `docs/minutes/YYYY-MM-DD.md` |
 | Çarşamba | Ara kontrol: bağımlılık bekleyen var mı |
 | Cuma | Faz kapısı kontrolü (Arda Özcan); work log kontrolü (Esra); PR kuyruğunun boşaltılması (Arda Çiftçi, Mehmet) |
+
+**6–8 Aralık (K-011):** haftalık ritim yerine her gün: sabah faz kapısı kontrolü (Arda Özcan) ve gruba kısa durum;
+gün içinde review ve merge 4 saat içinde (`04` bölüm 6, hızlı yol); akşam work log kontrolü (Esra).
+7 Aralık Pazartesi toplantısı kısa tutulur; not yine `docs/minutes/` altına yazılır.

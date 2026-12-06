@@ -1,6 +1,6 @@
 # 01 — Proje: amaç, kapsam, hedefler
 
-Kural seti sürüm 1.0 · 2026-11-28
+Kural seti sürüm 1.1 · 2026-12-06
 
 Bu dosyanın tek amacı: Schedule Quality Checker'ın **ne olduğunu, ne yaptığını ve ne yapmadığını**
 tanımlamak. Kaynak: `proposal/proposal.json` (SEN0414 Advanced Programming, 2026-2027 Güz, proposal).
@@ -146,27 +146,26 @@ Bir iş, aşağıdakilerin hepsi doğruysa bitmiştir:
 | Not Applicable | Gereken veri olmadığı için hesaplanamayan kontrol sonucu (ör. baseline yok) |
 | Seeded defect | Sentetik programa bilerek konmuş, hangi kontrolün yakalaması gerektiği bilinen hata |
 
-## 10. 28 Kasım 2026 itibarıyla durum
+## 10. 6 Aralık 2026 itibarıyla durum
 
-| Parça | Durum |
+Bir işin bitip bitmediğine her zaman `main`'e bakılır (`05` bölüm 1.1); bu tablo yalnızca bir başlangıç noktasıdır.
+Son teslim 9 Aralık'tır (K-011).
+
+| Parça | Durum (6 Aralık, `main`) |
 | --- | --- |
-| `proposal/` (Arda Özcan) | `main`'de. 14 work log kaydı, zincir sağlam |
-| Kontrol 1–5 (Burak) | `main`'de (PR #2, 26 Kas): `shapes/dcma_1_5.ttl`, `shapes/queries/*.rq`, `graph/ratios.py` |
-| Kontrol 6–11, BEI (Arda Çiftçi) | `main`'de (PR #2): `shapes/float_date_resource_shapes.ttl`, `graph/metrics.py`, `graph/validator.py` |
-| Tek giriş noktası (Burak) | `main`'de: `graph/audit.py` → `audit_programme(project)` |
-| Sözlük ve mapper | `main`'de: `graph/vocabulary.py`, `graph/models.py`. Arda Çiftçi yazdı; proposal'a göre sahibi Eylem'dir ve bundan sonra Eylem geliştirir |
-| S3 kabul testi (Burak) | `burak` branch'inde (`41cc50e`), PR'ı yok |
-| `cli/` (Esra) | PR #1 açık (18 Kas'tan beri onaysız): yalnızca çalışma kitabı seçimi |
-| `reader/` (Aysu) | Yok (proposal'da 13 Kasım teslimiydi, gecikmiş) |
-| `report/` (Arda Özcan) | Yok |
-| Sentetik program üreteci (Mehmet) | Yok |
-| `README.md`, bağımlılık dosyası, `.gitignore`, CI | Yok |
+| Kontrol 1–5 (Burak) | `main`'de; S3 kabul testi (#3), S5 eşik testleri (#12), kural dosyası hataları (#14) |
+| Kontrol 6–11, BEI (Arda Çiftçi) | `main`'de; S4 (#9); D5 performansı 1.000 aktivitede 3,2 sn (#33) |
+| Sözlük ve mapper (Eylem) | `main`'de; `graph/schedule.ttl` (#20), eşleme testleri (#29, #36); mimari belgesi (#19, #51); K-001 Verildi |
+| `reader/` (Aysu) | `main`'de: `read_programme` (#16), boş şablon üretici (#38), O2 = 19/19 (#56). Başlık teyidi (K-005) açık |
+| Sentetik program üreteci (Mehmet) | `main`'de: `generate_programme` (#27), `write_template` (#31), O1 ölçümü (#32), dört proposal senaryosu (#49), performans testi (#28, #44) |
+| `cli/` (Esra) | `main`'de: tek dosya (#40) ve klasör modu (#55). Rapor yerine geçici yazıcı (`cli/_stubs.py`) kullanıyor |
+| `report/` (Arda Özcan) | **Yok.** Faz 2'nin ilk işi |
+| `README.md`, `pyproject.toml`, `.gitignore`, CI, PR şablonu (Arda Çiftçi) | `main`'de (#10, #11, #21) |
+| Kural seti (Arda Özcan) | Bu PR ile repoda (sürüm 1.1); 28 Kasım–6 Aralık arasında zip olarak kullanıldı |
 
-`main`'de `python -m pytest -q` çıktısı: **88 passed**. `burak` branch'inde 92 passed.
+`main`'de `python -m pytest -q` (6 Aralık, `aae3c94`): **492 passed**.
 
-İlk ölçüm (28 Kas): 1.000 aktiviteli bir programda `audit_programme` yaklaşık 80 saniye sürüyor; D5 hedefi
-30 saniye. Sürenin yaklaşık 71 saniyesi `shapes/float_date_resource_shapes.ttl` doğrulamasında (`ardac.md` ACI-3).
-
-Proposal'ın work log'unda yapılmış görünen bazı işlerin repoda çıktısı yoktur (şablon sütun listesi, README,
+Proposal'ın work log'unda yapılmış görünen bazı işlerin repoda çıktısı yoktu (şablon sütun listesi, README,
 mimari incelemesi, test planı, üreteç taslağı, müşteri görüşmesi notu, kapsam belgesi, story incelemesi).
-Bunlar yapılmamış sayılır ve ilgili üyenin dosyasında bölüm 4.1'de `XXX-R1`, `XXX-R2` görevleri olarak yer alır.
+Bunlar ilgili üyenin dosyasında bölüm 4.1'de `XXX-R1`, `XXX-R2` görevleri olarak yer alır; çoğu `main`'e girdi,
+Arda Özcan'ın iki görevi (ARD-R1, ARD-R2) sürüyor.

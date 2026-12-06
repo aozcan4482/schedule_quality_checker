@@ -1,6 +1,6 @@
 # 04 — Git akışı: branch, commit, push, PR, work log
 
-Kural seti sürüm 1.0 · 2026-11-28
+Kural seti sürüm 1.1 · 2026-12-06
 
 Bu dosyanın tek amacı: **değişikliklerin repoya nasıl gireceğini** tanımlamak. Üyeler GitHub Desktop
 kullanır; aşağıdaki adımları üyeye GitHub Desktop'taki karşılığıyla, tek tek anlat.
@@ -199,6 +199,11 @@ dokunuyorsa Eylem'in onayı gerekir. PR açıklamasına hangi kuralın neden de�
 satırı ve `AGENTS.md` bölüm 7'deki sürüm notu aynı PR'da güncellenir. Merge edilince Arda Özcan ekip grubuna
 tek satır yazar: "Kural seti <sürüm> main'de: <ne değişti>."
 
+**6–9 Aralık hızlı yol (K-011).** Son teslim 9 Aralık olduğu için bu günlerde süreler kısalır: review aynı gün,
+en geç 4 saat içinde yapılır; onaylı PR'ı Arda Çiftçi 4 saat içinde merge etmezse PR sahibi kendisi merge eder ve
+grupta "#<no> 4 saat kuralıyla merge edildi" yazar; 4 saat onaysız bekleyen PR'ı sahibi dışındaki herhangi bir üye
+inceleyip onaylayabilir. CI yeşili ve en az bir onay şartı değişmez.
+
 PR'ın durumunu üye şuradan görür: GitHub'da repo sayfası → **Pull requests**. Yeşil "Open" incelemede,
 mor "Merged" `main`'e girmiş, kırmızı "Closed" reddedilmiş ya da geri çekilmiş demektir. PR sayfasının
 altında CI sonucu (yeşil tik ya da kırmızı çarpı) ve reviewer onayları görünür.
@@ -316,8 +321,9 @@ Work-log steward Esra Kaya her cuma zincirin sağlam olduğunu ve her üyenin ka
 
 ## 10. Sürümler
 
-Etiketleri yalnızca Arda Çiftçi atar: `v0.9.0` (9 Aralık, entegrasyon), `v1.0.0` (18 Aralık, final; test
-raporu ve örnek rapor sürüme eklenir). Etiketlenmiş sürüm final notunun bir koşuludur.
+Etiketleri yalnızca Arda Çiftçi atar: `v0.9.0` (entegrasyon, uçtan uca akış `main`'de olunca; en geç 7 Aralık
+akşamı), `v1.0.0` (8 Aralık akşamı, final; test raporu ve örnek rapor sürüme eklenir) (K-011). Etiketlenmiş sürüm
+final notunun bir koşuludur.
 
 ## 11. Yasaklar
 
