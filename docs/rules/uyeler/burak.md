@@ -58,7 +58,7 @@ Correction kaydı gerekmez.
 | BRK-2 | S5'in kontrol 1–5 tarafı | `tests/test_s5_checks_1_5.py`: kural dosyasının geçici bir kopyasında kontrol 1 ya da 3'ün `sched:thresholdPercent`'i değişince aynı programın sonucu Pass'ten Fail'e (ya da tersine) döner; kodda değişiklik yok | — | 2 Ara |
 | BRK-3 | `audit_programme`'ın hata davranışı | Olmayan kural dosyası, on iki kontrolden birinin düğümü eksik kopya → açık bir hata mesajı (sessiz eksik sonuç yok); `--shapes` için CLI'nin dayanacağı davranış test edilmiş (`tests/test_audit.py`) | — | 4 Ara |
 | BRK-4 | Kontrol 1–5 için performans ve yönetim desteği | 1.000 aktivitede `dcma_1_5.ttl` doğrulaması bugün ~3 sn: korunur. Arda Çiftçi ACI-3'te ortak bir değişiklik (ör. `inference="rdfs"`'in kaldırılması) önerirse kendi shape'lerinin testleri yeşil | ACI-3 | 8 Ara |
-| BRK-5 | Uçtan uca testi Excel girişiyle genişlet | `tests/test_uctan_uca.py`'ye üreteçle yazılmış bir şablondan başlayan bir senaryo (reader → audit), her kontrol kendi tohumlanmış hatasını buluyor | AYS-2, MMS-2 | 7 Ara |
+| BRK-5 | Uçtan uca testi Excel girişiyle genişlet | `tests/test_uctan_uca.py`'ye üreteçle yazılmış bir şablondan başlayan bir senaryo (reader → audit), her kontrol kendi tohumlanmış hatasını buluyor | AYS-2, MMS-2 | 8 Ara |
 
 **Tasarım notları (aracın uyacağı):**
 

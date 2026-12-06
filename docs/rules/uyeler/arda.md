@@ -16,7 +16,7 @@ Yalnızca Arda Özcan ile çalışan araç bu dosyayı uygular. (Arda Çiftçi'n
 | İkincisi olduğu modül | Command line and folder mode (`cli/`) — Esra'nın PR'larını inceler |
 | Diğer | Kural setinin sorumlusu (`AGENTS.md`, `docs/rules/`); Arda Çiftçi'nin PR'larını merge eder; repo yöneticisi (GitHub ayarları) |
 | Planlanan iş payı | %16 |
-| Sorumlu olduğu ara teslim | 8 Aralık 12:00 (K-011): Excel raporu, klasör modu, planlama ekibiyle doğrulama |
+| Sorumlu olduğu ara teslim | 9 Aralık 12:00 (K-011): Excel raporu, klasör modu, planlama ekibiyle doğrulama |
 
 ## 2. Kapsam
 
@@ -66,8 +66,8 @@ Sırayla yapılır. Her görev ayrı branch ve ayrı PR'dır (ARD-1 bir review'd
 | ARD-3 | Firmayla teyit (Customer liaison): şablon başlıkları (K-005, Aysu'nun listesiyle) ve rapor dili (K-006) | Firmanın yanıtı `docs/customer/` altında bir notta; K-005 ve K-006 için kural seti PR'ı | AYS-R1 | 2 Ara |
 | ARD-4 | **Findings** ve **Method** sayfaları | `tests/test_report_findings_method.py`: her bulgu bir satır; ilişki bulgusu "predecessor → successor (tür, lag)" olarak; bulgu yoksa yalnızca başlık; Method'da 12 kontrolün sayım kuralı ve eşiği kural dosyasından; `--shapes` ile verilen kopyadaki eşik Method'da görünür. O3: üç sayfa elle düzenlemesiz | ARD-2 | 7 Ara 12:00 |
 | ARD-5 | K-004: O4 ölçüm sorgusunu ekiple kararlaştır | Karar `07`'de "Verildi"; sorgu README'de (Arda Çiftçi'ye ortak dosya talebi) | — | 4 Ara |
-| ARD-6 | Planlama ekibiyle doğrulama (P11): tek anonimleştirilmiş program, repo dışında | `docs/validation/2026-12-xx.md`: kimlerle (rolleriyle), ne denendi, bulguların doğru bulunup bulunmadığı, istenen değişiklikler (issue linkleriyle); lessons learned taslağı (en az 80 kelime). Program ve içeriği repoda değil | Faz 2 kapısı (`v0.9.0`) | 8 Ara 12:00 |
-| ARD-7 | Final: proposal'ı Workbench'te final aşamasına güncelle (story teslim durumları ve kanıtları, O1–O4 ulaşılan değerler ve ölçüm, test raporu linki, `v1.0.0`, doğrulama, lessons learned) | `05` bölüm 3'teki bütün kapılar dolu | MMS-6, ACI-4, ARD-6 | 8 Ara 20:00 |
+| ARD-6 | Planlama ekibiyle doğrulama (P11): tek anonimleştirilmiş program, repo dışında | `docs/validation/2026-12-xx.md`: kimlerle (rolleriyle), ne denendi, bulguların doğru bulunup bulunmadığı, istenen değişiklikler (issue linkleriyle); lessons learned taslağı (en az 80 kelime). Program ve içeriği repoda değil | Faz 2 kapısı (`v0.9.0`) | 9 Ara 12:00 |
+| ARD-7 | Final: proposal'ı Workbench'te final aşamasına güncelle (story teslim durumları ve kanıtları, O1–O4 ulaşılan değerler ve ölçüm, test raporu linki, `v1.0.0`, doğrulama, lessons learned) | `05` bölüm 3'teki bütün kapılar dolu | MMS-6, ACI-4, ARD-6 | 9 Ara 20:00 |
 
 **Tasarım notları (aracın uyacağı):**
 
@@ -86,7 +86,7 @@ Sırayla yapılır. Her görev ayrı branch ve ayrı PR'dır (ARD-1 bir review'd
 | Esra | `report.write_report` (CLI'nin son adımı) | 6 Ara Summary, 7 Ara öğlen tam (K-011) |
 | Herkes | Kural seti ve kararlar (K-004, K-005, K-006) | 30 Kas; kararlar 2–4 Ara |
 | Aysu | Firmanın şablon başlıkları hakkındaki yanıtı | 2 Ara |
-| Mehmet | Doğrulama oturumunun sonucu (test raporuna) | 8 Ara 12:00 |
+| Mehmet | Doğrulama oturumunun sonucu (test raporuna) | 9 Ara 12:00 |
 
 ## 6. Başkalarından beklediklerin
 

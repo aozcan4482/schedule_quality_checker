@@ -14,13 +14,13 @@ Yeni karar eklemek ya da bir kararı değiştirmek: `02_MIMARI_SOZLESMELER.md` b
 | K-002 | Hangi aktiviteler sayılır | Verildi | burak, ardac | — |
 | K-003 | Eşikler yalnızca kural dosyalarında | Verildi | burak, ardac | — |
 | K-004 | O4'ün ölçüm sorgusu | Açık (önerilen sorgu kullanılıyor) | arda | 8 Aralık 20:00 |
-| K-005 | Şablon başlıkları ve kabul edilen diğer yazımlar | Açık (geçici başlıklar) | aysu, arda | 8 Aralık 12:00 |
-| K-006 | Rapor ve mesaj dili | Açık (geçici: İngilizce) | arda | 8 Aralık 12:00 |
+| K-005 | Şablon başlıkları ve kabul edilen diğer yazımlar | Açık (geçici başlıklar) | aysu, arda | 8 Aralık 18:00 |
+| K-006 | Rapor ve mesaj dili | Açık (geçici: İngilizce) | arda | 8 Aralık 18:00 |
 | K-007 | Gerçek programlar | Verildi | arda, mehmet | — |
 | K-008 | İki oran modülü | Verildi | burak, ardac | — |
 | K-009 | Kural setinin yeri | Verildi | arda | — |
 | K-010 | Okuma hatasında davranış | Verildi | aysu, esra | — |
-| K-011 | Son teslim 9 Aralık | Verildi (6 Aralık, dersin hocası) | arda | — |
+| K-011 | Son teslim 9 Aralık 23:59 | Verildi (6 Aralık, dersin hocası) | arda | — |
 | K-012 | Kural dosyası okunamazsa CLI davranışı | Verildi (6 Aralık, mevcut kodun davranışı) | esra, burak | — |
 
 ## K-001 — Namespace IRI'si
@@ -118,14 +118,14 @@ en az biri varsa reader yine durur ve listenin tamamını bildirir. Kısmi bir p
 yazılmaz: yanlış bir rapor, hiç rapor olmamasından kötüdür ("I fix the export instead of trusting a wrong result").
 Klasör modunda hatalı dosya diğerlerini durdurmaz; klasör özetinde hata mesajıyla görünür.
 
-## K-011 — Son teslim 9 Aralık
+## K-011 — Son teslim 9 Aralık 23:59
 
-Verildi (6 Aralık 2026). Dersin hocası projenin son teslimini 9 Aralık Çarşamba'ya çekti. Proposal'daki 11 ve
-18 Aralık tarihleri artık geçerli değildir. Fazlar `05` bölüm 2'de yeniden yazıldı: bütün görevler ve work log
-kayıtları **8 Aralık 20:00**'de biter; `v1.0.0` 8 Aralık akşamı etiketlenir; 9 Aralık yalnızca teslim günüdür.
-Üye dosyalarında 8 Aralık'tan sonraya düşen her bitiş tarihi 8 Aralık 20:00 sayılır. Açık kararların (K-004,
-K-005, K-006) son tarihi 8 Aralık'tır; o saate kadar yanıt gelmezse geçici değer kesinleşir ve bu belgeye
-"Verildi (geçici değerle)" olarak yazılır.
+Verildi (6 Aralık 2026). Dersin hocası projenin son teslimini 9 Aralık Çarşamba 23:59'a çekti. Proposal'daki 11
+ve 18 Aralık tarihleri artık geçerli değildir. Fazlar `05` bölüm 2'de yeniden yazıldı: bütün görevler, work log
+kayıtları ve `v1.0.0` etiketi **9 Aralık 20:00**'de biter; 20:00–23:59 arası yalnızca teslim ve son kontrol
+içindir. Üye dosyalarında 9 Aralık'tan sonraya düşen her bitiş tarihi 9 Aralık 20:00 sayılır. Açık kararların
+(K-004, K-005, K-006) son tarihi 8 Aralık'tır; o saate kadar yanıt gelmezse geçici değer kesinleşir ve bu
+belgeye "Verildi (geçici değerle)" olarak yazılır.
 
 ## K-012 — Kural dosyası okunamazsa CLI davranışı
 

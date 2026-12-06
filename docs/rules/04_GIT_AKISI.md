@@ -321,8 +321,8 @@ Work-log steward Esra Kaya her cuma zincirin sağlam olduğunu ve her üyenin ka
 
 ## 10. Sürümler
 
-Etiketleri yalnızca Arda Çiftçi atar: `v0.9.0` (entegrasyon, uçtan uca akış `main`'de olunca; en geç 7 Aralık
-akşamı), `v1.0.0` (8 Aralık akşamı, final; test raporu ve örnek rapor sürüme eklenir) (K-011). Etiketlenmiş sürüm
+Etiketleri yalnızca Arda Çiftçi atar: `v0.9.0` (entegrasyon, uçtan uca akış `main`'de olunca; en geç 8 Aralık
+akşamı), `v1.0.0` (9 Aralık 20:00, final; test raporu ve örnek rapor sürüme eklenir) (K-011). Etiketlenmiş sürüm
 final notunun bir koşuludur.
 
 ## 11. Yasaklar

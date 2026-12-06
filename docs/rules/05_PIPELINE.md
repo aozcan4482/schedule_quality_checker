@@ -122,20 +122,21 @@ Açık sorular: SQC-TODO(arda) reader/template.py — firmanın Türkçe başlı
 
 ## 2. Fazlar ve takvim
 
-**Son teslim 9 Aralık 2026 Çarşamba** (K-011; 6 Aralık'ta dersin hocası öne çekti). Proposal'daki 11 ve 18 Aralık
-tarihleri geçersizdir. Bütün görevler, kayıtlar ve etiketler **8 Aralık 20:00**'de biter; 9 Aralık yalnızca
-teslim günüdür. Üye dosyalarında 8 Aralık'tan sonraya düşen her bitiş tarihi 8 Aralık 20:00 sayılır.
+**Son teslim 9 Aralık 2026 Çarşamba 23:59** (K-011; 6 Aralık'ta dersin hocası öne çekti). Proposal'daki 11 ve
+18 Aralık tarihleri geçersizdir. Bütün görevler, kayıtlar ve etiketler **9 Aralık 20:00**'de biter; 20:00–23:59
+arası yalnızca teslim ve son kontrol içindir. Üye dosyalarında 9 Aralık'tan sonraya düşen her bitiş tarihi
+9 Aralık 20:00 sayılır.
 
 Faz 0 (kurallar ve iskelet, 30 Kasım) ve Faz 1 (modüller, 4 Aralık) geride kaldı. 6 Aralık'ta `main`'de olmayan
 Faz 0–1 işleri (kural seti PR'ı, rapor yazıcı) aşağıdaki fazların ilk işidir.
 
 | Faz | Bitiş | Amaç | Çıkış kapısı |
 | --- | --- | --- | --- |
-| **2 — Entegrasyon** | 7 Aralık Pazartesi akşamı | Excel'den rapora uçtan uca | `main`'de: üç sayfalı rapor yazıcı (`report.write_report`), sahteler silinmiş, `python -m cli <klasör>` üreteçle yazılmış şablonlardan üç sayfalı raporlar ve klasör özeti üretir (S7). Dört proposal senaryosu ve 1.000 aktivite < 30 sn testi yeşil. Etiket `v0.9.0` |
-| **3 — Doğrulama ve ölçüm** | 8 Aralık Salı öğlen | Planlama ekibiyle doğrulama; hedeflerin ölçümü | Firmanın planlama ekibiyle bir oturum (anonimleştirilmiş bir program, repo dışında) ya da yapılamadıysa nedeni yazılı; O1, O2, O3, O4 ölçülmüş; kullanıcı kılavuzu `main`'de; açık kararlar (K-004, K-005, K-006) kapalı |
-| **4 — Teslim** | 8 Aralık Salı 20:00 | Final | Test raporu, örnek rapor eklenmiş `v1.0.0` sürümü, her story'nin teslim durumu ve kanıtı, lessons learned; herkesin son work log kaydı girilmiş. 9 Aralık: Arda Özcan proposal dosyasını final aşamasında teslim eder |
+| **2 — Entegrasyon** | 8 Aralık Salı akşamı | Excel'den rapora uçtan uca | `main`'de: üç sayfalı rapor yazıcı (`report.write_report`), sahteler silinmiş, `python -m cli <klasör>` üreteçle yazılmış şablonlardan üç sayfalı raporlar ve klasör özeti üretir (S7). Dört proposal senaryosu ve 1.000 aktivite < 30 sn testi yeşil. Etiket `v0.9.0` |
+| **3 — Doğrulama ve ölçüm** | 9 Aralık Çarşamba öğlen | Planlama ekibiyle doğrulama; hedeflerin ölçümü | Firmanın planlama ekibiyle bir oturum (anonimleştirilmiş bir program, repo dışında) ya da yapılamadıysa nedeni yazılı; O1, O2, O3, O4 ölçülmüş; kullanıcı kılavuzu `main`'de; açık kararlar (K-004, K-005, K-006) kapalı |
+| **4 — Teslim** | 9 Aralık Çarşamba 20:00 | Final | Test raporu, örnek rapor eklenmiş `v1.0.0` sürümü, her story'nin teslim durumu ve kanıtı, lessons learned; herkesin son work log kaydı girilmiş. 9 Aralık 20:00–23:59: Arda Özcan proposal dosyasını final aşamasında teslim eder |
 
-### Faz 2 — Entegrasyon (7 Aralık)
+### Faz 2 — Entegrasyon (8 Aralık)
 
 Entegrasyonun sahibi Arda Çiftçi'dir (P08). Sıra:
 
@@ -145,26 +146,26 @@ Entegrasyonun sahibi Arda Çiftçi'dir (P08). Sıra:
 3. Klasör modu (S7): üç sentetik şablon, biri eksik sütunlu → iki rapor, bir hata satırı, bir klasör özeti.
 4. Arda Çiftçi `v0.9.0` etiketini atar.
 
-### Faz 3 — Doğrulama ve ölçüm (8 Aralık öğlen)
+### Faz 3 — Doğrulama ve ölçüm (9 Aralık öğlen)
 
 - Arda Özcan: planlama ekibiyle doğrulama oturumu; anonimleştirilmiş tek program yalnızca o bilgisayarda; notlar `docs/validation/`.
 - Mehmet: O1 ölçümü (tohumlanan hataların ≥ %95'i bulunuyor).
 - Aysu: O2 ölçümü (19/19 sütun, başlık varyantlarıyla); kullanıcı kılavuzu `docs/guide/`.
 - Arda Özcan: O3 (3/3 sayfa elle düzenleme olmadan), O4 sorgusu (K-004).
-- Geri bildirimler GitHub Issues'a; düzeltmeler normal `fix/...` PR'larıyla, 8 Aralık 18:00'e kadar.
+- Geri bildirimler GitHub Issues'a; düzeltmeler normal `fix/...` PR'larıyla, 9 Aralık 18:00'e kadar.
 
-### Faz 4 — Teslim (8 Aralık 20:00)
+### Faz 4 — Teslim (9 Aralık 20:00)
 
 - Mehmet test raporunu yazar (`docs/reports/test-report.md`) ve anonimleştirilmiş programın silindiğini not eder (P14).
 - Story sahipleri teslim durumu ve kanıt metinlerini (İngilizce, `docs/analysis/<slug>-story-evidence.md`) verir.
 - Arda Özcan lessons learned'ü (en az 80 kelime) ve final proposal metinlerini hazırlar.
 - Arda Çiftçi `v1.0.0` etiketini atar; örnek rapor sürüme eklenir.
-- Herkes son work log kaydını 8 Aralık 20:00'den önce girer; Esra zinciri kontrol eder.
+- Herkes son work log kaydını 9 Aralık 20:00'den önce girer; Esra zinciri kontrol eder.
 
 ## 3. Final teslim kapıları
 
 Final değerlendirmesi proposal dosyası üzerinden yapılır ve şunları arar (Workbench'in final ölçütleri).
-8 Aralık 20:00'de hepsi tamam olmalı:
+9 Aralık 20:00'de hepsi tamam olmalı:
 
 | Kapı | Sorumlu |
 | --- | --- |
@@ -185,6 +186,6 @@ Final değerlendirmesi proposal dosyası üzerinden yapılır ve şunları arar 
 | Çarşamba | Ara kontrol: bağımlılık bekleyen var mı |
 | Cuma | Faz kapısı kontrolü (Arda Özcan); work log kontrolü (Esra); PR kuyruğunun boşaltılması (Arda Çiftçi, Mehmet) |
 
-**6–8 Aralık (K-011):** haftalık ritim yerine her gün: sabah faz kapısı kontrolü (Arda Özcan) ve gruba kısa durum;
+**6–9 Aralık (K-011):** haftalık ritim yerine her gün: sabah faz kapısı kontrolü (Arda Özcan) ve gruba kısa durum;
 gün içinde review ve merge 4 saat içinde (`04` bölüm 6, hızlı yol); akşam work log kontrolü (Esra).
 7 Aralık Pazartesi toplantısı kısa tutulur; not yine `docs/minutes/` altına yazılır.

@@ -15,7 +15,7 @@ Yalnızca Esra ile çalışan araç bu dosyayı uygular.
 | Sahip olduğu modül | **Command line and folder mode** (`cli/`; E3, story S7, S2'nin kullanıcıya görünen kısmı) |
 | İkincisi olduğu modül | Template reader (`reader/`) — Aysu'nun PR'larını inceler |
 | Planlanan iş payı | %14 |
-| Sorumlu olduğu ara teslim | 8 Aralık 12:00 (K-011): klasör modu (Arda Özcan'la birlikte) |
+| Sorumlu olduğu ara teslim | 9 Aralık 12:00 (K-011): klasör modu (Arda Özcan'la birlikte) |
 
 ## 2. Kapsam
 
@@ -56,8 +56,8 @@ Bu görev de branch → PR → `main` yolundan geçer (`Task: ESR-R1 (done)`). W
 | ESR-1 | PR #1'i tamamla: Arda Özcan'ın review'una göre aynı branch'te düzelt; `main(argv)` imzası (`02` bölüm 5.6) | PR #1 `main`'de; `tests/test_cli.py` yeşil; `esra/cli-inputs` silinmiş | ARD-1 | 30 Kas |
 | ESR-2 | Tek dosya akışı: `python -m cli <dosya.xlsx> [--out]` → reader → audit → rapor; rapor yolu ekrana | `tests/test_cli.py`'ye: sorunsuz dosya → `<out>/<ad>_audit.xlsx` ve çıkış 0; `TemplateError` → eksik sütun adı ekranda, rapor yok, çıkış 1 (S2'nin CLI tarafı); olmayan yol → çıkış 2 | ESR-1; reader ve rapor için `SQC-STUB` | 4 Ara |
 | ESR-3 | Klasör modu ve `cli/summary.py` (`write_folder_summary`, `FolderRow`) | `tests/test_s7_folder.py`: üç şablonlu klasör → üç rapor ve `folder_summary.xlsx` üçünü listeler (S7); biri eksik sütunluysa iki rapor, özette o dosyanın `error`'u, çıkış 1. Dosyalar `ThreadPoolExecutor` ile işlenir, sonuç sırası dosya adına göre | ESR-2, MMS-2 | 8 Ara |
-| ESR-4 | `--shapes` ve `--workers`; gerçek modüllere bağlanma (sahteleri silme) | `--shapes` ile verilen kopyada düşürülen eşik raporda görünür (S5'in CLI tarafı); `cli/_stubs.py` silinmiş; uçtan uca test yeşil | ESR-3, AYS-2, ARD-4 | 7 Ara |
-| ESR-5 | Kullanım metni (P12 Operation) | `python -m cli --help` açıklayıcı; kullanım ve hata mesajları Aysu'nun kılavuzuna (`docs/guide/`) metin olarak iletilmiş | ESR-4 | 8 Ara 12:00 |
+| ESR-4 | `--shapes` ve `--workers`; gerçek modüllere bağlanma (sahteleri silme) | `--shapes` ile verilen kopyada düşürülen eşik raporda görünür (S5'in CLI tarafı); `cli/_stubs.py` silinmiş; uçtan uca test yeşil | ESR-3, AYS-2, ARD-4 | 8 Ara |
+| ESR-5 | Kullanım metni (P12 Operation) | `python -m cli --help` açıklayıcı; kullanım ve hata mesajları Aysu'nun kılavuzuna (`docs/guide/`) metin olarak iletilmiş | ESR-4 | 9 Ara 12:00 |
 
 **Tasarım notları (aracın uyacağı):**
 
@@ -74,9 +74,9 @@ Bu görev de branch → PR → `main` yolundan geçer (`Task: ESR-R1 (done)`). W
 
 | Kime | Ne | Ne zaman |
 | --- | --- | --- |
-| Herkes | `python -m cli` (uçtan uca çalışan araç) | 4 Ara tek dosya, 9 Ara klasör |
-| Arda Özcan | Doğrulama oturumu için çalışan araç | 7 Ara |
-| Aysu | Kılavuz için kullanım ve hata metinleri | 8 Ara 12:00 |
+| Herkes | `python -m cli` (uçtan uca çalışan araç) | 4 Ara tek dosya, 8 Ara klasör |
+| Arda Özcan | Doğrulama oturumu için çalışan araç | 8 Ara |
+| Aysu | Kılavuz için kullanım ve hata metinleri | 9 Ara 12:00 |
 
 ## 6. Başkalarından beklediklerin
 

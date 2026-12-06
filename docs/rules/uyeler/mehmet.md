@@ -15,7 +15,7 @@ Yalnızca Mehmet ile çalışan araç bu dosyayı uygular.
 | Sahip olduğu modül | **Synthetic programmes and tests** (`tests/synthetic/`; E2, O1; S1 ve S7'nin test verisi, proposal'ın dört senaryosu, D2, D5'in ölçümü) |
 | İkincisi olduğu modül | — (Arda Çiftçi senin modülünün ikincisidir) |
 | Planlanan iş payı | %14 |
-| Sorumlu olduğu ara teslim | 8 Aralık 20:00 (K-011): test raporu (Arda Çiftçi'nin sürümüyle) |
+| Sorumlu olduğu ara teslim | 9 Aralık 20:00 (K-011): test raporu (Arda Çiftçi'nin sürümüyle) |
 
 ## 2. Kapsam
 
@@ -55,9 +55,9 @@ girilir (`04_GIT_AKISI.md` bölüm 9.1): kanıtlı bir **Work** kaydı ve eski k
 | MMS-2 | `write_template`: programı şablon biçiminde `.xlsx`'e yazar; `drop_columns`, `header_style` | Yazılan dosya `reader.read_programme` ile okununca aynı `Project` (S1'in veri tarafı); `drop_columns=[("Relationships", "Predecessor")]` → `TemplateError` | AYS-1 (`COLUMNS`); AYS-2 (gidiş-dönüş testi) | 7 Ara |
 | MMS-3 | Proposal'ın dört senaryosu: `tests/test_scenarios.py` | Nominal (200 aktivite, hepsi Pass, Findings boş), Rejection (predecessor sütunu yok, rapor yok), Boundary (`test_s4.py`'ye referans ya da 44/45 gün), Absent (baseline yok → 11 ve 14 Not Applicable). Rejection ve Nominal Excel'den başlıyor | MMS-2, ESR-2 | 8 Ara |
 | MMS-4 | Performans testi `tests/test_performance.py` (`@pytest.mark.slow`) | 1.000 aktiviteli program, `audit_programme` süresi ölçülür ve < 30 sn beklenir; Arda Çiftçi'nin ACI-3'ü bitene kadar `xfail(strict=True)` | MMS-1 | 4 Ara |
-| MMS-5 | O1 ölçümü: `python -m tests.synthetic.measure` | En az 20 seed × her kontrol için tohumlanan hataların Findings'te görünen oranı; sonuç ≥ %95 ya da eksik kalan kontroller adıyla | MMS-1 | 8 Ara 12:00 |
-| MMS-6 | Test raporu (P09) | `docs/reports/test-report.md` (İngilizce): `python -m pytest -q` sonucu ve CI linki, her story'nin testi ve durumu, dört senaryo, O1 (MMS-5), O2 (Aysu), O3 (Arda Özcan), O4 (K-004 sorgusu), D5 süresi, doğrulama özeti, bilinen sınırlamalar. `v1.0.0` sürümünden bağlantılı | MMS-5, AYS-4, ARD-6 | 8 Ara 18:00 |
-| MMS-7 | Disposal (P14): doğrulamada kullanılan anonimleştirilmiş programın silinmesi | Arda Özcan'la birlikte silindiği teyit edildi ve test raporunda bir cümleyle not edildi (dosya adı ve içerik olmadan) | ARD-6 | 8 Ara 18:00 |
+| MMS-5 | O1 ölçümü: `python -m tests.synthetic.measure` | En az 20 seed × her kontrol için tohumlanan hataların Findings'te görünen oranı; sonuç ≥ %95 ya da eksik kalan kontroller adıyla | MMS-1 | 9 Ara 12:00 |
+| MMS-6 | Test raporu (P09) | `docs/reports/test-report.md` (İngilizce): `python -m pytest -q` sonucu ve CI linki, her story'nin testi ve durumu, dört senaryo, O1 (MMS-5), O2 (Aysu), O3 (Arda Özcan), O4 (K-004 sorgusu), D5 süresi, doğrulama özeti, bilinen sınırlamalar. `v1.0.0` sürümünden bağlantılı | MMS-5, AYS-4, ARD-6 | 9 Ara 18:00 |
+| MMS-7 | Disposal (P14): doğrulamada kullanılan anonimleştirilmiş programın silinmesi | Arda Özcan'la birlikte silindiği teyit edildi ve test raporunda bir cümleyle not edildi (dosya adı ve içerik olmadan) | ARD-6 | 9 Ara 18:00 |
 
 **Tasarım notları (aracın uyacağı):**
 
@@ -75,7 +75,7 @@ girilir (`04_GIT_AKISI.md` bölüm 9.1): kanıtlı bir **Work** kaydı ve eski k
 | --- | --- | --- |
 | Aysu, Esra, Burak, Eylem | `generate_programme`, `write_template` | 4 Ara, 7 Ara |
 | Arda Çiftçi | Performans testi | 4 Ara |
-| Arda Özcan | O1 değeri ve test raporu (final proposal için) | 8 Ara 12:00, 8 Ara 18:00 |
+| Arda Özcan | O1 değeri ve test raporu (final proposal için) | 9 Ara 12:00, 9 Ara 18:00 |
 
 ## 6. Başkalarından beklediklerin
 

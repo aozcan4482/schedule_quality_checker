@@ -61,7 +61,7 @@ girilir (`04_GIT_AKISI.md` bölüm 9.1): kanıtlı bir **Work** kaydı ve eski k
 | EYL-1 | K-001: namespace kararı | Karar `07`'de "Verildi"; değişiyorsa bütün `.ttl`, `.rq` ve Python dosyaları tek PR'da (Burak ve Arda Çiftçi'nin dosyaları için onları önceden haberdar et, PR'ı onlar onaylar) ve 88+ test yeşil | — | 2 Ara |
 | EYL-2 | Eşleme testleri | `tests/test_mapping.py`: her `Activity` alanı doğru özelliğe ve veri türüne gidiyor; boş alan için üçlü yok (kontrol 11 ve 14'ün Not Applicable kararı buna dayanır, `02` bölüm 4); `IncompleteActivity` ve `PositiveDurationActivity` türleri K-002'ye uygun; `relationship_<n>` sırası `Project.relationships` sırası; predecessor ve successor aktivite IRI'si | — | 4 Ara |
 | EYL-3 | S1'in grafik tarafı | Reader'dan gelen 200 aktiviteli sentetik program grafiğe çevrildiğinde `sched:Activity` ve `sched:Relationship` sayıları programdakiyle aynı (Aysu'nun S1 testine ek, `tests/test_mapping.py` içinde) | MMS-1 | 8 Ara |
-| EYL-4 | Mimari belgesini sürümle eşitle | `graph/ARCHITECTURE.md` `v1.0.0`'daki kodla uyumlu; sınıf ve bileşen diyagramı final proposal'a girecek hâlde | ACI-2 | 8 Ara 18:00 |
+| EYL-4 | Mimari belgesini sürümle eşitle | `graph/ARCHITECTURE.md` `v1.0.0`'daki kodla uyumlu; sınıf ve bileşen diyagramı final proposal'a girecek hâlde | ACI-2 | 9 Ara 18:00 |
 
 **Tasarım notları (aracın uyacağı):**
 
@@ -77,7 +77,7 @@ girilir (`04_GIT_AKISI.md` bölüm 9.1): kanıtlı bir **Work** kaydı ve eski k
 | --- | --- | --- |
 | Herkes | `graph.models` sınıfları ve `programme_to_graph` (hazır, sabit) | — |
 | Herkes | K-001 kararı | 2 Ara |
-| Arda Özcan | Final proposal için sınıf ve bileşen modeli | 8 Ara 18:00 |
+| Arda Özcan | Final proposal için sınıf ve bileşen modeli | 9 Ara 18:00 |
 | Herkes | Sözleşme değişikliği taleplerine 24 saat içinde karar | sürekli |
 
 ## 6. Başkalarından beklediklerin
