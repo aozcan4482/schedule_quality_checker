@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-05T16:44:56.769Z",
+ "saved": "2026-12-05T19:22:10.742Z",
  "proposal": {
   "course": "SEN0414",
   "stage": "proposal",
@@ -1044,6 +1044,20 @@
     "ref": "",
     "prev": "26856fdbd90e21b2430ca7a26c7f41e6a04413b39e802bb59dd5d11e656cac89",
     "hash": "c04d6065b2eab5d7fd48ceb421b9fafac3477f37351cb3b0cc33a002133f6411"
+   },
+   {
+    "seq": 63,
+    "ts": "2026-12-05T19:21:59.214Z",
+    "member": "Eylem Sarıbal",
+    "process": "P04",
+    "story": "",
+    "hours": 0.5,
+    "description": "Wrote the final proposal's class, data, interface and interaction models from the code into graph/ARCHITECTURE.md, with a component diagram",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/51",
+    "kind": "work",
+    "ref": "",
+    "prev": "c04d6065b2eab5d7fd48ceb421b9fafac3477f37351cb3b0cc33a002133f6411",
+    "hash": "6e999d9da5ab6cbe817083d95ba29b3132bf18aa90c9670bc98f91c1b583031a"
    }
   ],
   "customers": [
