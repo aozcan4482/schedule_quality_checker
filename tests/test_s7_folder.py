@@ -41,7 +41,7 @@ def test_s7_audits_each_file_and_lists_failures(tmp_path: Path, input_error: str
 
     command = [sys.executable, "-m", "cli", str(input_dir)]
     if output_option:
-        command.extend(["--out", str(out_dir)])
+        command.extend(["--out", str(out_dir), "--workers", "1"])
     result = subprocess.run(command, cwd=Path(__file__).resolve().parents[1], capture_output=True, text=True)
 
     assert result.returncode == int(input_error is not None), result.stderr + result.stdout
