@@ -2,7 +2,7 @@
 
 ## Durum (2026-12-07)
 Biten (main'de): MMS-R1 (#8, #65), MMS-R2 (#15), MMS-1 (#27), MMS-4 (#28, #44), MMS-2 (#31), MMS-5 (#32), MMS-3 (#49); work log 13, 14, 22, 23, 44–47 girildi. Review'lar: #36, #40, #41, #42, #76, #77, #79, #80
-PR'da: MMS-6 test raporu (`docs/reports/test-report.md`, branch `docs/test-report`)
+PR'da: MMS-6 test raporu (#87, `docs/reports/test-report.md`, onay bekliyor)
 Sürüyor: MMS-6 — doğrulama özeti ve disposal cümlesi ARD-6'yı bekliyor (`SQC-TODO(arda)`)
 Beklediklerim: ARD-6 (Arda Özcan, doğrulama oturumu) başlamadı → raporun bölüm 7'si boş; MMS-7 de buna bağlı
 Sıradaki adım: ARD-6 `main`'e girince test raporunun bölüm 7'sini doldur, MMS-7'yi Arda Özcan'la teyit et; aşağıdaki kayıtları Workbench'e aralıklarla gir
@@ -24,4 +24,4 @@ Sıra numaraları tahminidir: zincir 7 Aralık'ta `main`'de 87'de (Aysu, #86); a
 | 91 | 2026-12-04 | P09 | — | 0.25 | Removed the strict xfail from the D5 performance test after the performance fix brought it to about 6 s | https://github.com/aozcan4482/schedule_quality_checker/pull/44 | hayır |
 | 92 | 2026-12-04 | P08 | S2 | 1 | Reviewed pull requests 40 (CLI single-workbook audit), 41 (Checks 6–11 guide) and 42 (K-001 decision record) | https://github.com/aozcan4482/schedule_quality_checker/pull/40 | hayır |
 | 93 | 2026-12-04 | P09 | — | 1.5 | Added the proposal's four test scenarios (nominal, rejection, boundary and absent), each run from an Excel template through the reader and the audit | https://github.com/aozcan4482/schedule_quality_checker/pull/49 | hayır |
-| 94 | 2026-12-07 | P09 | — | ? | Wrote the test report with the test run, CI link, story tests, the four scenarios, O1–O4, D5 time and known limitations | (PR linki) | hayır |
+| 94 | 2026-12-07 | P09 | — | 1 | Wrote the test report with the test run, CI link, story tests, the four scenarios, O1–O4, D5 time and known limitations | https://github.com/aozcan4482/schedule_quality_checker/pull/87 | hayır |
