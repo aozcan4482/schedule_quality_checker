@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-07T14:50:02.293Z",
+ "saved": "2026-12-07T15:06:45.806Z",
  "proposal": {
   "course": "SEN0414",
   "stage": "proposal",
@@ -1450,6 +1450,34 @@
     "ref": "",
     "prev": "b18451904a8a854da5ecc4b3e0afb749d39183665e8e68ced4f065bb5f387f5e",
     "hash": "e2bef24950194fd6901a96496fa108b782912b6d98736fc45b437860db0880f5"
+   },
+   {
+    "seq": 92,
+    "ts": "2026-12-07T15:02:23.536Z",
+    "member": "Esra Kaya",
+    "process": "P12",
+    "story": "S7",
+    "hours": 1,
+    "description": "Updated the CLI help with usage examples, report locations, and exit codes, ran the full test suite, and shared the guide text with Aysu in PR #84.",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/84",
+    "kind": "work",
+    "ref": "",
+    "prev": "e2bef24950194fd6901a96496fa108b782912b6d98736fc45b437860db0880f5",
+    "hash": "4c869c75960687ed780234bba10d3ceafaec9c6d429d9a09b0ea1b4867c9a183"
+   },
+   {
+    "seq": 93,
+    "ts": "2026-12-07T15:06:27.462Z",
+    "member": "Esra Kaya",
+    "process": "P09",
+    "story": "",
+    "hours": 0.5,
+    "description": "Reviewed and approved the CLI guide update in PR #85, and verified that the new Work Log entry in PR #86 links to the previous record.",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/85",
+    "kind": "work",
+    "ref": "",
+    "prev": "4c869c75960687ed780234bba10d3ceafaec9c6d429d9a09b0ea1b4867c9a183",
+    "hash": "deda556c2beb53953d20f24e187644d2de72b1d9a578a6412111bc0d644971fd"
    }
   ],
   "customers": [
