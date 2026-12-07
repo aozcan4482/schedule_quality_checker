@@ -3,7 +3,7 @@
 Sahip: Eylem Sarıbal (`eylem`) · İkinci: Burak Sami Şirin (`burak`) · Görev: EYL-R1, EYL-4 · Process: P04
 Kaynak: `proposal/proposal.json` (sıra modeli, sınıf modeli, bileşen modeli), `docs/rules/01`, `02`, `07`
 İncelenen kod: `main`, `03557c6` (30 Kasım 2026); bileşen durumu ve riskler `94f83c4` (4 Aralık) ile, son eşitleme
-rapor yazıcısının tamamlandığı `main` (#68, 6 Aralık) ile yapıldı. `v1.0.0` etiketi 9 Aralık 20:00'de atılır (K-011);
+rapor yazıcısının ve CLI seçeneklerinin tamamlandığı `main` (#68, #67, 6 Aralık) ile yapıldı. `v1.0.0` etiketi 9 Aralık 20:00'de atılır (K-011);
 bu belge ondan önceki son `main`'i anlatır
 
 Bu belge, proposal'daki mimarinin bugünkü kodla karşılaştırmasıdır. Bölümleri: bileşenler ve
@@ -21,7 +21,7 @@ Kodda bunlara bir giriş noktası (`graph/audit.py`) eklenmiştir. Ayrıca Metri
 
 | Bileşen (proposal) | Kod | Sahip | Kütüphane | Durum (6 Ara, `main`) |
 | --- | --- | --- | --- | --- |
-| CLI | `cli/__main__.py` (`select_workbooks`, `main`), `cli/summary.py` (`FolderRow`, `write_folder_summary`) | esra | argparse, pathlib, ThreadPoolExecutor | Tek dosya modu (ESR-2, #40) ve klasör modu (ESR-3, #55) `main`'de. Klasörde en çok 4 thread dosyaları okur ve raporları yazar; `audit_programme` çağrıları bir kilitle sırayla çalışır (bölüm 5, R8). `--shapes` ve `--workers` seçenekleri #67'de (6 Aralık'ta açık; `main`'deki CLI yalnızca yolu ve `--out`'u alır). `cli/_stubs.py` yalnızca `report.writer` bulunamazsa kullanılan yedek; yazıcı tamamlandığı için artık gerekmiyor, silinmesi esra'da |
+| CLI | `cli/__main__.py` (`select_workbooks`, `main`), `cli/summary.py` (`FolderRow`, `write_folder_summary`) | esra | argparse, pathlib, ThreadPoolExecutor | Tek dosya modu (ESR-2, #40) ve klasör modu (ESR-3, #55) `main`'de. Seçenekler `--out`, `--shapes` (firmanın kendi kural kopyası, S5) ve `--workers` (#67). Klasörde `--workers` kadar thread (varsayılan `min(4, dosya sayısı)`) dosyaları okur ve raporları yazar; `audit_programme` çağrıları bir kilitle sırayla çalışır (bölüm 5, R8). Geçici yazıcı `cli/_stubs.py` kaldırıldı; CLI yalnızca `report.writer`'ı kullanır |
 | Reader | `reader/template.py`, `reader/clean.py`, `reader/errors.py`, `reader/read.py`, `reader/make_template.py` | aysu | openpyxl, re | Hepsi `main`'de (AYS-1, AYS-2 #16, boş şablon üreteci #38) |
 | Mapper | `graph/models.py` (`programme_to_graph`), `graph/vocabulary.py` | eylem | RDFLib | `main`'de, testli (PR #2) |
 | Validator | `graph/validator.py`, kurallar `shapes/dcma_1_5.ttl` (1–5) ve `shapes/float_date_resource_shapes.ttl` (6–11, 14) | ardac (validator, 6–11 kuralları), burak (1–5 kuralları) | pySHACL (`advanced=True`) | `main`'de |
@@ -74,8 +74,8 @@ sequenceDiagram
     participant Q as graph.ratios / graph.metrics
     participant W as report.writer (arda)
 
-    PE->>CLI: python -m cli <dosya | klasör>
-    loop her .xlsx (klasörde en çok 4 thread; audit_programme kilitle sırayla)
+    PE->>CLI: python -m cli <dosya | klasör> [--out] [--shapes] [--workers]
+    loop her .xlsx (klasörde --workers thread, varsayılan min(4, n); audit_programme kilitle sırayla)
         CLI->>R: read_programme(path)
         alt eksik sayfa/sütun ya da okunamayan hücre
             R-->>CLI: TemplateError (hepsi birden)
@@ -223,7 +223,7 @@ olup olmadığını kendisi belirliyor. Durum karşılaştırması büyük/küç
 | R5 | **Sessiz varsayılanlar.** `load_check_definitions` eşik yoksa 0.0, `get_shape_threshold` shape bulunamazsa 44.0 döndürüyor. `_resolve_check_number` kontrolü bulamazsa 0 döndürüyor. Bunlar `03` bölüm 5'teki "sessizce boş sonuç dönme" ve `02` bölüm 7 ile çelişiyor | Ürün akışında kapandı: `audit_programme` kural dosyalarını kontrollerden önce denetliyor ve eksik ya da bozuk bir tanımda duruyor (BRK-3, #14); CLI bu durumda tek dosya modunda rapor yazmadan 1 ile çıkıyor, klasör modunda o dosyanın satırı özette `error` ile görünüyor (K-012, `02` 5.6). Varsayılanlar yalnızca `validator.py` doğrudan çağrılırsa devreye girer | burak (`audit.py`, yapıldı), esra (CLI, K-012), ardac (`validator.py`) | `validator.py`'deki üç varsayılan duruyor. Kontrol 6–14'te `sched:comparison` kural dosyasından okunmuyor, `metrics.py`'de sabit (#14 review'u) |
 | R6 | **`Activity.status` varsayılanı** `"Incomplete"` kanonik değil | Ürün akışında etkisi yok. Testlerde elle kurulan nesneler kanonik olmayan bir durum taşıyor; rapor bir gün durumu yazarsa görünür | eylem | Varsayılanı değiştirmek sözleşme değişikliğidir (`02` 5.1). Şimdilik değiştirilmiyor; EYL-2 testleri kanonik değerlerle kurulur. Gerekirse `02` bölüm 10 ile önerilir |
 | R7 | **Tek proje varsayımı.** IRI `sched:project_main` sabit; grafikte proje ile aktivite arasında bağlantı yok | İki programı aynı grafikte birleştirmek yanlış sonuç verir | eylem | Proposal bunu gerektirmiyor (her dosya ayrı kontrol edilir). Bu belgede sınır olarak kayıtlı; değişiklik yok |
-| R8 | **Klasör modunda denetim sırayla çalışıyor.** `cli/__main__.py` dosyaları en çok 4 thread'de okuyup raporları yazıyor, ama `audit_programme` çağrılarını bir kilitle sıraya koyuyor; koddaki not RDFLib ve pySHACL'ın SPARQL ayrıştırıcısının eşzamanlı çağrılarda hata verebildiğini söylüyor | Klasörün süresi yaklaşık dosya sayısı × tek dosya süresi; 1.000 aktivitede tek dosya 3.2 sn (R1), yani 10 dosya yaklaşık yarım dakika | esra | Doğruluk için doğru seçim; proposal'daki "her dosya kendi thread'inde" cümlesi okuma ve yazma için geçerli. Final proposal'ın `activity` metninde bu ayrım yazılabilir. #67 `v1.0.0`'dan önce girerse thread sayısı `--workers`'a göre değişir; bu satır ve bölüm 2'deki diyagram ona göre güncellenir |
+| R8 | **Klasör modunda denetim sırayla çalışıyor.** `cli/__main__.py` dosyaları `--workers` kadar thread'de (varsayılan `min(4, dosya sayısı)`) okuyup raporları yazıyor, ama `audit_programme` çağrılarını bir kilitle sıraya koyuyor; koddaki not RDFLib ve pySHACL'ın SPARQL ayrıştırıcısının eşzamanlı çağrılarda hata verebildiğini söylüyor | Klasörün süresi yaklaşık dosya sayısı × tek dosya süresi; 1.000 aktivitede tek dosya 3.2 sn (R1), yani 10 dosya yaklaşık yarım dakika | esra | Doğruluk için doğru seçim; proposal'daki "her dosya kendi thread'inde" cümlesi okuma ve yazma için geçerli. Final proposal'ın `activity` metninde bu ayrım yazılabilir. `--workers`'ı artırmak denetimi hızlandırmaz, yalnızca okuma ve yazmayı paralel yapar |
 
 ## 6. Bu incelemeden çıkan işler
 
@@ -272,7 +272,7 @@ Component diagram: the CLI (cli/) calls the Reader (reader/, openpyxl and re), w
 
 **`model_Interaction`**
 ```text
-Sequence diagram: the planning engineer runs python -m cli with a file or folder path; for each workbook the tool calls read_programme, audit_programme and write_report and prints the report path, or prints the missing columns and unreadable cells and stops without a report; the project manager opens the report and reads the Summary sheet.
+Sequence diagram: the planning engineer runs python -m cli with a file or folder path, optionally with --shapes for the firm's own copy of the rules and --workers for the number of folder threads; for each workbook the tool calls read_programme, audit_programme and write_report and prints the report path, or prints the missing columns and unreadable cells and stops without a report; the project manager opens the report and reads the Summary sheet.
 ```
 
 **`sequence`**
