@@ -107,6 +107,12 @@ cd C:\Users\<kullanıcı>\Documents\GitHub\schedule_quality_checker
 .venv\Scripts\Activate.ps1
 ```
 
+Bütün seçenekleri ve örnek komutları görmek için:
+
+```
+python -m cli --help
+```
+
 ### 3.1 Tek dosya
 
 ```
@@ -144,7 +150,7 @@ yolunu basar.
 
 | Kod | Anlamı |
 | --- | --- |
-| 0 | Denetim tamamlandı, rapor yazıldı (klasörde: bütün dosyalar) |
+| 0 | Denetim tamamlandı, rapor yazıldı (klasörde: bütün dosyalar). Kontroller `Fail` verse bile kod 0'dır: `Fail` programın kusuru, aracın hatası değildir |
 | 1 | Şablon okunamadı, kural dosyası bulunamadı ya da bozuk, ya da klasörde en az bir dosya hatalı; tek dosyada **rapor yazılmaz** |
 | 2 | Yol yok, `.xlsx` değil ya da komut yanlış yazıldı (ör. `--workers 0`) |
 

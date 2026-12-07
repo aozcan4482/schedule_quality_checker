@@ -1,12 +1,12 @@
 # Work log taslakları ve devir notu — Aysu Akdüzen (`aysu`)
 
-## Durum (2026-12-05)
-Biten (main'de): AYS-R1 (#5) · AYS-1 (#6) · AYS-2 (#16) · AYS-3 `(part)` make_template (#38)
-PR'da: AYS-4 — O2 ölçümü (`tests/test_reader_o2.py`, `docs/analysis/aysu-o2.md`; sonuç 19/19)
-Sürüyor: AYS-3 — başlık varyantlarının firmanın yanıtına göre güncellenmesi
-Beklediklerim: K-005 firma yanıtı (Arda Özcan, ARD-3; 2 Ara'dan beri gecikmede). 8 Ara'ya kadar gelmezse geçici başlıklarla kapatma kararı (Arda Özcan) gerekir
-Sıradaki adım: AYS-5 kullanıcı kılavuzu (`docs/guide/kullanim.md`, 11 Ara); Mehmet'e test raporu satırı (aysu-o2.md sonu)
-Açık sorular: K-005 (14 soru, TEMPLATE.md bölüm 6)
+## Durum (2026-12-07)
+Biten (main'de): AYS-R1 (#5) · AYS-1 (#6) · AYS-2 (#16) · AYS-3 (#38, #76) · AYS-4 (#56, #77; O2 19/19)
+Diğer (main'de): bozuk .xlsx düzeltmesi (#79, TEST_PLAN madde 7) · İngilizce son okuma (#71) · README review (#11)
+Sürüyor: AYS-5 — kılavuz main'de (#60); 8 Ara 14:00–15:30 doğrulama oturumunda kullanılacak
+Beklediklerim: doğrulama oturumu (Arda Özcan)
+Sıradaki adım: oturum notlarını kılavuza işle, `Task: AYS-5 (done)` (son saat 9 Ara 12:00)
+Açık sorular: —
 
 ## Kayıt taslakları
 
