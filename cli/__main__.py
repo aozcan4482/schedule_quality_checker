@@ -23,6 +23,8 @@ from reader.read import read_programme
 from report.writer import write_report
 
 _AUDIT_LOCK = Lock()
+
+
 # SQC-CONTRACT(02#5.6)
 def select_workbooks(path: Path) -> list[Path]:
     if path.is_file():
@@ -104,21 +106,38 @@ def _audit_folder(
 # SQC-CONTRACT(02#5.6)
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Audit an Excel schedule workbook or a folder of workbooks."
+        prog="python -m cli",
+        description="Audit one Excel schedule workbook or the .xlsx workbooks in a folder.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=(
+            "Examples:\n"
+            "  python -m cli programme.xlsx\n"
+            "  python -m cli programmes --out reports --workers 2\n"
+            "  python -m cli programme.xlsx --shapes dcma_1_5.ttl float_date_resource_shapes.ttl\n"
+            "\n"
+            "Reports and exit codes:\n"
+            "  Each successfully processed workbook gets a <name>_audit.xlsx report. Folder mode\n"
+            "  also writes folder_summary.xlsx and records errors without stopping other files.\n"
+            "  0  All inputs processed successfully, even if audit checks find issues.\n"
+            "  1  Processing error, such as an invalid workbook or missing/invalid rules.\n"
+            "     No individual report is written for the failed input.\n"
+            "  2  Invalid input path or command-line arguments.\n"
+        ),
     )
     parser.add_argument(
-        "path", type=Path, help="An .xlsx workbook or a folder of workbooks"
+        "path", type=Path, help="an .xlsx workbook or a folder of .xlsx workbooks (Excel lock files are skipped)"
     )
     parser.add_argument(
-        "--out", type=Path, metavar="FOLDER", help="report folder (default: audit_reports for the input)"
+        "--out", type=Path, metavar="FOLDER",
+        help="report folder (default: audit_reports/ beside the workbook or inside the input folder)",
     )
     parser.add_argument(
         "--shapes", type=Path, nargs="+", action="extend", metavar="FILE",
-        help="use these Turtle rules instead of the built-in rules",
+        help="replace the built-in rules with a complete set of Turtle files (include both rule sets)",
     )
     parser.add_argument(
         "--workers", type=int, metavar="N",
-        help="parallel folder workers (default: up to 4, limited by the number of workbooks)",
+        help="positive worker count for folder mode only (default: at most 4, limited by the workbook count)",
     )
     args = parser.parse_args(argv)
     if args.workers is not None and args.workers < 1:
