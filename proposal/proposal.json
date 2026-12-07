@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-06T20:50:33.863Z",
+ "saved": "2026-12-07T14:28:03.527Z",
  "proposal": {
   "course": "SEN0414",
   "stage": "proposal",
@@ -1380,6 +1380,20 @@
     "ref": "1",
     "prev": "cb1d1d36a56de6e187d3ed758ff8973d13a3d191939090fbd8542c748ce3d3d5",
     "hash": "31c2ee9e1b9adb394a512ae8a24aa355fc53b8211c23c52b97bf6060ac62787a"
+   },
+   {
+    "seq": 87,
+    "ts": "2026-12-07T14:27:59.500Z",
+    "member": "Aysu Akdüzen",
+    "process": "P03",
+    "story": "",
+    "hours": 1,
+    "description": "Compared the user guide with Esra's CLI help text and added the exit code and help notes; updated the handover note",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/85",
+    "kind": "work",
+    "ref": "",
+    "prev": "31c2ee9e1b9adb394a512ae8a24aa355fc53b8211c23c52b97bf6060ac62787a",
+    "hash": "b33fd67d2c3203d6b9c91e060c06897911449ec5c339bddfd40cdcb151c819b6"
    }
   ],
   "customers": [
