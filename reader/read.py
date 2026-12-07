@@ -18,15 +18,17 @@ Başlıklar `reader.template.COLUMNS`'tan gelir; başlık eşleme büyük/küç�
 
 from __future__ import annotations
 
+import zipfile
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
 from openpyxl import load_workbook
+from openpyxl.utils.exceptions import InvalidFileException
 
 from graph.models import Activity, Project, Relationship
 from reader import clean
-from reader.errors import CellError, TemplateError
+from reader.errors import FILE_ERROR_SHEET, CellError, TemplateError
 from reader.template import COLUMNS, SHEETS, Column, header_key
 
 PROJECT_SHEET, ACTIVITIES_SHEET, RELATIONSHIPS_SHEET = SHEETS
@@ -213,7 +215,15 @@ def _load(path: Path) -> dict[str, list[tuple[object, ...]]]:
 
     Sayfa adı büyük/küçük harfe ve boşluklara duyarsız eşlenir.
     """
-    workbook = load_workbook(path, read_only=True, data_only=True)
+    try:
+        workbook = load_workbook(path, read_only=True, data_only=True)
+    except (zipfile.BadZipFile, InvalidFileException, KeyError) as exc:
+        # Boş, bozuk ya da adı .xlsx yapılmış başka bir dosya (TEST_PLAN bölüm 5, madde 7): ham hata yerine
+        # kullanıcıya ne yapacağını söyleyen bir TemplateError (S2, K-010).
+        raise TemplateError(cell_errors=[CellError(
+            FILE_ERROR_SHEET, 0, "", path.name,
+            f"{path.name} is not a readable Excel workbook (.xlsx); open it in Excel and save it again as .xlsx.",
+        )]) from exc
     try:
         by_key = {header_key(name): name for name in workbook.sheetnames}
         result: dict[str, list[tuple[object, ...]]] = {}

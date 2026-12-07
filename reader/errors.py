@@ -17,6 +17,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+# Dosyanın kendisi okunamıyorsa (boş, bozuk ya da .xlsx olmayan dosya) hata bu "sayfa" adıyla ve 0. satırla verilir.
+FILE_ERROR_SHEET = "(workbook)"
+
 
 # SQC-CONTRACT(02#5.4): alan adları ve sırası sabittir.
 @dataclass(frozen=True)
@@ -30,6 +33,8 @@ class CellError:
     message: str            # İngilizce, kullanıcıya gösterilebilir (K-006)
 
     def __str__(self) -> str:
+        if self.row == 0:
+            return self.message
         return f"{self.sheet}!{self.column} row {self.row}: {self.message}"
 
 
@@ -58,5 +63,6 @@ class TemplateError(Exception):
         for sheet, header in self.missing_columns:
             lines.append(f"Missing column: {header} (sheet {sheet})")
         for error in self.cell_errors:
-            lines.append(f"Unreadable cell: {error}")
+            label = "Unreadable file" if error.row == 0 else "Unreadable cell"
+            lines.append(f"{label}: {error}")
         return "\n".join(lines)
