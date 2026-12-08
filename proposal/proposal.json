@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-08T14:35:17.412Z",
+ "saved": "2026-12-08T15:58:25.533Z",
  "proposal": {
   "course": "SEN0414",
   "stage": "proposal",
@@ -1520,6 +1520,48 @@
     "ref": "",
     "prev": "3b1c2771247d8377522600a0a2fb537ea487203aa5c634012a58111f5a4c2c49",
     "hash": "39756f05d67c8fce01204c6b5071aae6f8fcacd65e39067f55a35b6134f9a391"
+   },
+   {
+    "seq": 97,
+    "ts": "2026-12-08T15:57:12.124Z",
+    "member": "Burak Sami Şirin",
+    "process": "P09",
+    "story": "S4",
+    "hours": 0.5,
+    "description": "On 8 December, reviewed pull request 90 and ran the S4 and S5 tests it cites on main to confirm the reported results",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/90",
+    "kind": "work",
+    "ref": "",
+    "prev": "39756f05d67c8fce01204c6b5071aae6f8fcacd65e39067f55a35b6134f9a391",
+    "hash": "999b61ed84234515bcefd8ee0c7a7c63636355340a64165416e05fc45a9a057d"
+   },
+   {
+    "seq": 98,
+    "ts": "2026-12-08T15:57:43.195Z",
+    "member": "Burak Sami Şirin",
+    "process": "P09",
+    "story": "S7",
+    "hours": 0.5,
+    "description": "On 8 December, reviewed pull request 91 and checked the S7 folder-mode evidence against the acceptance test and its results on main",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/91",
+    "kind": "work",
+    "ref": "",
+    "prev": "999b61ed84234515bcefd8ee0c7a7c63636355340a64165416e05fc45a9a057d",
+    "hash": "91c17b060a00b9c4204b2719b88db2de361d3192a5819dcd78dd9687ec57eab2"
+   },
+   {
+    "seq": 99,
+    "ts": "2026-12-08T15:58:20.771Z",
+    "member": "Burak Sami Şirin",
+    "process": "P09",
+    "story": "S6",
+    "hours": 0.5,
+    "description": "On 8 December, reviewed pull request 95, ran the full test suite on its branch and checked the new check 11 message against its query",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/95",
+    "kind": "work",
+    "ref": "",
+    "prev": "91c17b060a00b9c4204b2719b88db2de361d3192a5819dcd78dd9687ec57eab2",
+    "hash": "7678261aa05e02b8a80341f2678575676b71303ef79e97729ab18e3bf61aeafd"
    }
   ],
   "customers": [
