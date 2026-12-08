@@ -1,11 +1,11 @@
 # Work log taslakları ve devir notu — Aysu Akdüzen (`aysu`)
 
-## Durum (2026-12-07)
-Biten (main'de): AYS-R1 (#5) · AYS-1 (#6) · AYS-2 (#16) · AYS-3 (#38, #76) · AYS-4 (#56, #77; O2 19/19)
+## Durum (2026-12-08)
+Biten (main'de): AYS-R1 (#5) · AYS-1 (#6) · AYS-2 (#16) · AYS-3 (#38, #76) · AYS-4 (#56, #77; O2 19/19) · AYS-5 (#60, #85; doğrulama oturumu 8 Ara)
 Diğer (main'de): bozuk .xlsx düzeltmesi (#79, TEST_PLAN madde 7) · İngilizce son okuma (#71) · README review (#11)
-Sürüyor: AYS-5 — kılavuz main'de (#60); 8 Ara 14:00–15:30 doğrulama oturumunda kullanılacak
-Beklediklerim: doğrulama oturumu (Arda Özcan)
-Sıradaki adım: oturum notlarını kılavuza işle, `Task: AYS-5 (done)` (son saat 9 Ara 12:00)
+Sürüyor: Documentation lead — final proposal'ın İngilizce son okuması (9 Ara, ARD-7)
+Beklediklerim: final proposal metni (Arda Özcan, ARD-7)
+Sıradaki adım: final proposal PR'ına review yorumu ve aynı gün work log kaydı
 Açık sorular: —
 
 ## Kayıt taslakları
