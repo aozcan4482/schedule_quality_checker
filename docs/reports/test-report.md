@@ -19,7 +19,7 @@ test, measurement or file in the repository (K-007).
 | O3 Report sheets produced automatically | 3 of 3 (Summary, Findings, Method) | 3 | Met |
 | O4 Commits outside the scope areas | 0 | 0 | Met |
 | D5 1,000-activity programme | 6.3 s | < 30 s | Met |
-| Validation with the planning team | SQC-TODO(arda): ARD-6 not yet on `main` | One session | Pending |
+| Validation with the planning team | One session on 8 December 2026 with the client's planning team; findings judged correct, no changes requested (`docs/validation/2026-12-08.md`) | One session | Met |
 
 ## 2. Test environment and how to repeat
 
@@ -152,13 +152,16 @@ The test also runs in CI on every push.
 
 ## 7. Validation with the planning team
 
-SQC-TODO(arda): summary of the validation session (ARD-6, `docs/validation/`): who took part (by role), what was
-tried, whether the findings were judged correct, the requested changes and their issue links. To be filled in when
-ARD-6 is on `main`.
+One validation session was held on 8 December 2026 over Microsoft Teams (about 1.5 hours) with the client's
+technical office engineer, civil engineer and architect. The tool ran on an anonymised past programme of about
+1,000 rows with a baseline, so all twelve checks applied. Every feature was tried: single file, the three report
+sheets, a threshold change with `--shapes`, and folder mode, following the user guide. The planning team judged
+the findings correct, found no missed problems and requested no changes, so no issues were opened. Details:
+`docs/validation/2026-12-08.md`.
 
-**Disposal (P14, MMS-7).** SQC-TODO(arda): one sentence confirming, with Arda Özcan, that the anonymised programme
-used in the validation was deleted from the validating member's computer and was never added to the repository
-(no file name or content).
+**Disposal (P14, MMS-7).** Confirmed with Arda Özcan: the anonymised programme and all reports produced from it
+were deleted from his computer after the session on 8 December 2026, and the programme was never added to the
+repository.
 
 ## 8. Known limitations
 
