@@ -51,7 +51,8 @@ kopyasını kullanır (`python -m cli ... --shapes`).
 ## K-004 — O4'ün ölçüm sorgusu
 
 Verildi (geçici değerle). Son tarih olan 8 Aralık 20:00'ye kadar itiraz gelmediği için aşağıdaki önerilen sorgu
-kesinleşti (K-011'deki kural). Ölçüm: 7 Aralık'ta `66f43d1` üzerinde çıktı boş, **O4 = 0**
+kesinleşti (K-011'deki kural). Kesinleşirken yönetim yollarına `submission/` eklendi: hocanın Project Submission
+sayfası final teslim dosyalarını bu klasöre koyar; bu bir ürün kodu değildir. Ölçüm: 7 Aralık'ta `66f43d1` üzerinde çıktı boş, **O4 = 0**
 (`docs/reports/test-report.md`). Sorgunun README'ye eklenmesi Arda Çiftçi'den istendi (ortak dosya).
 
 Kararın ilk metni: Proposal O4'ü "reader/, graph/, shapes/, report/, cli/ ve tests/ dışındaki dosyaları değiştiren commit
@@ -67,7 +68,7 @@ değiştiren, merge olmayan commit'lerin sayısı.
 git log origin/main --oneline --no-merges -- . \
   ':(exclude)reader' ':(exclude)graph' ':(exclude)shapes' ':(exclude)report' ':(exclude)cli' ':(exclude)tests' \
   ':(exclude)proposal' ':(exclude)docs' ':(exclude)AGENTS.md' ':(exclude)README.md' \
-  ':(exclude).github' ':(exclude)pyproject.toml' ':(exclude).gitignore' ':(exclude).gitattributes'
+  ':(exclude).github' ':(exclude)pyproject.toml' ':(exclude).gitignore' ':(exclude).gitattributes' \n  ':(exclude)submission'
 ```
 
 Çıktı boşsa O4 = 0. 28 Kasım'da boştur. Yönetim yollarına **ürün kodu** konmaz (`docs/` altında Python dosyası,
