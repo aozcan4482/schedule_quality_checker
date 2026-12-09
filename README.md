@@ -66,6 +66,19 @@ The tool reads one Excel workbook with three sheets: `Project`, `Activities` and
 - Delay analysis and extension-of-time contractual assessment
 - Network calls, cloud services, or LLM/AI API integrations (all processing stays local)
 
+## Scope Verification (O4)
+
+Per decision **K-004** in [`docs/rules/07_KARARLAR.md`](docs/rules/07_KARARLAR.md), product code is restricted to `reader/`, `graph/`, `shapes/`, `report/`, `cli/`, and `tests/`. Non-merge commits touching any path outside these six product folders and the agreed management paths are checked with:
+
+```bash
+git log origin/main --oneline --no-merges -- . \
+  ':(exclude)reader' ':(exclude)graph' ':(exclude)shapes' ':(exclude)report' ':(exclude)cli' ':(exclude)tests' \
+  ':(exclude)proposal' ':(exclude)docs' ':(exclude)AGENTS.md' ':(exclude)README.md' \
+  ':(exclude).github' ':(exclude)pyproject.toml' ':(exclude).gitignore' ':(exclude).gitattributes'
+```
+
+An empty output confirms **O4 = 0** (no out-of-scope product code on `main`).
+
 ## Confidentiality
 
 Real contractor programmes are confidential and are **never** committed to this repository (including screenshots, activity names, company names, or test fixtures). Only synthetic schedules are used in tests and documentation; any anonymised validation file stays outside the repository directory and is deleted after validation.
