@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-09T11:47:41.651Z",
+ "saved": "2026-12-09T14:26:00.761Z",
  "proposal": {
   "course": "SEN0414",
   "stage": "proposal",
@@ -1632,6 +1632,20 @@
     "ref": "",
     "prev": "1fe3ccfd91a796af3d9983c2bedd2e0ad0f579a58cf20f8ff122393d17b1d2d9",
     "hash": "be6a012da83377d9da04c6e56a1a857295e7bc10dac5edd1c4da14f946199030"
+   },
+   {
+    "seq": 105,
+    "ts": "2026-12-09T14:25:58.278Z",
+    "member": "Aysu Akdüzen",
+    "process": "P09",
+    "story": "",
+    "hours": 1,
+    "description": "Final English read of the test report as documentation lead and corrected the validation evidence link of AYS-5, reviewed the English of the final proposal.",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/103",
+    "kind": "work",
+    "ref": "",
+    "prev": "be6a012da83377d9da04c6e56a1a857295e7bc10dac5edd1c4da14f946199030",
+    "hash": "4b508bb806ead5fb232b180a6bb9e515fc92c6ef3a874a50b1771b82fa8b1619"
    }
   ],
   "customers": [
