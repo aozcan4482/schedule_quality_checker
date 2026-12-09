@@ -74,7 +74,8 @@ Per decision **K-004** in [`docs/rules/07_KARARLAR.md`](docs/rules/07_KARARLAR.m
 git log origin/main --oneline --no-merges -- . \
   ':(exclude)reader' ':(exclude)graph' ':(exclude)shapes' ':(exclude)report' ':(exclude)cli' ':(exclude)tests' \
   ':(exclude)proposal' ':(exclude)docs' ':(exclude)AGENTS.md' ':(exclude)README.md' \
-  ':(exclude).github' ':(exclude)pyproject.toml' ':(exclude).gitignore' ':(exclude).gitattributes'
+  ':(exclude).github' ':(exclude)pyproject.toml' ':(exclude).gitignore' ':(exclude).gitattributes' \
+  ':(exclude)submission'
 ```
 
 An empty output confirms **O4 = 0** (no out-of-scope product code on `main`).
