@@ -68,7 +68,8 @@ değiştiren, merge olmayan commit'lerin sayısı.
 git log origin/main --oneline --no-merges -- . \
   ':(exclude)reader' ':(exclude)graph' ':(exclude)shapes' ':(exclude)report' ':(exclude)cli' ':(exclude)tests' \
   ':(exclude)proposal' ':(exclude)docs' ':(exclude)AGENTS.md' ':(exclude)README.md' \
-  ':(exclude).github' ':(exclude)pyproject.toml' ':(exclude).gitignore' ':(exclude).gitattributes' \n  ':(exclude)submission'
+  ':(exclude).github' ':(exclude)pyproject.toml' ':(exclude).gitignore' ':(exclude).gitattributes' \
+  ':(exclude)submission'
 ```
 
 Çıktı boşsa O4 = 0. 28 Kasım'da boştur. Yönetim yollarına **ürün kodu** konmaz (`docs/` altında Python dosyası,
