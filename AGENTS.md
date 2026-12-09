@@ -122,11 +122,12 @@ Sürüm notları:
 | 1.0 | 2026-11-28 | İlk sürüm. Kural seti doğrudan repoda başlar: `AGENTS.md` kökte, diğerleri `docs/rules/` altında (K-009). 28 Kasım–6 Aralık arasında repoya girmeden zip olarak kullanıldı |
 | 1.1 | 2026-12-06 | Kural seti repoya taşındı. Son teslim 9 Aralık 23:59'a çekildi (K-011): fazlar ve takvim (`05` bölüm 2), sürüm etiketi (`04` bölüm 10); bütün görevler 9 Aralık 20:00'de biter. 6–9 Aralık için hızlı review ve merge (`04` bölüm 6). K-001 Verildi. Bozuk ya da eksik kural dosyasında CLI davranışı (`02` bölüm 5.6, K-012). Durum tablosu 6 Aralık'a güncellendi (`01` bölüm 10). Claude Code notu (bölüm 6) |
 | 1.2 | 2026-12-06 | K-005 (şablon başlıkları, diğer yazımlar, süre birimleri) ve K-006 (rapor dili: İngilizce) firmanın onayıyla Verildi; `02` bölüm 6.1'deki başlıklar artık kesin. Durum tablosu güncellendi (`01` bölüm 10) |
+| 1.3 | 2026-12-09 | K-004 (O4'ün ölçüm sorgusu) son tarihinde itiraz gelmediği için Verildi (geçici değerle); bütün açık kararlar kapandı |
 
 Kural seti repoda olduğu için güncelliği `git` ile izlenir: oturum başındaki senkron (`04` bölüm 2) ile
 `main` çekildiğinde kurallar da günceldir.
 
-- Her oturumun başında, okuduğun sürümü üyeye söyle: "Kural seti sürüm 1.2 ile çalışıyorum."
+- Her oturumun başında, okuduğun sürümü üyeye söyle: "Kural seti sürüm 1.3 ile çalışıyorum."
 - Dosyaların başındaki sürüm satırları birbirinden farklıysa dur ve söyle; bir kural değişikliği yarım kalmıştır.
 - Üyenin branch'i `main`'den geride kaldıysa kuralları `main`'deki hâliyle oku (`git show origin/main:AGENTS.md`)
   ya da önce branch'i güncelle (`04` bölüm 2).

@@ -1,6 +1,6 @@
 # 05 — Pipeline: oturum akışı, fazlar, takvim
 
-Kural seti sürüm 1.2 · 2026-12-06
+Kural seti sürüm 1.3 · 2026-12-09
 
 Bu dosyanın tek amacı: **işin hangi sırayla yapılacağını** tanımlamak. İki düzeyi vardır: her çalışma
 oturumunda izlenen akış (bölüm 1) ve projenin 9 Aralık'taki son teslime kadarki fazları (bölüm 2).
