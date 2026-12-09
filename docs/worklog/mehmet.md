@@ -1,12 +1,12 @@
 # Work log taslakları ve devir notu — Mehmet Mert Seyhan (`mehmet`)
 
-## Durum (2026-12-07)
-Biten (main'de): MMS-R1 (#8, #65), MMS-R2 (#15), MMS-1 (#27), MMS-4 (#28, #44), MMS-2 (#31), MMS-5 (#32), MMS-3 (#49); work log 13, 14, 22, 23, 44–47 girildi. Review'lar: #36, #40, #41, #42, #76, #77, #79, #80
-PR'da: MMS-6 test raporu (#87, `docs/reports/test-report.md`, onay bekliyor)
-Sürüyor: MMS-6 — doğrulama özeti ve disposal cümlesi ARD-6'yı bekliyor (`SQC-TODO(arda)`)
-Beklediklerim: ARD-6 (Arda Özcan, doğrulama oturumu) başlamadı → raporun bölüm 7'si boş; MMS-7 de buna bağlı
-Sıradaki adım: ARD-6 `main`'e girince test raporunun bölüm 7'sini doldur, MMS-7'yi Arda Özcan'la teyit et; aşağıdaki kayıtları Workbench'e aralıklarla gir
-Açık sorular: — (BadZipFile #79 ile çözüldü)
+## Durum (2026-12-09)
+Biten (main'de): MMS-R1 (#8, #65), MMS-R2 (#15), MMS-1 (#27), MMS-4 (#28, #44), MMS-2 (#31), MMS-5 (#32), MMS-3 (#49), MMS-6 test raporu ilk hâli (#87); work log 13, 14, 22, 23, 44–47, 88–91 girildi. Review'lar: #36, #40, #41, #42, #76, #77, #79, #80, #97, #98, #100, #102
+PR'da: MMS-6 ve MMS-7 — test raporunun doğrulama satırı, bölüm 7 özeti ve disposal cümlesi (ARD-6, `docs/validation/2026-12-08.md`)
+Sürüyor: —
+Beklediklerim: test raporu 121. satır `SQC-TODO(arda)` (O3'ün final proposal'daki yeri) ve 192. satır `SQC-TODO(ardac)` (`v1.0.0` sürüm notlarından bağlantı)
+Sıradaki adım: Bu PR `main`'e girince görev kalmıyor; 92–94 taslaklarını ve bugünkü kayıtları 9 Aralık 20:00'den önce Workbench'e aralıklarla gir
+Açık sorular: —
 
 ## Kayıt taslakları
 
