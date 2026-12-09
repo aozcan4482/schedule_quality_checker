@@ -20,7 +20,7 @@ sched:Check7 a sched:Check ;
     sched:checkName "Negative Float" ;
     sched:thresholdPercent 0.0 ;
     sched:comparison "<=" ;
-    sched:countingRule "Incomplete tasks with negative total float (< 0 working days), divided by all incomplete tasks." .
+    sched:countingRule "Incomplete tasks with negative total float, divided by all incomplete tasks." .
 
 sched:Check8 a sched:Check ;
     sched:checkNumber 8 ;
@@ -34,7 +34,7 @@ sched:Check9 a sched:Check ;
     sched:checkName "Invalid Dates" ;
     sched:thresholdPercent 0.0 ;
     sched:comparison "<=" ;
-    sched:countingRule "Activities with forecast start/finish before data date or actual start/finish after data date, divided by all activities." .
+    sched:countingRule "Activities with forecast start/finish before the data date or actual start/finish after the data date, divided by all activities." .
 
 sched:Check10 a sched:Check ;
     sched:checkNumber 10 ;
@@ -48,14 +48,14 @@ sched:Check11 a sched:Check ;
     sched:checkName "Missed Activities" ;
     sched:thresholdPercent 5.0 ;
     sched:comparison "<=" ;
-    sched:countingRule "Activities planned to finish on or before data date that finished after baseline finish or remain incomplete, divided by activities planned to finish on or before data date." .
+    sched:countingRule "Activities planned to finish on or before the data date that finished after baseline finish or remain incomplete, divided by activities planned to finish on or before the data date." .
 
 sched:Check14 a sched:Check ;
     sched:checkNumber 14 ;
     sched:checkName "Baseline Execution Index (BEI)" ;
     sched:thresholdIndex 0.95 ;
     sched:comparison ">=" ;
-    sched:countingRule "Completed activities divided by activities with baseline finish on or before data date." .
+    sched:countingRule "Completed activities divided by activities with baseline finish on or before the data date." .
 
 sched:IncompleteTaskTarget a sh:SPARQLTarget ;
     sh:prefixes sched:DcmaPrefixes ;
@@ -88,7 +88,7 @@ sched:Check6_HighFloatShape a sh:NodeShape ;
     sh:property [
         sh:path sched:totalFloat ;
         sh:maxInclusive 44 ;
-        sh:message "Check 6 (High Float): Incomplete task has total float greater than the allowed working days threshold." ;
+        sh:message "Check 6 (High Float): incomplete task has total float more than the threshold of working days." ;
     ] .
 
 sched:Check7_NegativeFloatShape a sh:NodeShape ;
@@ -96,7 +96,7 @@ sched:Check7_NegativeFloatShape a sh:NodeShape ;
     sh:property [
         sh:path sched:totalFloat ;
         sh:minInclusive 0 ;
-        sh:message "Check 7 (Negative Float): Incomplete task has negative total float (< 0 working days)." ;
+        sh:message "Check 7 (Negative Float): incomplete task has negative total float." ;
     ] .
 
 sched:Check8_HighDurationShape a sh:NodeShape ;
@@ -104,7 +104,7 @@ sched:Check8_HighDurationShape a sh:NodeShape ;
     sh:property [
         sh:path sched:duration ;
         sh:maxInclusive 44 ;
-        sh:message "Check 8 (High Duration): Incomplete task has duration greater than the allowed working days threshold." ;
+        sh:message "Check 8 (High Duration): incomplete task has duration more than the threshold of working days." ;
     ] .
 
 sched:InvalidDatesCandidateTarget a sh:SPARQLTarget ;
@@ -184,7 +184,7 @@ sched:Check9_InvalidDatesShape a sh:NodeShape ;
     sh:sparql [
         a sh:SPARQLConstraint ;
         sh:prefixes sched:DcmaPrefixes ;
-        sh:message "Check 9 (Invalid Dates): Activity has forecast date before data date or actual date in the future." ;
+        sh:message "Check 9 (Invalid Dates): activity has a forecast date before the data date or an actual date after the data date." ;
         sh:select """
             SELECT $this ?value
             WHERE {
@@ -233,7 +233,7 @@ sched:Check10_ResourceShape a sh:NodeShape ;
         sh:path sched:resource ;
         sh:minCount 1 ;
         sh:minLength 1 ;
-        sh:message "Check 10 (Resources): Incomplete task with positive duration is missing a resource assignment." ;
+        sh:message "Check 10 (Resources): incomplete task with positive duration is missing a resource assignment." ;
     ] .
 
 sched:Check11_MissedActivityShape a sh:NodeShape ;
@@ -241,7 +241,7 @@ sched:Check11_MissedActivityShape a sh:NodeShape ;
     sh:sparql [
         a sh:SPARQLConstraint ;
         sh:prefixes sched:DcmaPrefixes ;
-        sh:message "Check 11 (Missed Activities): Activity planned to finish on or before data date missed its baseline finish date." ;
+        sh:message "Check 11 (Missed Activities): activity planned to finish on or before the data date finished after its baseline finish date or is still incomplete." ;
         sh:select """
             SELECT $this ?value
             WHERE {
