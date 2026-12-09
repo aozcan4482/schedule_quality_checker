@@ -1,18 +1,18 @@
 # Work log taslakları ve devir notu — Burak Sami Şirin (`burak`)
 
-## Durum (2026-12-06)
+## Durum (2026-12-09)
 
-Biten (main'de): kontrol 1–5 shape'leri ve oranları, `graph/audit.py`, 27 Kasım teslimatı (PR #2), BRK-1 (PR #3), BRK-2 (PR #12), BRK-3 (PR #14), #25 (review notlarının takibi), BRK-4 (PR #34; #33'ten sonra kontrol 1–5'in 133 testi yeşil), BRK-5 (PR #35); story kanıtı S3 ve S5 kontrol 1–5 (#54); work log kayıtları 24–28 (PR #22) ve 49–58 (#57); devir notu (#45, #53). Review'lar: #33, #36, #41, #42, #51 (onay); log PR'ları #46, #47, #52 (hızlı yol onayı)
+Biten (main'de): kontrol 1–5 shape'leri ve oranları, `graph/audit.py`, 27 Kasım teslimatı (PR #2), BRK-1 (PR #3), BRK-2 (PR #12), BRK-3 (PR #14), #25 (review notlarının takibi), BRK-4 (PR #34; #33'ten sonra kontrol 1–5'in 133 testi yeşil), BRK-5 (PR #35); story kanıtı S3 ve S5 kontrol 1–5 (#54); work log kayıtları 24–28 (PR #22), 49–58 (#57), 77–79 (#82) ve 97–99 (#96); devir notu (#45, #53, #69). Review'lar: #33, #36, #41, #42, #51, #71, #72, #80, #90, #91, #95 (onay); log PR'ları #46, #47, #52, #81, #101 (hızlı yol onayı)
 
 PR'da: —
 
 Sürüyor: —
 
-Beklediklerim: — (görev listesindeki BRK-1–5 bitti; `main` CI'ı #44'ten beri yeşil)
+Beklediklerim: — (BRK-1–5 bitti; kontrol 1–5 tarafında `v1.0.0` öncesi açık iş yok)
 
-Sıradaki adım: 7 Aralık toplantısının notu (`docs/minutes/`; 30 Kasım notu yazılmadı). Kural seti 1.1 (K-011): bütün işler ve son work log kaydı 9 Aralık 20:00'de biter; 6–9 Aralık review'ları 4 saat içinde. Kontrol 1–5 tarafında `v0.9.0` öncesi açık iş yok; Arda Çiftçi'nin ve Eylem'in PR'larında ikinci reviewer'lık sürüyor
+Sıradaki adım: Görev kalmadı. 9 Aralık 20:00'e kadar gelen review isteklerine bakılır. Haftalık toplantı notları (`docs/minutes/`) yazılmadı
 
-Açık sorular: R3 (`graph/ARCHITECTURE.md`): shape'ler mapper'ın `IncompleteActivity`/`PositiveDurationActivity` türlerini mi kullansın, yoksa `02` bölüm 4 mü düzeltilsin (eylem, ardac, arda ile konuşulacak). 10–27 Kasım çalışmalarının work log'a nasıl gireceği (Esra Kaya ve Arda Özcan'a sorulacak).
+Açık sorular: R3 (`graph/ARCHITECTURE.md`): shape'ler mapper'ın `IncompleteActivity`/`PositiveDurationActivity` türlerini kullanmıyor; `02` bölüm 4'teki cümle `v1.0.0`'da olduğu gibi kaldı. Kontrol adlarının yazımı: 1–5 `01`'deki gibi ("Relationship types"), 6–11 "High Float" biçiminde kaldı (#95 review notu)
 
 ## Work log taslakları
 
@@ -37,3 +37,9 @@ harcanan süre yazılır.
 | 2026-12-04 | P09 | — | 0.5 | Reviewed the updated module guide in pull request 41 and checked the work-log pull requests 46 and 47 against the hash chain on main | https://github.com/aozcan4482/schedule_quality_checker/pull/41 | evet (kayıt 56) |
 | 2026-12-05 | P09 | — | 0.5 | Reviewed pull request 51 and checked the architecture document's component status and risks against the code and tests on main | https://github.com/aozcan4482/schedule_quality_checker/pull/51 | evet (kayıt 57) |
 | 2026-12-05 | P09 | S3 | 0.75 | On 5 December, wrote the delivery status and evidence for S3 and the checks 1 to 5 part of S5, citing the acceptance tests and their results on main | https://github.com/aozcan4482/schedule_quality_checker/pull/54 | evet (kayıt 58) |
+| 2026-12-06 | P09 | — | 0.5 | On 6 December, reviewed pull request 72 and checked the architecture document's folder-mode, report writer and K-012 statements against the code on main | https://github.com/aozcan4482/schedule_quality_checker/pull/72 | evet (kayıt 77) |
+| 2026-12-06 | P09 | S6 | 0.5 | On 6 December, reviewed pull request 71, checked the quoted check names and messages in both rules files and answered for checks 1 to 5 | https://github.com/aozcan4482/schedule_quality_checker/pull/71 | evet (kayıt 78) |
+| 2026-12-06 | P13 | — | 0.25 | On 6 December, updated the handover note with the entered work-log entries 49 to 58 and the new 9 December deadline | https://github.com/aozcan4482/schedule_quality_checker/pull/69 | evet (kayıt 79) |
+| 2026-12-08 | P09 | S4 | 0.5 | On 8 December, reviewed pull request 90 and ran the S4 and S5 tests it cites on main to confirm the reported results | https://github.com/aozcan4482/schedule_quality_checker/pull/90 | evet (kayıt 97) |
+| 2026-12-08 | P09 | S7 | 0.5 | On 8 December, reviewed pull request 91 and checked the S7 folder-mode evidence against the acceptance test and its results on main | https://github.com/aozcan4482/schedule_quality_checker/pull/91 | evet (kayıt 98) |
+| 2026-12-08 | P09 | S6 | 0.5 | On 8 December, reviewed pull request 95, ran the full test suite on its branch and checked the new check 11 message against its query | https://github.com/aozcan4482/schedule_quality_checker/pull/95 | evet (kayıt 99) |
