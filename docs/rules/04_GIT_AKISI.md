@@ -1,6 +1,6 @@
 # 04 — Git akışı: branch, commit, push, PR, work log
 
-Kural seti sürüm 1.2 · 2026-12-06
+Kural seti sürüm 1.3 · 2026-12-09
 
 Bu dosyanın tek amacı: **değişikliklerin repoya nasıl gireceğini** tanımlamak. Üyeler GitHub Desktop
 kullanır; aşağıdaki adımları üyeye GitHub Desktop'taki karşılığıyla, tek tek anlat.

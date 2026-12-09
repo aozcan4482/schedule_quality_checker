@@ -1,6 +1,6 @@
 # 03 — Kod kuralları ve yorum satırı protokolü
 
-Kural seti sürüm 1.2 · 2026-12-06
+Kural seti sürüm 1.3 · 2026-12-09
 
 Bu dosyanın tek amacı: **kodun nasıl yazılacağını** ve yedi ayrı aracın ürettiği kodun birbirini
 tanıması için **yorum satırlarının nasıl kullanılacağını** tanımlamak.

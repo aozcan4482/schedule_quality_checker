@@ -1,6 +1,6 @@
 # 01 — Proje: amaç, kapsam, hedefler
 
-Kural seti sürüm 1.2 · 2026-12-06
+Kural seti sürüm 1.3 · 2026-12-09
 
 Bu dosyanın tek amacı: Schedule Quality Checker'ın **ne olduğunu, ne yaptığını ve ne yapmadığını**
 tanımlamak. Kaynak: `proposal/proposal.json` (SEN0414 Advanced Programming, 2026-2027 Güz, proposal).

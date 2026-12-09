@@ -1,6 +1,6 @@
 # 07 — Kararlar
 
-Kural seti sürüm 1.2 · 2026-12-06
+Kural seti sürüm 1.3 · 2026-12-09
 
 Bu dosyanın tek amacı: **ekibin verdiği ve vermesi gereken tasarım kararlarını** tek yerde tutmak.
 Bir tasarım seçimi yapmadan önce buraya bak. "Verildi" durumundaki bir kararı kod yazarken değiştirme;
@@ -13,7 +13,7 @@ Yeni karar eklemek ya da bir kararı değiştirmek: `02_MIMARI_SOZLESMELER.md` b
 | K-001 | Namespace IRI'si | Verildi (2 Aralık): `http://example.org/schedule#` kalıyor | eylem, arda | — |
 | K-002 | Hangi aktiviteler sayılır | Verildi | burak, ardac | — |
 | K-003 | Eşikler yalnızca kural dosyalarında | Verildi | burak, ardac | — |
-| K-004 | O4'ün ölçüm sorgusu | Açık (önerilen sorgu kullanılıyor) | arda | 8 Aralık 20:00 |
+| K-004 | O4'ün ölçüm sorgusu | Verildi (geçici değerle, 8 Aralık 20:00) | arda | — |
 | K-005 | Şablon başlıkları ve kabul edilen diğer yazımlar | Verildi (6 Aralık, firmanın onayı): `02` bölüm 6.1'deki başlıklar | aysu, arda | — |
 | K-006 | Rapor ve mesaj dili | Verildi (6 Aralık, firmanın onayı): İngilizce | arda | — |
 | K-007 | Gerçek programlar | Verildi | arda, mehmet | — |
@@ -50,7 +50,12 @@ kopyasını kullanır (`python -m cli ... --shapes`).
 
 ## K-004 — O4'ün ölçüm sorgusu
 
-Açık. Proposal O4'ü "reader/, graph/, shapes/, report/, cli/ ve tests/ dışındaki dosyaları değiştiren commit
+Verildi (geçici değerle). Son tarih olan 8 Aralık 20:00'ye kadar itiraz gelmediği için aşağıdaki önerilen sorgu
+kesinleşti (K-011'deki kural). Kesinleşirken yönetim yollarına `submission/` eklendi: hocanın Project Submission
+sayfası final teslim dosyalarını bu klasöre koyar; bu bir ürün kodu değildir. Ölçüm: 7 Aralık'ta `66f43d1` üzerinde çıktı boş, **O4 = 0**
+(`docs/reports/test-report.md`). Sorgunun README'ye eklenmesi Arda Çiftçi'den istendi (ortak dosya).
+
+Kararın ilk metni: Proposal O4'ü "reader/, graph/, shapes/, report/, cli/ ve tests/ dışındaki dosyaları değiştiren commit
 sayısı, hedef 0" olarak tanımlıyor. Bu sorgu harfiyen uygulanırsa 28 Kasım'da sonuç zaten **5**'tir: proposal'ın
 kendi commit'leri (`proposal/`) bu klasörlerin dışındadır. Work log kayıtları (`proposal/proposal.json`),
 Definition of Done'ın istediği CI (`.github/`), README ve bu kural seti de dışarıda kalır. O4'ün amacı ise
@@ -63,7 +68,8 @@ değiştiren, merge olmayan commit'lerin sayısı.
 git log origin/main --oneline --no-merges -- . \
   ':(exclude)reader' ':(exclude)graph' ':(exclude)shapes' ':(exclude)report' ':(exclude)cli' ':(exclude)tests' \
   ':(exclude)proposal' ':(exclude)docs' ':(exclude)AGENTS.md' ':(exclude)README.md' \
-  ':(exclude).github' ':(exclude)pyproject.toml' ':(exclude).gitignore' ':(exclude).gitattributes'
+  ':(exclude).github' ':(exclude)pyproject.toml' ':(exclude).gitignore' ':(exclude).gitattributes' \
+  ':(exclude)submission'
 ```
 
 Çıktı boşsa O4 = 0. 28 Kasım'da boştur. Yönetim yollarına **ürün kodu** konmaz (`docs/` altında Python dosyası,
