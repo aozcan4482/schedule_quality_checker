@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-09T14:26:00.761Z",
+ "saved": "2026-12-09T15:24:24.976Z",
  "proposal": {
   "course": "SEN0414",
   "stage": "proposal",
@@ -1646,6 +1646,20 @@
     "ref": "",
     "prev": "be6a012da83377d9da04c6e56a1a857295e7bc10dac5edd1c4da14f946199030",
     "hash": "4b508bb806ead5fb232b180a6bb9e515fc92c6ef3a874a50b1771b82fa8b1619"
+   },
+   {
+    "seq": 106,
+    "ts": "2026-12-09T15:24:04.262Z",
+    "member": "Arda Çiftçi",
+    "process": "P10",
+    "story": "",
+    "hours": 1.5,
+    "description": "Prepared S4-S5 story evidence (PR #90), aligned Check 6-11 English messages (PR #95), added K-004 O4 query to README (PR #99), verified 544 passing tests and O4 = 0, and published final v1.0.0 release with synthetic sample Excel report (ACI-4)",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/releases/tag/v1.0.0",
+    "kind": "work",
+    "ref": "",
+    "prev": "4b508bb806ead5fb232b180a6bb9e515fc92c6ef3a874a50b1771b82fa8b1619",
+    "hash": "be9a10a939ff4cfd5383fac25b3157205bc0452343f92f7b36bffd8e5a48e8f3"
    }
   ],
   "customers": [
