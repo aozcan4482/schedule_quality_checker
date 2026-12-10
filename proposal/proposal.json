@@ -4,7 +4,7 @@
  "stage": "proposal",
  "stageLabel": "Proposal",
  "stageFills": "The plan: who the system is for, what it will do, how it will be built and checked, and who does what. Nothing is implemented yet: the Delivery and evidence part stays empty.",
- "saved": "2026-12-09T15:24:24.976Z",
+ "saved": "2026-12-10T10:47:01.059Z",
  "proposal": {
   "course": "SEN0414",
   "stage": "proposal",
@@ -1660,6 +1660,34 @@
     "ref": "",
     "prev": "4b508bb806ead5fb232b180a6bb9e515fc92c6ef3a874a50b1771b82fa8b1619",
     "hash": "be9a10a939ff4cfd5383fac25b3157205bc0452343f92f7b36bffd8e5a48e8f3"
+   },
+   {
+    "seq": 107,
+    "ts": "2026-12-10T10:45:46.231Z",
+    "member": "Eylem Sarıbal",
+    "process": "P09",
+    "story": "",
+    "hours": 1,
+    "description": "Reviewed pull requests 14, 28, 34 and 35, including running the D5 performance test on an M4 laptop for 28; work done 30 Nov-2 Dec, logged on 10 Dec",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/28",
+    "kind": "work",
+    "ref": "",
+    "prev": "be9a10a939ff4cfd5383fac25b3157205bc0452343f92f7b36bffd8e5a48e8f3",
+    "hash": "3c442928ce220b031d1f5f0d4d21d698d57f18e700431e9d55916b2150d2c477"
+   },
+   {
+    "seq": 108,
+    "ts": "2026-12-10T10:46:33.911Z",
+    "member": "Eylem Sarıbal",
+    "process": "P04",
+    "story": "",
+    "hours": 1,
+    "description": "Architect approval of the contract changes in rule sets 1.1 and 1.2 (pull requests 64 and 74) and the CLI options update of graph/ARCHITECTURE.md (pull request 80); work done 6 Dec, logged on 10 Dec",
+    "evidence": "https://github.com/aozcan4482/schedule_quality_checker/pull/64",
+    "kind": "work",
+    "ref": "",
+    "prev": "3c442928ce220b031d1f5f0d4d21d698d57f18e700431e9d55916b2150d2c477",
+    "hash": "c5f5f4d4fb7eb65aa481c8ddf8c4d4f862ed475375d22ae44f763885eeb745e1"
    }
   ],
   "customers": [
